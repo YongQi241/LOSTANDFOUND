@@ -1,52 +1,368 @@
+﻿% !TeX root = ../main.tex
 \section{Test Cases}
 \subsection{List of Test Cases}
 
-[Title format: Action + Function + Condition (e.g., “Verify registration fails when the course is full”).]
+% Định dạng tiêu đề: Action + Function + Condition
+% (ví dụ: "Verify registration fails when the course is full").
+
 \begin{longtable}{|p{.09\textwidth}|p{.24\textwidth}|p{.17\textwidth}|p{.13\textwidth}|p{.13\textwidth}|p{.13\textwidth}|}
 \hline
 \rowcolor{TableBlue}
 \tableheader{ID} & \tableheader{Title} & \tableheader{Req. / use case} & \tableheader{Technique} & \tableheader{Priority} & \tableheader{Automated?}\\
 \hline
-TC-01 & & FR-01 / UC-01 & BVA & High & Yes\\
+\endfirsthead
 \hline
-& & & & & \\
+\rowcolor{TableBlue}
+\tableheader{ID} & \tableheader{Title} & \tableheader{Req. / use case} & \tableheader{Technique} & \tableheader{Priority} & \tableheader{Automated?}\\
 \hline
-& & & & & \\
+\endhead
+% Tester: thêm các ca chức năng (TC-01, TC-02, ...) ngay dưới dòng này.
+% Mỗi dòng có dạng: ID & Title & Req. / use case & Technique & Priority & Automated?\\ \hline
+TC-NF-01 & Verify search/filter P95 $\leq$ 2 s with 100 virtual users for 5 minutes &
+NFR-01 / UC-03 & Load test (k6) & High & Yes (k6 on staging)\\
 \hline
-& & & & & \\
+TC-NF-02 & Verify P95 $\leq$ 2 s for the heaviest query (keyword + all four filters, page 2) with 100 virtual users &
+NFR-01 / UC-03 & Load test; worst-case partition & Medium & Yes (k6)\\
 \hline
-& & & & & \\
+TC-NF-03 & Verify search, detail, my-posts and claim-list responses never contain contact or private data &
+NFR-02, BR-02 / UC-03, UC-04, UC-06, UC-08 & EP by account type & High & Yes (Jest + Supertest, Postman)\\
+\hline
+TC-NF-04 & Verify contact endpoints return 401/403 for guests and users without an accepted Claim &
+NFR-02, BR-02 / UC-04, UC-08 & Decision table (R1–R10) & High & Yes (Jest + Supertest, Postman)\\
+\hline
+TC-NF-05 & Verify contact is shown to both parties only after a Claim is accepted and both accounts are active &
+NFR-02, BR-02, BR-04 / UC-08 & Decision table (R11–R14); state transition & High & Yes (Jest + Supertest)\\
+\hline
+TC-NF-06 & Verify HTTP requests to the web app and API are redirected to HTTPS &
+NFR-02 & Requirement-based & High & Yes (curl script)\\
+\hline
+TC-NF-07 & Verify first-time students create a complete post within 3 minutes without guidance &
+NFR-03 / UC-05 & Usability test (timed task) & Medium & No\\
+\hline
+TC-NF-08 & Verify main screens have no horizontal scroll in Chrome, Firefox and Safari from 360 to 1920 px &
+NFR-04 / UC-01–UC-13 & Compatibility matrix; BVA on screen width & High & Partial (Playwright + manual)\\
+\hline
+TC-NF-09 & Verify core flows work on a real Android phone and iPhone &
+NFR-04 / UC-03, UC-05, UC-07 & Checklist, manual & Medium & No\\
+\hline
+TC-NF-10 & Verify uptime $\geq$ 99\% during Weeks 10–11 with checks every 5 minutes &
+NFR-05 & Monitoring & High & Yes (UptimeRobot)\\
+\hline
+TC-NF-11 & Verify keyboard navigation, visible focus and focus trap in popups SCR-08, SCR-09b, SCR-10 &
+PA3 Mục 6.3; NFR-03, NFR-04 / UC-07–UC-09 & Checklist & Medium & Partial (Playwright)\\
 \hline
 \end{longtable}
 
 \subsection{Test Case Specifications}
 
-[Specify the 15--20 most important test cases. Actual results are recorded in PA5.]
-\subsubsection{Test Case TC-01}
+% Đặc tả 15–20 ca quan trọng nhất. Kết quả thực tế ghi ở PA5.
+% Tester: thêm đặc tả các ca chức năng (TC-01, ...) theo đúng mẫu bảng bên dưới.
+
+% ---------------------------------------------------------------------
+\subsubsection{Test Case TC-NF-01}
 
 \begin{longtable}{|p{.32\textwidth}|p{.57\textwidth}|}
 \hline
 \rowcolor{TableBlue}
 \tableheader{Field} & \tableheader{Value}\\
 \hline
-Test case ID & TC-01\\
+\endfirsthead
 \hline
-Title & \\
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value}\\
 \hline
-Related requirement / use case & \\
+\endhead
+Test case ID & TC-NF-01\\
 \hline
-Technique & \\
+Title & Verify search/filter P95 $\leq$ 2 s with 100 virtual users for 5 minutes\\
 \hline
-Priority & \\
+Related requirement / use case & NFR-01, FR-04 / UC-03\\
 \hline
-Pre-conditions & \\
+Technique & Load test (k6)\\
 \hline
-Test data & \\
+Priority & High\\
 \hline
-Test steps & 1. … / 2. …\\
+Pre-conditions &
+1. Bản build cần đo đã deploy lên staging. Ghi lại commit SHA. \newline
+2. Chức năng tìm kiếm (UC-03) đã xong; các index ở PA3 Mục 5.3.2 đã được tạo. \newline
+3. Báo trước trên Discord để không ai dùng staging hay Supabase "dev" trong lúc đo. \newline
+4. Máy chạy k6 có mạng ổn định. Ghi lại máy đặt ở đâu và dùng mạng gì.\\
 \hline
-Expected result & \\
+Test data &
+Script seed tạo khoảng 1.000 bài: 2 trường, 4 cơ sở, 6 danh mục, bài Mất và bài Nhặt gần bằng nhau, ngày xảy ra rải trong 90 ngày. Khoảng 90\% bài ở trạng thái ACTIVE hoặc RESOLVED; phần còn lại là REPORTED hoặc CLOSED để xem kết quả có lọc đúng không. \newline
+20 từ khóa tiếng Việt có dấu, ví dụ "ví", "thẻ sinh viên", "tai nghe", "chìa khóa". \newline
+Mỗi lượt, người dùng ảo chọn ngẫu nhiên một kiểu tìm: 30\% xem bài mới nhất, 30\% chỉ nhập từ khóa, 25\% chọn một đến hai bộ lọc, 15\% nhập từ khóa và chọn đủ bốn bộ lọc. \newline
+Cấu hình k6: \texttt{constant-vus}, 100 VUs trong \texttt{5m}, \texttt{sleep(1)} sau mỗi request, gắn tag \texttt{name=search}. Ngưỡng đạt: \texttt{p(95)<2000} cho \texttt{http\_req\_duration} và \texttt{rate<0.01} cho \texttt{http\_req\_failed}.\\
 \hline
-Post-conditions & \\
+Test steps &
+1. Gọi \texttt{GET /health} khi API đang ngủ và ghi thời gian phản hồi của request đầu tiên vào báo cáo (cold start). Sau đó tìm thử 10 lần bằng tay để API chạy ổn định. Các request này không tính vào P95. \newline
+2. Gọi \texttt{GET /posts}, kiểm tra mỗi trang có tối đa 20 bài và dữ liệu mẫu đã đủ. \newline
+3. Chạy \texttt{k6 run --summary-export=k6-search-summary.json docs/test/nfr/k6-search.js}. \newline
+4. Trong lúc chạy, mở mục Metrics của Render để xem CPU và RAM (giới hạn 512 MB); ghi lại nếu service bị khởi động lại. \newline
+5. Đọc P95, tỉ lệ lỗi và tổng số request trong báo cáo k6. \newline
+6. Lưu file summary, ảnh chụp Metrics, thời gian cold start và commit SHA vào thư mục kết quả PA5. \newline
+7. Nếu không đạt: tạo issue mức High, kèm các truy vấn chậm nhất. Developer xem bằng \texttt{EXPLAIN ANALYZE}, sửa xong thì chạy lại từ bước 1.\\
+\hline
+Expected result &
+P95 thời gian phản hồi của request tìm kiếm không quá 2.000 ms. \newline
+Tỉ lệ lỗi dưới 1\%. Mọi response trả 200 và có tối đa 20 bài. \newline
+Không response nào có bài REPORTED, bài CLOSED hay trường liên hệ. \newline
+Render không bị khởi động lại vì hết RAM trong lúc đo.\\
+\hline
+Post-conditions &
+Dữ liệu staging không đổi vì test chỉ đọc. Thời gian cold start được ghi riêng trong báo cáo. Nếu đã tối ưu mà vẫn không đạt do giới hạn gói miễn phí, nhóm nâng gói Render theo ADR-004 rồi đo lại.\\
+\hline
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\subsubsection{Test Case TC-NF-04}
+
+\begin{longtable}{|p{.32\textwidth}|p{.57\textwidth}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value}\\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value}\\
+\hline
+\endhead
+Test case ID & TC-NF-04\\
+\hline
+Title & Verify contact endpoints return 401/403 for guests and users without an accepted Claim\\
+\hline
+Related requirement / use case & NFR-02, BR-02 / UC-04, UC-08\\
+\hline
+Technique & Decision table (dòng R1–R10 của bảng quyết định ở Mục 3.2)\\
+\hline
+Priority & High\\
+\hline
+Pre-conditions &
+1. API chạy trên staging hoặc máy local, nối với Supabase "dev". \newline
+2. Script seed đã tạo dữ liệu bên dưới. Tài khoản được đánh dấu đã xác minh ngay trong script, không cần email thật. \newline
+3. Đã lấy access token của từng tài khoản qua \texttt{POST /auth/login}.\\
+\hline
+Test data &
+Tài khoản sinh viên đang hoạt động: S-OWNER, S-OTHER, S-PEND, S-REJ, S-ACC. Thêm một tài khoản ADMIN. Khách là request không gửi header \texttt{Authorization}. \newline
+P1: bài Nhặt được của S-OWNER, đang mở, liên hệ \texttt{0900000001}, nơi giữ đồ \texttt{SENTINEL-KHO-P1}. P1 có Claim C-PEND của S-PEND (đang chờ) và Claim C-REJ của S-REJ (S-OWNER đã từ chối). \newline
+P2: bài Nhặt được của S-OWNER, liên hệ \texttt{0900000002}. Claim C-ACC của S-ACC đã được chấp nhận nên P2 chuyển sang RESOLVED. \newline
+Các chuỗi không được xuất hiện trong response: \texttt{0900000001}, \texttt{0900000002}, \texttt{SENTINEL-KHO-P1}, email trường của S-ACC và S-PEND.\\
+\hline
+Test steps &
+1. Với từng dòng R1 đến R10, gửi request tới đúng endpoint bằng token tương ứng. \newline
+2. Ghi lại mã trạng thái trả về. \newline
+3. Tìm từng chuỗi cấm trong toàn bộ nội dung response. \newline
+4. Xem response lỗi có lộ stack trace không. \newline
+5. Chạy lại bước 1–4 bằng Postman (Newman) trên staging sau khi deploy.\\
+\hline
+Expected result &
+R1 và R7 trả 401. Các dòng còn lại trả 403, đúng như ADR-005. \newline
+Không response nào chứa chuỗi cấm hay stack trace. \newline
+Chạy bằng Jest + Supertest hay Postman đều cho cùng kết quả.\\
+\hline
+Post-conditions &
+Dữ liệu không đổi vì chỉ gọi GET. Báo cáo của Jest và Postman được lưu lại làm bằng chứng. TC-NF-05 dùng tiếp dữ liệu này cho R11–R14.\\
+\hline
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\subsubsection{Test Case TC-NF-06}
+
+\begin{longtable}{|p{.32\textwidth}|p{.57\textwidth}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value}\\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value}\\
+\hline
+\endhead
+Test case ID & TC-NF-06\\
+\hline
+Title & Verify HTTP requests to the web app and API are redirected to HTTPS\\
+\hline
+Related requirement / use case & NFR-02\\
+\hline
+Technique & Requirement-based\\
+\hline
+Priority & High\\
+\hline
+Pre-conditions & Staging và prod đã deploy. Máy kiểm thử có \texttt{curl} và Chrome.\\
+\hline
+Test data &
+Địa chỉ \texttt{http://} của web app: trang chủ và trang chi tiết của một bài. \newline
+Địa chỉ \texttt{http://} của API: \texttt{/health} và \texttt{/posts?page=1}.\\
+\hline
+Test steps &
+1. Chạy \texttt{curl -sI} với hai địa chỉ của web app. \newline
+2. Chạy \texttt{curl -sI} với hai địa chỉ của API. \newline
+3. Chạy \texttt{curl -sS https://<api>/health}, không thêm \texttt{-k}, để xem chứng chỉ có hợp lệ không. \newline
+4. Mở web app bằng Chrome, bật tab Network của DevTools. Đăng nhập, tìm kiếm, rồi mở một bài có ảnh. \newline
+5. Làm lại trên prod trước tuần 10.\\
+\hline
+Expected result &
+Bước 1 và 2 trả mã 301, 302, 307 hoặc 308; \texttt{Location} trỏ về \texttt{https://} với cùng host và đường dẫn. \newline
+Bước 3 trả 200 và curl không báo lỗi chứng chỉ. \newline
+Ở bước 4, mọi request (API, ảnh, file tĩnh) đều dùng \texttt{https://}. Console không có cảnh báo Mixed Content.\\
+\hline
+Post-conditions & Các lệnh ở bước 1–3 được lưu thành \texttt{docs/test/nfr/check-https.sh} để chạy lại mỗi khi đổi cấu hình deploy.\\
+\hline
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\subsubsection{Test Case TC-NF-07}
+
+\begin{longtable}{|p{.32\textwidth}|p{.57\textwidth}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value}\\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value}\\
+\hline
+\endhead
+Test case ID & TC-NF-07\\
+\hline
+Title & Verify first-time students create a complete post within 3 minutes without guidance\\
+\hline
+Related requirement / use case & NFR-03 / UC-05\\
+\hline
+Technique & Usability test (timed task)\\
+\hline
+Priority & Medium\\
+\hline
+Pre-conditions &
+1. Chức năng tạo bài (UC-05) đã chạy được trên staging, giao diện SCR-06 đúng thiết kế PA3. \newline
+2. Có 5 sinh viên chưa dùng US-Recovery, không thuộc nhóm T011 và chưa xem Figma. Người tham gia đã đồng ý cho ghi màn hình. \newline
+3. Mỗi người có một tài khoản đã xác minh sẵn. Laptop mở Chrome ở 1366 px, đã đăng nhập và đang ở Trang chủ. \newline
+4. Ảnh \texttt{vi-den.jpg} (dưới 5 MB) để sẵn trên Desktop. Có ảnh này thì ca vẫn chạy được, dù nhóm chốt ảnh là bắt buộc hay không bắt buộc (PA3 Mục 8, mục 5). \newline
+5. Designer dẫn buổi test, Tester bấm giờ. Không ai trong phòng được nhắc bài.\\
+\hline
+Test data &
+Đọc cho người tham gia: "Bạn vừa nhặt được một chiếc ví màu đen ở căng-tin cơ sở Nguyễn Văn Cừ lúc 11 giờ 30 sáng nay. Hãy đăng bài lên US-Recovery để tìm chủ nhân. Số điện thoại của bạn là 0900000123. Ảnh chiếc ví nằm trên Desktop." Câu hỏi xác minh do người tham gia tự nghĩ.\\
+\hline
+Test steps &
+1. Đọc nhiệm vụ và hỏi người tham gia đã hiểu chưa. Không giới thiệu giao diện. \newline
+2. Nói "Bắt đầu" và bấm giờ. \newline
+3. Không trả lời câu hỏi về giao diện. Nếu bị hỏi, chỉ nói "Bạn cứ làm theo cách bạn nghĩ". Ghi lại các lần hỏi, các lỗi hiện ra và chỗ người tham gia dừng lâu. \newline
+4. Dừng đồng hồ khi trang chi tiết của bài vừa đăng hiện ra. Quá 5 phút mà chưa xong thì dừng. \newline
+5. Mở bài vừa đăng, kiểm tra: đúng loại Nhặt được; có tiêu đề, danh mục, cơ sở; thời gian không ở tương lai; có câu hỏi xác minh và liên hệ hợp lệ. \newline
+6. Hỏi ba câu: bước nào khó nhất, có ô nào không hiểu, muốn sửa gì. \newline
+7. Ghi kết quả vào phiếu rồi chuyển sang người tiếp theo.\\
+\hline
+Expected result &
+Ít nhất 4/5 người đăng được bài hợp lệ trong vòng 180 giây mà không cần ai chỉ. \newline
+Một lượt bị tính là không đạt nếu người dẫn phải chỉ cách làm, hoặc bài đăng thiếu hay sai thông tin ở bước 5. \newline
+Vấn đề gặp phải được ghi thành issue, kèm mã màn hình và số thứ tự control, ví dụ "SCR-06, control 9".\\
+\hline
+Post-conditions &
+Xóa các bài thử trên staging. Video chỉ dùng trong nhóm và xóa sau khi nộp PA5. Phiếu kết quả không ghi họ tên, lưu ở \texttt{docs/test/}.\\
+\hline
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\subsubsection{Test Case TC-NF-08}
+
+\begin{longtable}{|p{.32\textwidth}|p{.57\textwidth}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value}\\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value}\\
+\hline
+\endhead
+Test case ID & TC-NF-08\\
+\hline
+Title & Verify main screens have no horizontal scroll in Chrome, Firefox and Safari from 360 to 1920 px\\
+\hline
+Related requirement / use case & NFR-04 / UC-01–UC-13\\
+\hline
+Technique & Compatibility matrix; BVA (360 và 1920 px là biên, 768 và 1366 px là giá trị giữa)\\
+\hline
+Priority & High\\
+\hline
+Pre-conditions &
+1. Bản build đã có trên staging. Có sẵn tài khoản sinh viên và Admin mẫu. \newline
+2. Playwright đã cài đủ chromium, firefox và webkit. \newline
+3. Chrome và Firefox bản mới nhất trên Windows hoặc Ubuntu. Safari bản mới nhất trên iPhone, và trên macOS nếu có máy.\\
+\hline
+Test data &
+Kích thước màn hình: 360$\times$800, 768$\times$1024, 1366$\times$768, 1920$\times$1080. \newline
+Màn hình cần thử: SCR-01, 02a, 03, 04, 04b, 05, 06 (cả lúc đang báo lỗi), 07, 08, 09, 09b, 10, 11, 12, 13, 14, 15. \newline
+Một bài mẫu có tiêu đề dài đúng 200 ký tự (giới hạn của cột \texttt{title}), phần mô tả chứa một chuỗi dài liền không dấu cách, và đủ 5 ảnh. Bài này dùng để xem chữ có tràn ra ngoài khung không.\\
+\hline
+Test steps &
+1. Chạy bộ Playwright. Với mỗi trình duyệt, kích thước và màn hình: mở trang, chờ tải xong, kiểm tra \texttt{scrollWidth} của trang không lớn hơn \texttt{innerWidth}, rồi chụp ảnh. \newline
+2. So các ảnh 360 px với frame SCR-04m, SCR-05m, SCR-06m trên Figma. \newline
+3. Ở 360 và 1920 px, trên từng trình duyệt, thử bằng tay các thao tác chính: tìm kiếm và chọn bộ lọc (SCR-04), đổi ảnh (SCR-05), bấm đăng khi form còn thiếu để hiện lỗi (SCR-06), mở rồi đóng popup (SCR-08, SCR-10, SCR-09b), chọn một dòng trong hàng đợi (SCR-12). \newline
+4. Ở 360 px, dùng DevTools đo nút chính và icon chuông thông báo. \newline
+5. Ghi Đạt hoặc Không đạt cho từng ô vào checklist. Lỗi nào cũng tạo issue, kèm ảnh, tên trình duyệt và độ rộng.\\
+\hline
+Expected result &
+Không trang nào bị cuộn ngang. Không có chữ hay nút bị cắt hoặc đè lên nhau. \newline
+Các thao tác ở bước 3 dùng được trên cả ba trình duyệt. \newline
+Ở 360 px, bố cục giống frame di động của PA3: một cột, nút chính rộng hết khung. \newline
+Nút và icon ở bước 4 có vùng chạm ít nhất 44$\times$44 px. \newline
+SCR-12 chưa có frame di động ở PA3. Nếu bảng hàng đợi quá rộng thì chỉ được cuộn ngang bên trong khung bảng, không được làm cả trang cuộn ngang.\\
+\hline
+Post-conditions & Giữ lại ảnh Playwright để so sánh khi chạy hồi quy. Checklist lưu ở \texttt{docs/test/}.\\
+\hline
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\subsubsection{Test Case TC-NF-10}
+
+\begin{longtable}{|p{.32\textwidth}|p{.57\textwidth}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value}\\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value}\\
+\hline
+\endhead
+Test case ID & TC-NF-10\\
+\hline
+Title & Verify uptime $\geq$ 99\% during Weeks 10–11 with checks every 5 minutes\\
+\hline
+Related requirement / use case & NFR-05\\
+\hline
+Technique & Monitoring\\
+\hline
+Priority & High\\
+\hline
+Pre-conditions &
+1. Bản prod đã deploy xong trước ngày đầu tuần 10. \newline
+2. \texttt{GET /health} trả 200 khi API và CSDL đều chạy, và trả mã lỗi (ví dụ 503) khi không truy vấn được CSDL. \newline
+3. Nhóm đã có tài khoản UptimeRobot. Email cảnh báo gửi về Developer và Tester. \newline
+4. Đã chạy thử monitor 2–3 ngày trước tuần 10 để chắc cấu hình đúng.\\
+\hline
+Test data &
+M1 kiểm tra \texttt{https://<api>/health}, M2 kiểm tra \texttt{https://<web-app>/}. Cả hai chạy 5 phút một lần. \newline
+Thời gian đo: từ 00:00 ngày đầu tuần 10 đến 23:59 ngày cuối tuần 11. Tổng cộng 14 ngày, khoảng 4.032 lần kiểm tra cho mỗi monitor.\\
+\hline
+Test steps &
+1. Bật M1 và M2 đúng giờ bắt đầu và ghi lại giờ bật. \newline
+2. Mỗi lần có email cảnh báo, Tester tạo issue ghi lúc nào bị, bị bao lâu, vì sao và đã sửa thế nào. \newline
+3. Không tạm dừng monitor. Thời gian deploy hay bảo trì cũng vẫn tính. \newline
+4. Cuối tuần 10, lúc nộp PA5, xuất báo cáo tạm tính và ghi kết quả NFR-05 là Pending (Mục 2.6). Nếu M1 hoặc M2 đang dưới 99\%, hoặc sự cố cứ lặp lại do gói miễn phí, nhóm bàn có nâng gói theo ADR-004 không. \newline
+5. Cuối tuần 11, xuất báo cáo uptime của M1 và M2 (nếu gói miễn phí không cho xuất file thì chụp màn hình), lưu vào \texttt{docs/test/}. \newline
+6. So số lần lỗi trong báo cáo với các issue đã tạo ở bước 2.\\
+\hline
+Expected result &
+Uptime của M1 và M2 đều từ 99\% trở lên, tức tổng thời gian ngừng không quá khoảng 201 phút. \newline
+Lần ngừng nào cũng có issue đi kèm.\\
+\hline
+Post-conditions & Giữ monitor chạy đến hết buổi demo cuối kỳ. Báo cáo cuối tuần 11 dùng để chuyển NFR-05 từ Pending sang kết quả chính thức.\\
 \hline
 \end{longtable}
