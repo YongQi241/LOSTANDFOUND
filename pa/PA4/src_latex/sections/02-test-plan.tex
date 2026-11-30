@@ -1,3 +1,4 @@
+﻿% !TeX root = ../main.tex
 \section{Test Plan}
 \subsection{Objectives and Scope}
 
@@ -20,13 +21,236 @@ Acceptance & Acceptance criteria of Must-have features & Tester + BA & \\
 \end{longtable}
 
 \subsection{Test Types}
+\label{sec:test-types}
 
-[Functional, non-functional (performance, security, usability -- link to NFR IDs), regression. State which types apply and how.]
+Nhóm chia việc kiểm thử thành ba loại: kiểm thử chức năng, kiểm thử phi chức
+năng và kiểm thử hồi quy. Phần phi chức năng dựa trên NFR-01 đến NFR-05 ở PA2
+(Mục 5.2). Các con số và cách đo giữ nguyên như đã cam kết, phần này chỉ nói rõ
+hơn về dữ liệu, môi trường và khi nào thì coi là đạt.
+
+Môi trường kiểm thử lấy theo PA3 (Bảng 12). Staging gồm bản preview trên
+Vercel, một Render service riêng và Supabase project “dev” có dữ liệu mẫu.
+Prod dùng cho demo và đo uptime ở tuần 10–11. Bảng dưới đây tóm tắt các loại
+kiểm thử nhóm sẽ làm.
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.15}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.19}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.32}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.18}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.16}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Test type} & \tableheader{Scope} & \tableheader{Approach} & \tableheader{Tools} & \tableheader{When} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{TableBlue}
+\tableheader{Test type} & \tableheader{Scope} & \tableheader{Approach} & \tableheader{Tools} & \tableheader{When} \\
+\hline
+\endhead
+Functional &
+FR-01 đến FR-09 (FR-10 nếu làm kịp), UC-01 đến UC-14, BR-01 đến BR-04 &
+Viết ca từ use case và acceptance criteria. Chọn dữ liệu bằng EP, BVA, bảng
+quyết định và chuyển trạng thái (Mục 2.4 và Mục 3). &
+Jest, Supertest, Vitest, Playwright, Postman &
+Tuần 8–10 \\
+\hline
+Performance (NFR-01) &
+Tìm kiếm và lọc bài (UC-03) &
+Load test 100 người dùng ảo trong 5 phút trên staging. Đạt khi P95 không quá
+2 giây. &
+k6 &
+Chạy thử tuần 9, đo chính thức tuần 10 \\
+\hline
+Security (NFR-02) &
+Thông tin liên hệ (BR-02) và HTTPS &
+Gọi API bằng từng loại tài khoản rồi kiểm tra mã trạng thái và nội dung trả
+về. Kiểm tra HTTP có tự chuyển sang HTTPS. &
+Jest, Supertest, Postman (chạy bằng Newman), curl &
+Mỗi PR; staging và prod trước demo \\
+\hline
+Usability (NFR-03) &
+Tạo bài đăng (UC-05, SCR-06) &
+5 sinh viên lần đầu dùng hệ thống tự đăng bài, nhóm bấm giờ. Đạt khi ít nhất
+4/5 người xong trong 3 phút. &
+Đồng hồ, ghi màn hình, phiếu ghi chép &
+Tuần 10 \\
+\hline
+Compatibility (NFR-04) &
+SCR-01 đến SCR-15 &
+Thử trên Chrome, Firefox, Safari ở 360, 768, 1366, 1920 px. Trang không được
+cuộn ngang và thao tác vẫn dùng được. &
+Playwright, Chrome DevTools, 1 Android, 1 iPhone &
+Tuần 9–10 \\
+\hline
+Availability (NFR-05) &
+Web app và API &
+Theo dõi mỗi 5 phút trong tuần 10–11. Đạt khi uptime từ 99\% trở lên. &
+UptimeRobot &
+Tuần 10–11 \\
+\hline
+Accessibility &
+Phần còn lại của PA3 Mục 6.3 &
+Kiểm tra phím Tab, vòng focus và popup trên trang thật. &
+Playwright, kiểm tra tay &
+Tuần 9–10 \\
+\hline
+Regression &
+Các ca đã đạt &
+Chạy tự động ở mỗi PR, smoke test sau khi deploy, chạy lại toàn bộ trước
+demo. &
+GitHub Actions, Playwright, Postman &
+Suốt PA5 \\
+\hline
+\end{longtable}
+
+\subsubsection{Functional Testing}
+
+Kiểm thử chức năng kiểm tra hệ thống có làm đúng các FR và quy tắc nghiệp vụ
+hay không. Mức kiểm thử và kỹ thuật thiết kế ca được trình bày ở Mục 2.2, 2.4
+và Mục 3. Xem lại thiết kế PA3, nhóm thấy có vài chỗ dễ sai, mà sai thì hậu
+quả nặng, nên sẽ ưu tiên viết ca cho các chỗ này trước:
+\begin{itemize}
+  \item Vòng đời của Post và Claim (PA3 Mục 4.5). Cần thử cả phép chuyển hợp lệ
+        lẫn phép bị cấm, ví dụ sửa bài đã RESOLVED hay chấp nhận Claim khi bài
+        không còn ACTIVE.
+  \item Các thao tác đổi nhiều bản ghi cùng lúc như chấp nhận Claim, gỡ bài,
+        khóa tài khoản. Nếu lỗi giữa chừng thì mọi thay đổi phải được hoàn tác.
+  \item Hai người thao tác cùng lúc: hai lần chấp nhận Claim đồng thời, gửi
+        Claim trùng, báo cáo trùng.
+  \item Phân quyền: sinh viên gọi thẳng endpoint \texttt{/admin} phải bị từ
+        chối (AC-F05-07).
+\end{itemize}
+
+Riêng AC-F02-01 và AC-F05-02 ở PA2 vẫn mô tả việc duyệt bài trước khi đăng.
+PA3 đã đổi sang hậu kiểm (PA3 Mục 8, thay đổi 1), nên ca kiểm thử của hai tiêu
+chí này sẽ kiểm theo cách mới: bài hợp lệ hiện ngay với trạng thái “Đang mở”.
+
+\subsubsection{Non-functional Testing}
+
+\paragraph{NFR-01 -- Performance.}
+Đối tượng đo là API tìm kiếm \texttt{GET /posts}, gồm từ khóa, bộ lọc và phân
+trang 20 bài. Tester dùng k6 cho 100 người dùng ảo gửi request liên tục trong
+5 phút trên staging. Mỗi người dùng ảo nghỉ 1 giây giữa hai lần gửi. Kết quả
+đạt khi P95 thời gian phản hồi không quá 2 giây.
+
+Nhóm đặt thêm điều kiện tỉ lệ lỗi dưới 1\%. Request lỗi thường trả về rất
+nhanh, nếu không chặn thì P95 có thể đẹp hơn thực tế.
+
+Render gói miễn phí sẽ ngủ khi không có request (ADR-004). Vì vậy trước khi đo,
+Tester gọi \texttt{/health} để API chạy lại và ghi thời gian của request đầu
+tiên này vào báo cáo như kết quả cold start. Con số này được báo cáo riêng,
+không gộp vào P95, vì NFR-01 đo lúc hệ thống đang chạy, còn việc giữ API không
+ngủ thuộc NFR-05. Nếu không đạt, Developer xem các truy vấn chậm bằng
+\texttt{EXPLAIN ANALYZE} để sửa. Nếu nguyên nhân là giới hạn của gói miễn phí,
+nhóm dùng phương án dự phòng trong ADR-004 là nâng gói Render (rủi ro R7).
+Ca kiểm thử: TC-NF-01, TC-NF-02.
+
+\paragraph{NFR-02 -- Security.}
+Phần này có hai nội dung.
+
+Thứ nhất là thông tin liên hệ. Theo ADR-005, chỉ \texttt{GET /posts/:id/contact}
+và \texttt{GET /claims/:id/contact} được phép trả liên hệ. PA2 nêu ba loại tài
+khoản cần thử: Khách, Sinh viên khác và Claimant chưa được chấp nhận. Đọc lại
+PA3 Mục 4.3.7, nhóm thấy còn vài trường hợp dễ bị bỏ sót:
+\begin{itemize}
+  \item Claimant đã bị từ chối.
+  \item Claimant được chấp nhận, nhưng ở một bài khác.
+  \item Admin, vì Admin không có quyền xem liên hệ mặc định.
+\end{itemize}
+Vì vậy các trường hợp được gom lại thành bảng quyết định ở Mục 3.2. Dữ liệu
+mẫu dùng số điện thoại và chuỗi “đánh dấu” riêng, nhờ vậy có thể tìm trong
+toàn bộ response chứ không chỉ kiểm tra một tên trường. Bộ test này chạy tự
+động trong CI ở mỗi PR.
+
+Thứ hai là HTTPS. Truy cập web app hoặc API bằng \texttt{http://} phải được
+chuyển sang \texttt{https://} với cùng đường dẫn. Web app cũng không được gửi
+request nào bằng \texttt{http://}. Ca kiểm thử: TC-NF-03 đến TC-NF-06.
+
+\paragraph{NFR-03 -- Usability.}
+Nhóm mời 5 sinh viên chưa dùng US-Recovery lần nào và không thuộc nhóm T011.
+Mỗi người tự đăng một bài “Nhặt được” trên SCR-06, không ai hướng dẫn.
+Thời gian tính từ lúc người tham gia bắt đầu ở Trang chủ (đã đăng nhập sẵn)
+đến khi trang chi tiết của bài vừa đăng hiện ra. Phần đăng ký không tính, vì
+NFR-03 chỉ nói về việc tạo bài. Đạt khi có ít nhất 4/5 người làm xong trong
+3 phút.
+
+Nhóm chọn bài “Nhặt được” vì form loại này nhiều ô nhất, có thêm câu hỏi
+xác minh. Designer dẫn buổi test; Tester bấm giờ và ghi chép. Ca kiểm thử:
+TC-NF-07.
+
+\paragraph{NFR-04 -- Compatibility.}
+Nhóm thử trên Chrome, Firefox, Safari bản mới nhất, ở bốn độ rộng như PA2:
+360, 768, 1366 và 1920 px. 360 và 1920 px là hai biên của yêu cầu; 768 và
+1366 px là kích thước hay gặp của máy tính bảng và laptop.
+
+Playwright chạy trên Chromium, Firefox và WebKit để kiểm tra trang có bị cuộn
+ngang không, đồng thời chụp ảnh để so với Figma. Safari thật được kiểm bằng
+tay trên iPhone, và trên macOS nếu nhóm mượn được máy. Ca kiểm thử: TC-NF-08,
+TC-NF-09.
+
+\paragraph{NFR-05 -- Availability.}
+Trong tuần 10–11, UptimeRobot kiểm tra hai địa chỉ, 5 phút một lần:
+\texttt{GET /health} của API và trang chủ web app. Endpoint \texttt{/health}
+có chạy một truy vấn nhẹ vào CSDL, nên CSDL lỗi thì monitor cũng báo lỗi.
+
+Đạt khi uptime của mỗi địa chỉ từ 99\% trở lên. Nói cách khác, trong 14 ngày
+hệ thống không được ngừng quá khoảng 201 phút. Lần ngừng nào cũng được ghi
+thành issue. Cuối tuần 10, lúc nộp PA5, nhóm xuất báo cáo tạm tính và ghi kết
+quả NFR-05 là Pending như Mục 2.6. Nếu số liệu lúc đó cho thấy khó đạt thì
+nhóm dùng phương án dự phòng của ADR-004.
+
+Kiểm tra 5 phút một lần thì sự cố ngắn hơn 5 phút có thể không bị phát hiện.
+Tuy vậy, đây là cách đo nhóm đã chốt từ PA2. Ca kiểm thử: TC-NF-10.
+
+\paragraph{Accessibility.}
+Ở PA3 Mục 6.3, màu chữ và kích thước vùng chạm đã được kiểm trên Figma. Những
+tiêu chí phải có trang chạy thật mới kiểm được thì đưa vào TC-NF-11: thứ tự
+phím Tab, vòng focus, Esc đóng popup, focus không thoát ra ngoài SCR-09b.
+
+\subsubsection{Regression Testing}
+
+Ở mỗi pull request, GitHub Actions chạy ESLint, unit test và integration test
+(PA3 Bảng 10). PR có test lỗi thì không được merge. Bộ test liên hệ TC-NF-03
+đến TC-NF-05 nằm trong bước này, nên ai sửa DTO hay endpoint thì cũng bị kiểm
+lại ngay.
+
+Sau mỗi lần deploy lên staging, Tester chạy smoke test gồm các ca High của
+luồng Must-have: đăng nhập, tìm kiếm, tạo bài, gửi và chấp nhận Claim, kiểm
+duyệt. Khi sửa xong một lỗi, Tester chạy lại ca đã phát hiện ra lỗi đó, rồi
+chạy thêm các ca cùng yêu cầu dựa theo ma trận truy vết ở Mục 5.
+
+Các ca phi chức năng được chạy lại khi có thay đổi liên quan:
+\begin{itemize}
+  \item Sửa truy vấn tìm kiếm, index hoặc phân trang: chạy lại TC-NF-01 và
+        TC-NF-02.
+  \item Sửa layout, CSS hoặc component dùng chung: chạy lại TC-NF-08 và
+        TC-NF-11.
+  \item Đổi cấu hình deploy, tên miền hoặc biến môi trường: chạy lại TC-NF-06.
+\end{itemize}
+Trước khi chốt bản demo tuần 10 và trước khi nộp PA5, nhóm chạy lại toàn bộ.
+
+\subsubsection{Not Tested}
+
+Một số loại kiểm thử nhóm không làm:
+\begin{itemize}
+  \item Stress test hay soak test với hơn 100 người dùng: NFR-01 không yêu
+        cầu, và gói miễn phí cũng không chịu được.
+  \item Load test trên prod: làm vậy sẽ ảnh hưởng số liệu uptime của NFR-05
+        và dữ liệu demo.
+  \item Kiểm thử xâm nhập: ngoài phạm vi môn học. Phần bảo mật chỉ kiểm theo
+        NFR-02 và phân quyền.
+  \item Đo tải dịch vụ email: Brevo gói miễn phí chỉ cho 300 email mỗi ngày,
+        nên chỉ kiểm thử việc gửi có chạy đúng không.
+  \item Đánh giá WCAG đầy đủ bằng trình đọc màn hình: chỉ kiểm phần cơ bản ở
+        TC-NF-11.
+\end{itemize}
 \subsection{Test Design Techniques}
 
 Kiểm thử US-Recovery dựa trên yêu cầu và Use Case của PA2, đối chiếu với thiết kế và các thay đổi yêu cầu tại PA3, mục 8. 
 Phạm vi kiểm thử ưu tiên các tính năng Must-have 
-(F01--F05, FR-01--FR-08, UC-01--UC-13). 
+(F01–F05, FR-01–FR-08, UC-01–UC-13). 
 F06 (FR-09) được kiểm thử nếu triển khai trong PA5; 
 F07 (OCR) và F08 (AI Smart Matching) không thuộc phạm vi 
 kiểm thử bắt buộc.
@@ -248,7 +472,7 @@ thanh cuộn ngang.
 \textbf{NFR-05 -- Availability} & Monitoring, Threshold Verification
 &
 Sử dụng UptimeRobot giám sát endpoint 
-\texttt{/health} mỗi 5 phút trong tuần 10--11. 
+\texttt{/health} mỗi 5 phút trong tuần 10–11. 
 Hệ thống phải đạt uptime ≥ 99. 
 Xuất báo cáo vào cuối tuần 11.
 \\ \hline
@@ -302,7 +526,7 @@ các điều kiện sau được đáp ứng:
 
     \item \textbf{Test Documentation Readiness:}
     Test Plan, Test Cases, Expected Results và 
-    Requirements--Test Traceability Matrix đã được 
+    Requirements–Test Traceability Matrix đã được 
     Tester, BA và các thành viên liên quan rà soát.
 
     \item \textbf{Build Readiness:}
@@ -353,8 +577,8 @@ Quá trình kiểm thử được xem là hoàn thành khi
     \item \textbf{Test Execution:}
     100\% Test Case thuộc phạm vi Must-have đã được 
     thực thi trên phiên bản ứng viên cuối cùng. 
-    Tất cả yêu cầu FR-01--FR-08 và Use Case 
-    UC-01--UC-13 phải được truy vết đến ít nhất 
+    Tất cả yêu cầu FR-01–FR-08 và Use Case 
+    UC-01–UC-13 phải được truy vết đến ít nhất 
     một Test Case.
 
     \item \textbf{Test Pass Rate:}
@@ -397,12 +621,12 @@ Quá trình kiểm thử được xem là hoàn thành khi
     và tính toàn vẹn của Claim Workflow.
 
     \item \textbf{Non-functional Requirements:}
-    Các yêu cầu phi chức năng NFR-01--NFR-04 
+    Các yêu cầu phi chức năng NFR-01–NFR-04 
     phải đạt các tiêu chí đo lường được xác định 
     tại PA2, mục 5.2.
 
     Đối với NFR-05, hệ thống phải đạt uptime 
-    $\geq 99\%$ trong tuần 10--11. Nếu thời gian 
+    $\geq 99\%$ trong tuần 10–11. Nếu thời gian 
     giám sát chưa kết thúc tại thời điểm bàn giao 
     PA5, kết quả được ghi nhận là Pending và 
     xác nhận vào cuối tuần 11.
@@ -787,7 +1011,7 @@ Security Testing & Khi các chức năng xác thực, phân quyền và xử lý
 Performance Testing & Khi chức năng tìm kiếm và lọc bài đăng được triển khai trên môi trường staging & Ban đầu và sau các thay đổi lớn về hiệu năng & Dev, Tester \\ \hline
 Usability Testing & Khi các giao diện và luồng tương tác chính được hoàn thiện & Ban đầu và sau các thay đổi lớn về giao diện & Designer, Tester \\ \hline
 Compatibility Testing & Khi giao diện thích ứng với các kích thước màn hình được hoàn thiện & Ban đầu và sau các thay đổi lớn về giao diện & Designer, Tester \\ \hline
-Availability Monitoring & Trong tuần 10--11 theo NFR-05 & Tự động mỗi 5 phút & Tester \\ \hline
+Availability Monitoring & Trong tuần 10–11 theo NFR-05 & Tự động mỗi 5 phút & Tester \\ \hline
 Retesting & Sau khi lỗi được khắc phục & Theo từng lỗi đã sửa & Tester \\ \hline
 Regression Testing & Sau khi sửa lỗi, tích hợp chức năng hoặc thay đổi hệ thống & Theo từng thay đổi hoặc phiên bản liên quan & Dev, Tester \\ \hline
 Acceptance Testing & Khi toàn bộ chức năng Must-have được triển khai và hệ thống có phiên bản ổn định & Trước khi nghiệm thu & BA, Tester \\ \hline
@@ -851,7 +1075,7 @@ k6 & Kiểm thử hiệu năng & Mô phỏng 100 người dùng ảo đồng th�
 Đồng hồ bấm giờ và bảng quan sát & Kiểm thử tính khả dụng & Đo thời gian hoàn thành thao tác tạo bài đăng của 5 người dùng lần đầu sử dụng hệ thống theo NFR-03. & Designer, Tester \\ \hline
 Chrome DevTools & Responsive Testing & Kiểm tra giao diện tại các kích thước màn hình 360 px, 768 px, 1366 px và 1920 px. & Designer \\ \hline
 Chrome, Firefox, Safari & Kiểm thử tính tương thích & Kiểm tra chức năng và tính nhất quán của giao diện trên các trình duyệt và thiết bị được hỗ trợ theo NFR-04. & Designer, Tester \\ \hline
-UptimeRobot & Giám sát tính sẵn sàng & Kiểm tra trạng thái hoạt động của hệ thống mỗi 5 phút trong tuần 10--11, xác minh tỷ lệ uptime đạt tối thiểu 99\% theo NFR-05. & Tester \\ \hline
+UptimeRobot & Giám sát tính sẵn sàng & Kiểm tra trạng thái hoạt động của hệ thống mỗi 5 phút trong tuần 10–11, xác minh tỷ lệ uptime đạt tối thiểu 99\% theo NFR-05. & Tester \\ \hline
 GitHub Issues & Defect Management & Ghi nhận lỗi, các bước tái hiện, mức độ nghiêm trọng, mức độ ưu tiên, ca kiểm thử liên quan và trạng thái xử lý. & Tất cả thành viên \\ \hline
 GitHub Projects & Quản lý tiến độ kiểm thử & Theo dõi nhiệm vụ, phân công trách nhiệm, quan hệ phụ thuộc và trạng thái hoàn thành. & Lead, Tester \\ \hline
 GitHub Actions  & Tự động hóa thực thi kiểm thử & Tự động thực thi các ca kiểm thử phù hợp khi có thay đổi mã nguồn hoặc pull request, nếu quy trình CI được thiết lập. & Dev \\ \hline
@@ -1064,7 +1288,7 @@ cho thiết bị thật.
 tính sẵn sàng của hệ thống}
 
 NFR-05 yêu cầu hệ thống có uptime tối thiểu 
-99\% trong tuần 10--11. Kết quả giám sát 
+99\% trong tuần 10–11. Kết quả giám sát 
 có thể chưa hoàn chỉnh tại thời điểm 
 nộp PA5.
 
