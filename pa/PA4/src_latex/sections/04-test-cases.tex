@@ -18,6 +18,30 @@
 \endhead
 % Tester: thêm các ca chức năng (TC-01, TC-02, ...) ngay dưới dòng này.
 % Mỗi dòng có dạng: ID & Title & Req. / use case & Technique & Priority & Automated?\\ \hline
+TC-F01 & Verify registration, verification and role access for approved/unapproved university email domains &
+FR-01, FR-02 / UC-01, UC-02, UC-10; BR-01; AC-F01-01--05, AC-F05-07 & Decision table, EP & High & Partial\\
+\hline
+TC-F02 & Verify post creation, validation and immediate publication under PA3 rules &
+FR-03 / UC-05, UC-06; BR-01, BR-02; AC-F02-01--05 & EP, BVA, state transition & High & Partial\\
+\hline
+TC-F03 & Verify keyword search, combined filters and empty results &
+FR-04 / UC-03, UC-04; AC-F03-01--06 & EP, BVA & High & Partial\\
+\hline
+TC-F04 & Verify Claim submission evidence and eligibility conditions &
+FR-05 / UC-07; BR-01, BR-02; AC-F04-01, AC-F04-02, AC-F04-06 & Decision table, EP & High & Partial\\
+\hline
+TC-F05 & Verify Claim approval/rejection, post resolution and contact access &
+FR-06 / UC-08; BR-02, BR-04 (PA3); AC-F04-03--06 & Decision table, state transition & High & Partial\\
+\hline
+TC-F06 & Verify report deduplication and the three-distinct-reporters threshold &
+FR-07 / UC-09; BR-03; PA3 Section 8 change 2 & Decision table, BVA & High & Partial\\
+\hline
+TC-F07 & Verify Admin moderation decisions and role restrictions &
+FR-07, FR-02 / UC-09, UC-10; BR-03; AC-F05-01--03, AC-F05-07 & Decision table, state transition & High & Partial\\
+\hline
+TC-F08 & Verify Admin category and school request management &
+FR-08 / UC-11--UC-13; AC-F05-04--06 & Requirements-based, EP & Medium & Partial\\
+\hline
 TC-NF-01 & Verify search/filter P95 $\leq$ 2 s with 100 virtual users for 5 minutes &
 NFR-01 / UC-03 & Load test (k6) & High & Yes (k6 on staging)\\
 \hline
@@ -52,6 +76,124 @@ TC-NF-11 & Verify keyboard navigation, visible focus and focus trap in popups SC
 PA3 Mục 6.3; NFR-03, NFR-04 / UC-07–UC-09 & Checklist & Medium & Partial (Playwright)\\
 \hline
 \end{longtable}
+
+\subsection{Functional Case Specifications (BA draft)}
+Các ca dưới đây bao phủ luồng bình thường, thay thế và ngoại lệ cho FR-01--
+FR-08. Dữ liệu kiểm thử phải dùng tài khoản và bài đăng mẫu; không dùng dữ
+liệu cá nhân thật. Kết quả thực tế sẽ được Tester ghi ở PA5.
+
+\subsubsection{TC-F01 -- Đăng ký, xác minh và quyền theo vai trò}
+\textbf{References:} FR-01, FR-02; UC-01, UC-02, UC-10; BR-01;
+AC-F01-01--05, AC-F05-07. \textbf{Technique/Priority:} decision table, EP / High.
+\textbf{Preconditions/data:} miền trường .edu.vn đang được duyệt (bao gồm
+hai miền nêu ở AC-F01-01), miền .edu.vn chưa được duyệt, miền không phải
+.edu.vn, email trùng; một yêu cầu thêm trường/miền đang chờ; tài khoản
+Student chưa xác minh/đã xác minh, Guest và Admin.
+\textbf{Steps:} (1) Đăng ký bằng từng loại miền. (2) thử đăng ký bằng miền
+đang chờ duyệt. (3) Admin duyệt yêu cầu trường mới rồi thử đăng ký bằng
+miền đó; lặp lại với một yêu cầu bị từ chối. (4) thử email trùng. (5) xác
+minh tài khoản hợp lệ và thử tạo bài/gửi Claim trước xác minh. (6) gọi thao
+tác quản trị bằng Student rồi bằng Admin.
+\textbf{Expected:} chỉ miền .edu.vn gắn với trường đã được duyệt mới được
+đăng ký; miền mới trở thành hợp lệ sau khi Admin duyệt UC-13, miền đang chờ
+hoặc bị từ chối và miền ngoài .edu.vn bị từ chối. Email trùng bị từ chối.
+Chưa xác minh thì không được tạo bài/Claim; Student bị từ chối quyền quản
+trị, Admin được vào chức năng quản trị.
+
+\subsubsection{TC-F02 -- Tạo bài hợp lệ và xử lý dữ liệu bài đăng}
+\textbf{References:} FR-03; UC-05, UC-06; BR-01, BR-02;
+AC-F02-01--05; PA3 Section 8 changes 1, 3, 5.
+\textbf{Technique/Priority:} EP, BVA, state transition / High.
+\textbf{Preconditions/data:} Student đã xác minh; dữ liệu bài Mất và Nhặt,
+thời gian quá khứ/hợp lệ và tương lai; 0, 1, 5 và 6 ảnh; JPG/PNG, định
+dạng sai; 5 MB và trên 5 MB.
+\textbf{Steps:} gửi bài Mất không ảnh; gửi bài Nhặt không ảnh rồi thêm một
+ảnh hợp lệ và gửi lại; thử 6 ảnh, định dạng sai, ảnh trên 5 MB; gửi một
+bài thiếu trường bắt buộc và một bài có thời gian tương lai; sau đó sửa bài
+của chính mình và thử sửa bài của người khác.
+\textbf{Expected:} lỗi được chỉ tại trường sai; bài hợp lệ được lưu ACTIVE
+và xuất hiện công khai ngay, không chờ duyệt. Chỉ chủ bài được sửa. Giới
+hạn định dạng/kích thước theo baseline PA4 được áp dụng: bài Mất không ảnh
+được chấp nhận; bài Nhặt không ảnh bị từ chối nhưng được chấp nhận khi có
+1--5 ảnh JPG/PNG, mỗi ảnh không quá 5 MB.
+
+\subsubsection{TC-F03 -- Tìm kiếm và kết hợp bộ lọc}
+\textbf{References:} FR-04; UC-03, UC-04; AC-F03-01--06.
+\textbf{Technique/Priority:} EP, BVA / High.
+\textbf{Preconditions/data:} bài mẫu khác nhau về từ khóa, cơ sở, danh mục,
+ngày và loại Mất/Nhặt; có bài ACTIVE, RESOLVED, REPORTED và CLOSED.
+\textbf{Steps:} tìm từ khóa có kết quả; kết hợp cơ sở, danh mục, thời gian
+và loại bài; thử tiêu chí không có kết quả; xóa bộ lọc.
+\textbf{Expected:} chỉ bài thỏa tất cả điều kiện và trạng thái được phép
+hiển thị; REPORTED/CLOSED bị ẩn công khai theo PA3; trạng thái rỗng cho
+phép sửa/xóa bộ lọc.
+
+\subsubsection{TC-F04 -- Gửi Claim với điều kiện hợp lệ và ngoại lệ}
+\textbf{References:} FR-05; UC-07; BR-01, BR-02; AC-F04-01, AC-F04-02,
+AC-F04-06. \textbf{Technique/Priority:} decision table, EP / High.
+\textbf{Preconditions/data:} bài Nhặt ACTIVE có câu hỏi xác minh; bài Mất
+ACTIVE; bài không ACTIVE; hai tài khoản Student; Claim PENDING đã tồn tại.
+\textbf{Steps:} gửi câu trả lời cho bài Nhặt; thử câu trả lời trống; gửi
+Claim bài Mất với chỉ mô tả, chỉ ảnh, rồi cả hai đều thiếu; thử tự Claim,
+Claim trùng và Claim trên bài không ACTIVE.
+\textbf{Expected:} dữ liệu đủ tạo Claim PENDING; thiếu bằng chứng bắt buộc,
+tự Claim, Claim trùng hoặc bài không ACTIVE bị từ chối. Thông tin liên hệ
+không bị lộ trước khi Claim được chấp nhận.
+
+\subsubsection{TC-F05 -- Chấp nhận/từ chối Claim và cập nhật trạng thái}
+\textbf{References:} FR-06; UC-08; BR-02, BR-04 (PA3);
+AC-F04-03--06. \textbf{Technique/Priority:} decision table, state transition / High.
+\textbf{Preconditions/data:} chủ bài có bài ACTIVE và hai Claim PENDING;
+Claimant đang hoạt động; thêm một dữ liệu Claimant bị khóa.
+\textbf{Steps:} chủ bài xem bằng chứng; chấp nhận một Claim; thử chấp nhận
+Claim thứ hai sau khi bài giải quyết; trên bài ACTIVE khác, từ chối Claim;
+thử mở liên hệ bằng tài khoản không có quyền.
+\textbf{Expected:} chấp nhận hợp lệ chuyển Claim sang ACCEPTED, bài sang
+RESOLVED và Claim PENDING còn lại sang REJECTED; từ chối chỉ chuyển Claim
+sang REJECTED, bài vẫn ACTIVE. Chỉ hai bên đủ điều kiện của Claim đã chấp
+nhận mới đọc được thông tin liên hệ; Admin không có quyền mặc định.
+
+\subsubsection{TC-F06 -- Báo cáo trùng và ngưỡng ba người}
+\textbf{References:} FR-07; UC-09; BR-03; PA3 Section 8 change 2.
+\textbf{Technique/Priority:} decision table, BVA / High.
+\textbf{Preconditions/data:} bài ACTIVE công khai và ba tài khoản Student
+khác nhau, mỗi tài khoản có thể gửi báo cáo.
+\textbf{Steps:} tài khoản 1 báo cáo; thử báo cáo lại bằng tài khoản 1; tài
+khoản 2 gửi; kiểm tra; tài khoản 3 gửi; kiểm tra danh sách công khai và
+hàng đợi Admin.
+\textbf{Expected:} báo cáo trùng không tăng số người; dưới ngưỡng bài vẫn
+ACTIVE; báo cáo thứ ba từ người khác nhau chuyển bài REPORTED, ẩn khỏi tìm
+kiếm và xuất hiện trong hàng đợi.
+
+\subsubsection{TC-F07 -- Admin giữ/gỡ bài và kiểm tra quyền}
+\textbf{References:} FR-02, FR-07; UC-09, UC-10; BR-03;
+AC-F05-01--03, AC-F05-07; PA3 Section 8 changes 1--2.
+\textbf{Technique/Priority:} decision table, state transition / High.
+\textbf{Preconditions/data:} một bài REPORTED trước đó ACTIVE, một bài
+REPORTED trước đó RESOLVED; một Student vi phạm và một Admin; Student và
+Admin kiểm thử; lý do gỡ/khóa hợp lệ hoặc trống.
+\textbf{Steps:} Student gọi thao tác Admin; Admin chọn KEEP cho bài thứ
+nhất; Admin REMOVE bài thứ hai với lý do; thử REMOVE thiếu lý do; khóa
+Student vi phạm với lý do; thử khóa Admin khác và thử khóa thiếu lý do.
+\textbf{Expected:} Student và thao tác thiếu lý do bị từ chối, không đổi
+dữ liệu; không cho khóa Admin. KEEP khôi phục đúng trạng thái trước
+REPORTED. REMOVE đóng/ẩn bài, hủy Claim PENDING liên quan và ghi nhận lý
+do. Khóa Student kết thúc phiên, ẩn bài đang mở, hủy Claim PENDING do tài
+khoản đó gửi và ghi nhận lý do.
+
+\subsubsection{TC-F08 -- Quản lý danh mục và yêu cầu bổ sung trường}
+\textbf{References:} FR-08; UC-11--UC-13; AC-F05-04--06.
+\textbf{Technique/Priority:} requirements-based, EP / Medium.
+\textbf{Preconditions/data:} Admin đăng nhập; danh mục chưa dùng và danh
+mục đang được bài đăng tham chiếu; yêu cầu bổ sung trường PENDING hợp lệ
+với miền .edu.vn chưa được duyệt.
+\textbf{Steps:} thêm/sửa danh mục; thử xóa danh mục đang dùng; duyệt một
+yêu cầu trường/miền; từ chối yêu cầu khác; kiểm tra đăng ký với miền được
+duyệt và miền bị từ chối; thử các thao tác bằng Student.
+\textbf{Expected:} thay đổi danh mục hợp lệ được lưu; thao tác xóa không
+phá tham chiếu; duyệt/từ chối cập nhật đúng trạng thái và danh sách trường,
+miền đăng ký; chỉ miền được duyệt cho phép đăng ký; Student bị từ chối toàn
+bộ thao tác quản trị.
 
 \subsection{Test Case Specifications}
 
@@ -240,7 +382,7 @@ Pre-conditions &
 1. Chức năng tạo bài (UC-05) đã chạy được trên staging, giao diện SCR-06 đúng thiết kế PA3. \newline
 2. Có 5 sinh viên chưa dùng US-Recovery, không thuộc nhóm T011 và chưa xem Figma. Người tham gia đã đồng ý cho ghi màn hình. \newline
 3. Mỗi người có một tài khoản đã xác minh sẵn. Laptop mở Chrome ở 1366 px, đã đăng nhập và đang ở Trang chủ. \newline
-4. Ảnh \texttt{vi-den.jpg} (dưới 5 MB) để sẵn trên Desktop. Có ảnh này thì ca vẫn chạy được, dù nhóm chốt ảnh là bắt buộc hay không bắt buộc (PA3 Mục 8, mục 5). \newline
+4. Ảnh \texttt{vi-den.jpg} (dưới 5 MB) để sẵn trên Desktop cho tác vụ đăng bài Nhặt đồ; loại bài này yêu cầu ít nhất một ảnh theo baseline PA4. \newline
 5. Designer dẫn buổi test, Tester bấm giờ. Không ai trong phòng được nhắc bài.\\
 \hline
 Test data &
