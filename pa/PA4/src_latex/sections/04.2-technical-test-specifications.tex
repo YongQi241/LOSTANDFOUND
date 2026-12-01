@@ -9,21 +9,24 @@
 \tableheader{Field} & \tableheader{Value} \\ \hline
 \endhead
 Test case ID & TC-DEV-04 \\ \hline
-Title & Verify post creation at the minimum image-count boundary (pending BA confirmation) \\ \hline
+Title & Verify zero-image LOST posts are published and zero-image FOUND posts are rejected \\ \hline
 Related requirement / use case & FR-03 / UC-05 \\ \hline
 Technique / Priority & BVA; API/DB / High \\ \hline
-Automated? & Có thể tự động hóa bằng Jest + Supertest và truy vấn PostgreSQL sau khi BA chốt quy tắc. \\ \hline
+Automated? & Yes. Jest + Supertest và truy vấn PostgreSQL sau khi request kết thúc. \\ \hline
 Pre-conditions &
-BA/P4-02 xác nhận số ảnh tối thiểu trước khi thực thi ca này. API UC-05 chạy trên môi trường kiểm thử; có sinh viên S-OWNER đã xác minh, ACTIVE và token hợp lệ. Cơ sở C1 thuộc trường đã duyệt, danh mục K1 đang hoạt động. Ghi commit SHA và mốc thời gian $T$ của lượt chạy. \\ \hline
+API UC-05 chạy trên môi trường kiểm thử; có sinh viên S-OWNER đã xác minh, ACTIVE và token hợp lệ. Cơ sở C1 thuộc trường đã duyệt, danh mục K1 đang hoạt động. Ghi commit SHA và mốc thời gian $T$ của lượt chạy. \\ \hline
 Test data &
-Hai bộ đầu vào dùng tiêu đề riêng theo mã lượt chạy, C1, K1, thời điểm $T-1$ ngày và liên hệ \texttt{0900000001}. Bộ A chọn LOST, không gửi câu hỏi xác minh. Bộ B chọn FOUND, câu hỏi “Trong ví có những thẻ gì?”. Cả hai bộ đều không đính kèm tệp. \\ \hline
+Hai bộ đầu vào dùng tiêu đề riêng theo mã lượt chạy, C1, K1, thời điểm $T-1$ ngày và liên hệ \texttt{0900000001}. Bộ A chọn LOST, không gửi câu hỏi xác minh. Bộ B chọn FOUND, câu hỏi “Trong ví có những thẻ gì?”. Cả hai bộ đều không đính kèm tệp. Chuẩn bị thêm một ảnh JPG hợp lệ dưới 5 MB cho bước đối chứng. \\ \hline
 Test steps &
 1. Lần lượt gửi \texttt{POST /posts} với từng bộ dữ liệu bằng token S-OWNER. \newline
 2. Ghi phản hồi và ID bài nếu có cho từng yêu cầu. \newline
 3. Qua kết nối CSDL đọc riêng sau khi request kết thúc, đếm bài theo tiêu đề lượt chạy. Nếu có bài, đọc trạng thái, chủ bài, loại bài, số ảnh và bản ghi liên hệ theo ID. \newline
-4. Gọi \texttt{GET /posts} với từ khóa tiêu đề và \texttt{GET /me/posts} bằng token S-OWNER để đối chiếu kết quả. \\ \hline
+4. Gọi \texttt{GET /posts} với từ khóa tiêu đề và \texttt{GET /me/posts} bằng token S-OWNER để đối chiếu kết quả. \newline
+5. Gửi lại bộ B với một ảnh JPG hợp lệ; đọc Post, ảnh và liên hệ sau commit để xác nhận chỉ điều kiện thiếu ảnh gây từ chối ở lần trước. \\ \hline
 Expected result &
-Theo bản bàn giao BA mới cho PA4, bộ A (LOST, 0 ảnh) được tạo ACTIVE với 0 bản ghi ảnh và một bản ghi liên hệ; bộ B (FOUND, 0 ảnh) bị từ chối và không lưu bài hoặc dữ liệu liên quan. Bản bàn giao đang chờ review/xác nhận trước khi chốt ca; chưa gán Pass/Fail. \\ \hline
+Bộ A được tạo thành công: đúng một Post LOST, ACTIVE, thuộc S-OWNER; có 0 bản ghi ảnh và một bản ghi liên hệ đúng dữ liệu gửi. Bài xuất hiện trong kết quả công khai và danh sách của chủ bài. \newline
+Bộ B khi không ảnh bị từ chối với lỗi tại trường ảnh. Không có Post, ảnh hoặc liên hệ mới cho bộ B; không xuất hiện trong hai danh sách. \newline
+Ở bước 5, bộ B được tạo thành công thành một Post FOUND ACTIVE, có đúng một ảnh và một bản ghi liên hệ. Các response tạo bài và danh sách không chứa giá trị liên hệ. \\ \hline
 Post-conditions &
 Lưu kết quả theo mã lượt chạy. Dọn fixture trong CSDL kiểm thử hoặc tạo lại bộ dữ liệu trước khi chạy lại. \\ \hline
 \end{longtable}
