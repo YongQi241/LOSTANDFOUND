@@ -95,11 +95,11 @@ JPEG $\checkmark$; PNG $\checkmark$; GIF, WebP $\times$; tệp văn bản đổi
 Khoảng ngày tìm kiếm\newline UC-03 E2 &
 Bỏ cả hai mốc; hoặc cung cấp hai ngày hợp lệ với ngày đầu $\leq$ ngày cuối. &
 Ngày không tồn tại, sai định dạng hoặc ngày đầu sau ngày cuối. &
-So sánh ngày đầu với ngày cuối: trước 1 ngày $\checkmark$, bằng nhau $\checkmark$, sau 1 ngày $\times$. Kết quả tại các mốc ngày chờ BA xác nhận. \\ \hline
-Thời điểm bài tại biên ngày\newline UC-03 &
-Chờ BA xác nhận quy tắc lấy ngày bắt đầu, ngày kết thúc và múi giờ. &
-Chưa chốt phân vùng tại biên ngày khi thiếu quy tắc được xác nhận. &
-Chuẩn bị bài trước, đúng và sau từng mốc ngày. Kết quả mong đợi tại các mốc được bổ sung sau xác nhận BA. \\ \hline
+So sánh ngày đầu với ngày cuối: trước 1 ngày $\checkmark$, bằng nhau $\checkmark$, sau 1 ngày $\times$. Hai mốc cùng ngày lấy trọn ngày đó theo giờ Việt Nam. \\ \hline
+Thời điểm sự việc tại biên ngày\newline UC-03; bàn giao BA &
+\texttt{incident\_at} nằm trong ngày đầu đến hết ngày cuối theo lịch \texttt{Asia/Ho\_Chi\_Minh}. &
+Sự việc trước ngày đầu hoặc từ đầu ngày kế tiếp sau ngày cuối bị loại khỏi kết quả. &
+Gọi $a$ là 00:00 ngày đầu, $b$ là 00:00 ngày sau ngày cuối. Tại $a-1$ giây: loại; tại $a$ và $b-1$ giây: lấy; tại $b$: loại. \\ \hline
 Số người báo cáo khác nhau\newline UC-09, BR-03; PA3 &
 Sinh viên hợp lệ, khác chủ bài; mỗi người báo cáo bài một lần. &
 Chủ bài tự báo cáo; người chưa xác minh hoặc bị khóa; cùng người báo cáo lại bài đó. &
@@ -107,3 +107,5 @@ Bắt đầu từ bài ACTIVE: 0, 1, 2 reporter PENDING vẫn ACTIVE; người t
 \end{longtable}
 
 Các phép thử ngưỡng báo cáo đếm người có báo cáo PENDING. Sau khi Admin xử lý và giữ bài, báo cáo đã xử lý không đóng góp vào ngưỡng lần tiếp theo; ràng buộc một lần báo cáo cho mỗi cặp người dùng/bài đăng vẫn được giữ theo PA3.
+
+Theo mục 5 của bản bàn giao BA, TC-DEV-07 lọc qua \texttt{GET /posts} bằng \texttt{incident\_at}, quy đổi khoảng ngày Việt Nam thành khoảng UTC $[a,b)$. Với bộ lọc 10/11/2026--10/11/2026, sự việc lúc 00:30 +07 (09/11 17:30 UTC) và 23:59:59 +07 được lấy; 09/11 23:59:59 +07 và 11/11 00:00 +07 bị loại. Bài có sự việc ngày 10/11 nhưng tạo ngày 12/11 vẫn được lấy để kiểm tra bộ lọc dùng thời gian sự việc.

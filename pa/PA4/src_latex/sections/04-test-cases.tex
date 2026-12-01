@@ -124,12 +124,24 @@ hạn định dạng/kích thước theo baseline PA4 được áp dụng: bài 
 \textbf{References:} FR-04; UC-03, UC-04; AC-F03-01--06.
 \textbf{Technique/Priority:} EP, BVA / High.
 \textbf{Preconditions/data:} bài mẫu khác nhau về từ khóa, cơ sở, danh mục,
-ngày và loại Mất/Nhặt; có bài ACTIVE, RESOLVED, REPORTED và CLOSED.
-\textbf{Steps:} tìm từ khóa có kết quả; kết hợp cơ sở, danh mục, thời gian
-và loại bài; thử tiêu chí không có kết quả; xóa bộ lọc.
-\textbf{Expected:} chỉ bài thỏa tất cả điều kiện và trạng thái được phép
-hiển thị; REPORTED/CLOSED bị ẩn công khai theo PA3; trạng thái rỗng cho
-phép sửa/xóa bộ lọc.
+loại Mất/Nhặt và trạng thái. Tạo các mốc
+\texttt{incident\_at}: 2026-11-10 00:30 +07, 2026-11-10 23:59:59 +07,
+2026-11-09 23:59:59 +07 và 2026-11-11 00:00 +07; một bài xảy ra
+2026-11-10 nhưng chỉ được tạo ngày 2026-11-12.
+\textbf{Steps:} tìm từ khóa có kết quả; kết hợp cơ sở, danh mục, khoảng ngày
+và loại bài. Lọc từ 2026-11-10 đến 2026-11-10. Thử ngày bắt đầu sau ngày
+kết thúc; thử tiêu chí không có kết quả; xóa bộ lọc.
+\textbf{Expected:} bộ lọc ngày trên \texttt{GET /posts} dùng ngày sự việc
+\texttt{incident\_at}, không dùng ngày tạo bài \texttt{created\_at}. Ngày
+đầu và ngày cuối đều bao gồm theo lịch \texttt{Asia/Ho\_Chi\_Minh}; vì vậy
+hai sự việc lúc 00:30 và 23:59:59 ngày 10/11 đều hiện, kể cả bài tạo ngày
+12/11. Sự việc lúc 23:59:59 ngày 09/11 và đúng 00:00 ngày 11/11 không hiện
+trong lọc riêng ngày 10/11. Thời điểm 10/11 00:30 +07 (09/11 17:30 UTC)
+được tính vào ngày 10/11. Truy vấn quy đổi khoảng ngày địa phương thành
+\texttt{[start-of-day, start-of-day-after-end)} rồi so sánh các instant UTC;
+đầu mút kết thúc là exclusive để bao phủ trọn ngày cuối. Ngày bắt đầu sau
+ngày kết thúc bị báo lỗi rõ ràng và không chạy tìm kiếm. REPORTED/CLOSED bị
+ẩn công khai; tiêu chí rỗng cho phép sửa/xóa bộ lọc.
 
 \subsubsection{TC-F04 -- Gửi Claim với điều kiện hợp lệ và ngoại lệ}
 \textbf{References:} FR-05; UC-07; BR-01, BR-02; AC-F04-01, AC-F04-02,

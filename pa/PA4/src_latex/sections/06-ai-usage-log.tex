@@ -38,9 +38,12 @@ Soạn nháp Mục 2.3 (Test Types), các ca kiểm thử phi chức năng TC-NF
 \hline
 7 & Woawynk (Business Analyst) & ChatGPT &
 Soạn bản nháp phạm vi/mục tiêu kiểm thử (Mục 2.1), bốn bảng quyết định (Mục 3.2), tám ca chức năng và đặc tả (Mục 4.1--4.2), ma trận truy vết (Mục 5). Đối chiếu PA2 FR/AC/UC/BR với các thay đổi và máy trạng thái PA3. &
-Đối chiếu miền email với FR-01/BR-01, AC-F01-01/02, UC-01/UC-13 PA2 và mô hình miền .edu.vn đã duyệt ở PA3; không giới hạn vĩnh viễn ở hai miền ban đầu. Đối chiếu quy tắc bài đăng hậu kiểm/ngưỡng ba báo cáo/trạng thái REPORTED với PA3 Mục 8; Claim với UC-07/08 PA2 và PA3 Mục 4.5; phạm vi Must/Should/Could/Would với PA2 Mục 5.1. Áp dụng quyết định BA về ảnh theo loại bài vào baseline PA4: Nhặt đồ bắt buộc 1--5 ảnh, Mất đồ tùy chọn 0--5 ảnh. Bản nháp cần Woawynk và nhóm review/xác nhận trước khi xem là quy tắc đã chốt.\\
+Đối chiếu miền email với FR-01/BR-01, AC-F01-01/02, UC-01/UC-13 PA2 và mô hình miền .edu.vn đã duyệt ở PA3; không giới hạn vĩnh viễn ở hai miền ban đầu. Đối chiếu quy tắc bài đăng hậu kiểm/ngưỡng ba báo cáo/trạng thái REPORTED với PA3 Mục 8; Claim với UC-07/08 PA2 và PA3 Mục 4.5; phạm vi Must/Should/Could/Would với PA2 Mục 5.1. Áp dụng quyết định BA về ảnh theo loại bài vào baseline PA4: Nhặt đồ bắt buộc 1--5 ảnh, Mất đồ tùy chọn 0--5 ảnh. Chuyển các ví dụ BA đưa về bộ lọc ngày thành expected results cho FR-04/TC-F03; đối chiếu trường \texttt{incident\_at} với UC-03/AC-F03-04 PA2 và schema PA3. Cách chuyển hai ngày địa phương thành khoảng UTC nửa mở là chi tiết kỹ thuật được đề xuất để kiểm thử ranh giới. Woawynk cần review/xác nhận bản nháp trước khi xem là quy tắc đã chốt.\\
 \hline
 8 & Nguyễn Gia & Codex & Hoàn thiện kiểm thử ảnh theo bản bàn giao BA đã merge. &
 Đối chiếu quy tắc FOUND 1--5 ảnh, LOST 0--5 ảnh tại docs/test/PA4-BA-functional-rules-handoff.md và commit 6ec3b26. Cập nhật 3.1, TC-DEV-04/05, kết quả CSDL và bước đối chứng. Kiểm tra tiêu đề khớp 4.1--4.2, biên dịch và xem PDF. Biên ngày/múi giờ tiếp tục chờ BA.\\
+\hline
+9 & Nguyễn Gia & Codex & Gộp main và hoàn thiện kiểm thử bộ lọc ngày theo bàn giao BA. &
+Đối chiếu mục 5 của bản bàn giao BA với TC-F03 mới. Giữ bảng 3.1 chi tiết, cập nhật TC-DEV-07 theo thời gian sự việc, lịch Việt Nam và khoảng UTC nửa mở. Kiểm tra biên đầu/cuối ngày, bài đăng muộn và múi giờ; biên dịch, kiểm tra PDF sau merge.\\
 \hline
 \end{longtable}
