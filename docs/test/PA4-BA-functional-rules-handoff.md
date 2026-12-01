@@ -6,12 +6,15 @@ Status: Ready for review; PA4 image minimum set to 1 per BA decision.
 
 ## Rules to use in implementation and test design
 
-1. **School email and account access (FR-01, FR-02; BR-01).** PA2
-   AC-F01-01/02 explicitly accept `@student.hcmus.edu.vn` and
-   `@clc.fitus.edu.vn`; reject other domains and duplicate registrations.
-   A user must verify the account before creating posts or submitting Claims.
-   Please confirm whether any additional school domains should be allowed;
-   FR-01's `@...edu.vn` wording is broader than the two explicit AC domains.
+1. **School email and account access (FR-01, FR-02; BR-01).** Use an
+   extensible allowlist of exact `.edu.vn` domains associated with approved
+   universities. PA2 UC-01 supports any `.edu.vn` domain belonging to a school
+   already in the system; UC-13 adds its domains after Admin approval. The
+   `@student.hcmus.edu.vn` and `@clc.fitus.edu.vn` examples in AC-F01-01/02
+   are initial supported domains, not the permanent full list. Reject a
+   domain not yet approved (including while a request is pending) and reject
+   duplicate registrations. A user must verify the account before creating
+   posts or submitting Claims. Do not accept every arbitrary `.edu.vn` domain.
 2. **Post publication and images (FR-03; UC-05; PA3 Section 8 changes 1, 3,
    5).** A valid post is published immediately as `ACTIVE`; there is no
    pre-moderation. Contact details are required, using a valid 10-digit phone

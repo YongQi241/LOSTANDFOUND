@@ -27,14 +27,15 @@ và Mục 4.5 được ưu tiên hơn mô tả PA2 đã bị thay đổi.
 \begin{longtable}{|p{.10\textwidth}|p{.28\textwidth}|p{.28\textwidth}|p{.20\textwidth}|}
 \hline
 \rowcolor{TableBlue}\tableheader{Rule} & \tableheader{Điều kiện} & \tableheader{Kết quả} & \tableheader{Ca kiểm thử}\\\hline
-E1 & Đuôi thuộc danh sách được PA2 chấp nhận; email chưa được dùng & Cho đăng ký và gửi link/mã xác minh; chưa xác minh thì chưa được tạo bài/Claim & TC-F01\\\hline
-E2 & Đuôi không thuộc danh sách (kể cả email cá nhân) & Từ chối đăng ký; không tạo tài khoản có quyền Student & TC-F01\\\hline
-E3 & Đuôi hợp lệ nhưng email đã đăng ký & Từ chối đăng ký trùng; không tạo tài khoản thứ hai & TC-F01\\\hline
+E1 & Email đúng định dạng, miền kết thúc bằng .edu.vn, miền đã được Admin duyệt cho một trường và email chưa được dùng & Cho đăng ký, gửi link/mã xác minh; chỉ sau xác minh mới có quyền Student & TC-F01, TC-F08\\\hline
+E2 & Miền không kết thúc bằng .edu.vn hoặc chưa có trong danh sách miền đã duyệt & Từ chối đăng ký; miền .edu.vn mới phải được yêu cầu và Admin duyệt trước & TC-F01, TC-F08\\\hline
+E3 & Miền đã duyệt nhưng email đã đăng ký & Từ chối đăng ký trùng; không tạo tài khoản thứ hai & TC-F01\\\hline
 \end{longtable}
-Danh sách cụ thể trong AC-F01-01/02 là @student.hcmus.edu.vn và
-@clc.fitus.edu.vn. PA2 mô tả thêm dạng @...edu.vn ở FR-01/BR-01; nếu có
-thêm miền khác thì phải được nhóm xác nhận và cập nhật allowlist/AC trước
-khi xem là hợp lệ.
+AC-F01-01/02 nêu @student.hcmus.edu.vn và @clc.fitus.edu.vn làm ví dụ/miền
+được chấp nhận ban đầu. UC-01 PA2 yêu cầu miền .edu.vn thuộc trường đã có
+trong hệ thống; UC-13 cho Admin thêm tên miền khi duyệt trường mới. Vì vậy
+kiểm tra theo danh sách miền .edu.vn đã duyệt, không hard-code chỉ hai miền
+ban đầu và cũng không chấp nhận mọi miền .edu.vn chưa được duyệt.
 
 \subsubsection{DT-02 -- Vai trò và trạng thái tài khoản (FR-02, BR-01)}
 \begin{longtable}{|p{.10\textwidth}|p{.32\textwidth}|p{.30\textwidth}|p{.16\textwidth}|}

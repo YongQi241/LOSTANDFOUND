@@ -18,7 +18,7 @@
 \endhead
 % Tester: thêm các ca chức năng (TC-01, TC-02, ...) ngay dưới dòng này.
 % Mỗi dòng có dạng: ID & Title & Req. / use case & Technique & Priority & Automated?\\ \hline
-TC-F01 & Verify registration, verification and role access for eligible/ineligible school accounts &
+TC-F01 & Verify registration, verification and role access for approved/unapproved university email domains &
 FR-01, FR-02 / UC-01, UC-02, UC-10; BR-01; AC-F01-01--05, AC-F05-07 & Decision table, EP & High & Partial\\
 \hline
 TC-F02 & Verify post creation, validation and immediate publication under PA3 rules &
@@ -85,15 +85,20 @@ liệu cá nhân thật. Kết quả thực tế sẽ được Tester ghi ở PA
 \subsubsection{TC-F01 -- Đăng ký, xác minh và quyền theo vai trò}
 \textbf{References:} FR-01, FR-02; UC-01, UC-02, UC-10; BR-01;
 AC-F01-01--05, AC-F05-07. \textbf{Technique/Priority:} decision table, EP / High.
-\textbf{Preconditions/data:} một email mới thuộc từng miền AC-F01-01,
-một email miền ngoài danh sách, email đã đăng ký, Student đã xác minh,
-Student chưa xác minh, Guest và Admin.
-\textbf{Steps:} (1) Thử đăng ký với mỗi lớp email. (2) Xác minh tài khoản
-hợp lệ rồi đăng nhập. (3) thử tạo bài/gửi Claim trước xác minh. (4) gọi
-đường dẫn và thao tác Admin bằng Student; lặp lại bằng Admin.
-\textbf{Expected:} email hợp lệ mới được gửi link/mã xác minh; miền sai và
-email trùng bị từ chối. Tài khoản chưa xác minh không được tác vụ BR-01;
-Student bị từ chối quyền quản trị; Admin được vào chức năng quản trị.
+\textbf{Preconditions/data:} miền trường .edu.vn đang được duyệt (bao gồm
+hai miền nêu ở AC-F01-01), miền .edu.vn chưa được duyệt, miền không phải
+.edu.vn, email trùng; một yêu cầu thêm trường/miền đang chờ; tài khoản
+Student chưa xác minh/đã xác minh, Guest và Admin.
+\textbf{Steps:} (1) Đăng ký bằng từng loại miền. (2) thử đăng ký bằng miền
+đang chờ duyệt. (3) Admin duyệt yêu cầu trường mới rồi thử đăng ký bằng
+miền đó; lặp lại với một yêu cầu bị từ chối. (4) thử email trùng. (5) xác
+minh tài khoản hợp lệ và thử tạo bài/gửi Claim trước xác minh. (6) gọi thao
+tác quản trị bằng Student rồi bằng Admin.
+\textbf{Expected:} chỉ miền .edu.vn gắn với trường đã được duyệt mới được
+đăng ký; miền mới trở thành hợp lệ sau khi Admin duyệt UC-13, miền đang chờ
+hoặc bị từ chối và miền ngoài .edu.vn bị từ chối. Email trùng bị từ chối.
+Chưa xác minh thì không được tạo bài/Claim; Student bị từ chối quyền quản
+trị, Admin được vào chức năng quản trị.
 
 \subsubsection{TC-F02 -- Tạo bài hợp lệ và xử lý dữ liệu bài đăng}
 \textbf{References:} FR-03; UC-05, UC-06; BR-01, BR-02;
@@ -178,12 +183,15 @@ khoản đó gửi và ghi nhận lý do.
 \textbf{References:} FR-08; UC-11--UC-13; AC-F05-04--06.
 \textbf{Technique/Priority:} requirements-based, EP / Medium.
 \textbf{Preconditions/data:} Admin đăng nhập; danh mục chưa dùng và danh
-mục đang được bài đăng tham chiếu; yêu cầu bổ sung trường PENDING hợp lệ.
+mục đang được bài đăng tham chiếu; yêu cầu bổ sung trường PENDING hợp lệ
+với miền .edu.vn chưa được duyệt.
 \textbf{Steps:} thêm/sửa danh mục; thử xóa danh mục đang dùng; duyệt một
-yêu cầu trường; từ chối yêu cầu khác; thử các thao tác bằng Student.
+yêu cầu trường/miền; từ chối yêu cầu khác; kiểm tra đăng ký với miền được
+duyệt và miền bị từ chối; thử các thao tác bằng Student.
 \textbf{Expected:} thay đổi danh mục hợp lệ được lưu; thao tác xóa không
-phá tham chiếu; duyệt/từ chối cập nhật đúng trạng thái và danh sách trường;
-Student bị từ chối toàn bộ thao tác quản trị.
+phá tham chiếu; duyệt/từ chối cập nhật đúng trạng thái và danh sách trường,
+miền đăng ký; chỉ miền được duyệt cho phép đăng ký; Student bị từ chối toàn
+bộ thao tác quản trị.
 
 \subsection{Test Case Specifications}
 
