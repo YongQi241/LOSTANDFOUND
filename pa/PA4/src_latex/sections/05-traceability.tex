@@ -1,16 +1,31 @@
 \section{Requirements--Test Traceability}
-[Show that every Must-have requirement is covered by at least one test case.]
+Mỗi yêu cầu Must-have được liên kết với ít nhất một ca chức năng. Phạm vi
+FR-09--FR-11 được ghi riêng ở Mục 2.1.
 \begin{longtable}{|p{.2\textwidth}|p{.45\textwidth}|p{.2\textwidth}|}
 \hline
 \rowcolor{TableBlue}
 \tableheader{Req. ID} & \tableheader{Test cases} & \tableheader{Covered?}\\
 \hline
-FR-01 & TC-01, TC-02 & Yes\\
+FR-01 & TC-F01 & Yes\\
 \hline
-& & \\
+FR-02 & TC-F01, TC-F07, TC-F08 & Yes\\
 \hline
-& & \\
+FR-03 & TC-F02 & Yes\\
 \hline
-& & \\
+FR-04 & TC-F03 & Yes\\
+\hline
+FR-05 & TC-F04 & Yes\\
+\hline
+FR-06 & TC-F05 & Yes\\
+\hline
+FR-07 & TC-F06, TC-F07 & Yes\\
+\hline
+FR-08 & TC-F08 & Yes\\
+\hline
+FR-09 & TC-F04/TC-F05 có thể mở rộng kiểm tra notification nếu FR-09 được chọn triển khai; không thuộc coverage bắt buộc PA4 & Conditional\\
+\hline
+FR-10 & Ngoài scope bắt buộc; không có ca nếu OCR chưa được phê duyệt vào PA5 & No\\
+\hline
+FR-11 & Ngoài scope bắt buộc; không có ca nếu AI matching chưa được phê duyệt vào PA5 & No\\
 \hline
 \end{longtable}

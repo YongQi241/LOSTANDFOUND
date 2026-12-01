@@ -2,7 +2,37 @@
 \section{Test Plan}
 \subsection{Objectives and Scope}
 
-[Objectives of testing; features to be tested and features not to be tested (with reasons).]
+Mục tiêu kiểm thử là xác nhận các chức năng Must-have hoạt động theo PA2,
+đồng thời áp dụng những thay đổi hành vi đã chốt trong PA3 Mục 8. Kiểm thử
+cần bao phủ luồng chính, luồng thay thế, dữ liệu không hợp lệ, quyền theo vai
+trò và các chuyển trạng thái quan trọng; kết quả phải truy vết được về FR,
+UC, BR và AC tương ứng.
+
+Phạm vi chức năng bắt buộc gồm FR-01--FR-08: đăng ký/xác minh và phân quyền;
+tạo, sửa, quản lý bài; tìm kiếm/lọc; gửi và xử lý Claim; báo cáo/kiểm duyệt;
+quản lý danh mục và yêu cầu bổ sung trường. Với bài đăng, test theo PA3:
+bài hợp lệ xuất hiện ngay ở trạng thái ACTIVE, không chờ Admin duyệt
+(PA3 Mục 8, thay đổi 1; UC-05; BR-03). Khi có ba người dùng khác nhau báo
+cáo, bài chuyển REPORTED, bị ẩn công khai và vào hàng đợi (PA3 Mục 8, thay
+đổi 2). Claim chỉ được chấp nhận trên bài ACTIVE bởi chủ bài khi người gửi
+còn hợp lệ; chấp nhận chuyển bài sang RESOLVED và các Claim PENDING còn lại
+sang REJECTED (PA3 Mục 8, thay đổi 4; UC-08; BR-04 trong PA3).
+
+Với FR-01, kiểm thử email theo danh sách miền .edu.vn gắn với các trường
+được duyệt. Hai miền ở AC-F01-01/02 là miền hỗ trợ ban đầu; trường mới có
+thể được thêm qua UC-12/UC-13, sau Admin duyệt. Miền .edu.vn chưa được duyệt
+không đủ điều kiện đăng ký.
+
+FR-09 (Should) chỉ nằm trong phạm vi kiểm thử nếu thông báo in-app được đưa
+vào bản PA5; nếu triển khai thì kiểm tra người nhận và sự kiện thông báo.
+FR-10 (Could, OCR) và FR-11 (Would, AI Smart Matching) được loại khỏi kiểm
+thử bắt buộc vì là đề xuất ngoài các tính năng Must-have, chưa có cam kết
+triển khai hay tiêu chí chấp nhận đầy đủ. Kiểm thử tải OCR/AI cũng ngoài phạm
+vi tương ứng. PA2 UC-05 và PA3 SCR-06 cho phép không có ảnh, trong khi PA3
+Mục 8, thay đổi 5 ghi nhận thiết kế 1--5 ảnh. Theo quyết định BA cho PA4,
+bài Nhặt đồ phải có 1--5 ảnh JPG/PNG; bài Mất đồ có thể có 0--5 ảnh. Mỗi
+ảnh tối đa 5 MB. Cập nhật tiêu chí chấp nhận và validation theo quy tắc
+phân biệt loại bài này trước khi chạy acceptance test.
 \input{sections/02.2-test-levels}
 
 \subsection{Test Types}
@@ -465,13 +495,12 @@ Xuất báo cáo vào cuối tuần 11.
 \end{longtable}
 
 \noindent\textbf{Lưu ý về kiểm thử hình ảnh:}
-PA3 mục 8 chưa thống nhất số lượng hình ảnh tối thiểu 
-của một bài đăng. Các ca kiểm thử được thiết kế với 
-0, 1, 5 và 6 ảnh; định dạng JPG/PNG hoặc định dạng 
-không được hỗ trợ; kích thước ngay dưới, bằng và trên 
-5 MB. Kết quả mong đợi đối với trường hợp không có 
-ảnh phải được BA và Designer thống nhất trước khi 
-thực hiện kiểm thử nghiệm thu.
+PA2 UC-05/PA3 SCR-06 cho phép không có ảnh nhưng PA3 thiết kế ghi 1--5 ảnh.
+Theo quyết định BA cho PA4, bài Nhặt đồ cần 1--5 ảnh, còn bài Mất đồ cho
+phép 0--5 ảnh; ảnh JPG/PNG và tối đa 5 MB mỗi ảnh. Bao phủ 0, 1, 5 và 6
+ảnh cho cả hai loại bài; định dạng được hỗ trợ/không hỗ trợ; kích thước
+ngay dưới, bằng và trên 5 MB. Cập nhật Acceptance Criteria/validation theo
+quy tắc riêng từng loại bài trước acceptance test.
 
 \medskip
 
@@ -503,9 +532,9 @@ các điều kiện sau được đáp ứng:
     đã được rà soát. Các thay đổi yêu cầu, quy tắc 
     nghiệp vụ và tiêu chí chấp nhận đã được cập nhật 
     và thống nhất. Các vấn đề chưa rõ, đặc biệt là 
-    số lượng hình ảnh tối thiểu của bài đăng, 
-    phải được giải quyết trước khi thực hiện 
-    các ca kiểm thử liên quan.
+    số lượng ảnh tối thiểu theo loại bài đã được BA xác định trong baseline
+    PA4 (Nhặt đồ: 1; Mất đồ: tùy chọn); Acceptance Criteria và validation
+    phải được cập nhật theo quyết định này trước khi kiểm thử.
 
     \item \textbf{Test Documentation Readiness:}
     Test Plan, Test Cases, Expected Results và 
@@ -1117,9 +1146,8 @@ gian cho Retesting và Regression Testing.
 \textbf{TR-02 -- Yêu cầu và thiết kế không nhất quán}
 
 Một số yêu cầu giữa PA2 và PA3 có sự thay đổi 
-hoặc chưa được thống nhất, đặc biệt là cơ chế 
-kiểm duyệt và số lượng hình ảnh tối thiểu 
-của bài đăng.
+hoặc khác nhau, đặc biệt là cơ chế kiểm duyệt và
+số lượng hình ảnh tối thiểu của bài đăng.
 
 \textit{Reference: PA1 R6; PA3 Section 8.}
 &
@@ -1130,9 +1158,9 @@ Cập nhật Acceptance Criteria, Test Cases và
 Traceability Matrix theo cơ chế hậu kiểm tại PA3, 
 ngưỡng ba người dùng khác nhau báo cáo và BR-04.
 
-Đối với số lượng ảnh tối thiểu, cần xác định 
-Expected Result trước khi thực hiện Acceptance Test, 
-không đánh giá Pass/Fail dựa trên giả định.
+Đối với ảnh, baseline PA4 theo quyết định BA là bài Nhặt đồ cần 1--5 ảnh,
+bài Mất đồ tùy chọn 0--5 ảnh; cập nhật Acceptance Criteria và implementation
+theo loại bài trước Acceptance Test.
 \\ \hline
 
 \textbf{TR-03 -- Phụ thuộc vào dịch vụ bên ngoài}

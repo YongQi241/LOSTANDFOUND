@@ -3,4 +3,65 @@
 
 \subsection{Decision Tables}
 
-[For business rules that combine several conditions, build a decision table; every rule (column) becomes at least one test case.]
+Các bảng dưới đây dùng mã quy tắc riêng cho từng quyết định khả thi. Cột
+``Ca kiểm thử'' truy vết mỗi quy tắc tới ít nhất một ca TC-F ở Mục 4.1--4.2.
+Các quy tắc về hậu kiểm, trạng thái Claim và ngưỡng báo cáo theo PA3 Mục 8
+và Mục 4.5 được ưu tiên hơn mô tả PA2 đã bị thay đổi.
+
+\subsubsection{DT-01 -- Điều kiện email trường (FR-01, BR-01)}
+\begin{longtable}{|p{.10\textwidth}|p{.28\textwidth}|p{.28\textwidth}|p{.20\textwidth}|}
+\hline
+\rowcolor{TableBlue}\tableheader{Rule} & \tableheader{Điều kiện} & \tableheader{Kết quả} & \tableheader{Ca kiểm thử}\\\hline
+E1 & Email đúng định dạng, miền kết thúc bằng .edu.vn, miền đã được Admin duyệt cho một trường và email chưa được dùng & Cho đăng ký, gửi link/mã xác minh; chỉ sau xác minh mới có quyền Student & TC-F01, TC-F08\\\hline
+E2 & Miền không kết thúc bằng .edu.vn hoặc chưa có trong danh sách miền đã duyệt & Từ chối đăng ký; miền .edu.vn mới phải được yêu cầu và Admin duyệt trước & TC-F01, TC-F08\\\hline
+E3 & Miền đã duyệt nhưng email đã đăng ký & Từ chối đăng ký trùng; không tạo tài khoản thứ hai & TC-F01\\\hline
+\end{longtable}
+AC-F01-01/02 nêu @student.hcmus.edu.vn và @clc.fitus.edu.vn làm ví dụ/miền
+được chấp nhận ban đầu. UC-01 PA2 yêu cầu miền .edu.vn thuộc trường đã có
+trong hệ thống; UC-13 cho Admin thêm tên miền khi duyệt trường mới. Vì vậy
+kiểm tra theo danh sách miền .edu.vn đã duyệt, không hard-code chỉ hai miền
+ban đầu và cũng không chấp nhận mọi miền .edu.vn chưa được duyệt.
+
+\subsubsection{DT-02 -- Vai trò và trạng thái tài khoản (FR-02, BR-01)}
+\begin{longtable}{|p{.10\textwidth}|p{.32\textwidth}|p{.30\textwidth}|p{.16\textwidth}|}
+\hline
+\rowcolor{TableBlue}\tableheader{Rule} & \tableheader{Actor / điều kiện} & \tableheader{Quyết định} & \tableheader{Ca kiểm thử}\\\hline
+P1 & Guest; xem danh sách/chi tiết công khai & Cho đọc dữ liệu công khai; không cho tác vụ cần đăng nhập & TC-F01, TC-F03\\\hline
+P2 & Student đã xác minh, hoạt động & Cho tạo bài và gửi Claim theo điều kiện nghiệp vụ & TC-F01, TC-F02, TC-F04\\\hline
+P3 & Tài khoản chưa xác minh hoặc bị khóa & Từ chối đăng nhập/tác vụ được bảo vệ; tài khoản khóa không tiếp tục tương tác & TC-F01, TC-F07\\\hline
+P4 & Student gọi màn hình/API quản trị & Từ chối; không thay đổi dữ liệu quản trị & TC-F07, TC-F08\\\hline
+P5 & Admin đã đăng nhập & Cho thao tác quản trị; vẫn bắt buộc lý do với thao tác yêu cầu lý do & TC-F07, TC-F08\\\hline
+\end{longtable}
+
+\subsubsection{DT-03 -- Bằng chứng và quyết định Claim (FR-05, FR-06, BR-02, BR-04)}
+\begin{longtable}{|p{.10\textwidth}|p{.35\textwidth}|p{.30\textwidth}|p{.13\textwidth}|}
+\hline
+\rowcolor{TableBlue}\tableheader{Rule} & \tableheader{Điều kiện} & \tableheader{Quyết định} & \tableheader{Ca kiểm thử}\\\hline
+C1 & Claimant đủ điều kiện, không phải chủ bài; Post ACTIVE; chưa có Claim PENDING của người này & Cho gửi Claim; lưu PENDING; chưa mở thông tin liên hệ & TC-F04\\\hline
+C2 & Bài Nhặt đồ; câu trả lời xác minh để trống & Chặn gửi theo UC-07 E3 & TC-F04\\\hline
+C3 & Bài Mất đồ; mô tả nơi nhặt và ảnh đều thiếu & Chặn gửi theo UC-07 A3 (ít nhất một bằng chứng) & TC-F04\\\hline
+C4 & Claimant là chủ bài, đã có Claim PENDING trùng, hoặc Post không ACTIVE & Chặn tạo Claim; không đổi trạng thái hay lộ liên hệ & TC-F04\\\hline
+C5 & Chủ bài chấp nhận Claim PENDING; Post ACTIVE; Claimant còn hợp lệ & Claim ACCEPTED, Post RESOLVED, Claim PENDING khác REJECTED; chỉ hai bên đủ điều kiện xem liên hệ & TC-F05\\\hline
+C6 & Chủ bài từ chối Claim PENDING & Claim REJECTED; Post vẫn ACTIVE; không mở liên hệ cho Claimant đó & TC-F05\\\hline
+C7 & Claimant bị khóa hoặc Post bị xóa/gỡ khi Claim còn PENDING & Không thể chấp nhận; Claim PENDING chuyển CANCELLED theo PA3 Mục 4.5 & TC-F05, TC-F07\\\hline
+\end{longtable}
+Quy tắc bằng chứng theo loại bài lấy từ UC-07 PA2: bài Nhặt đồ yêu cầu câu
+trả lời câu hỏi xác minh; bài Mất đồ cho phép mô tả nơi nhặt hoặc ảnh (ít
+nhất một). Chấp nhận dựa trên xem xét của chủ bài, không tự động chấm điểm
+bằng chứng.
+
+\subsubsection{DT-04 -- Báo cáo và kiểm duyệt bài (FR-07, BR-03)}
+\begin{longtable}{|p{.10\textwidth}|p{.36\textwidth}|p{.28\textwidth}|p{.14\textwidth}|}
+\hline
+\rowcolor{TableBlue}\tableheader{Rule} & \tableheader{Điều kiện} & \tableheader{Quyết định} & \tableheader{Ca kiểm thử}\\\hline
+M1 & Chưa đủ 3 người báo cáo khác nhau & Bài chưa đạt ngưỡng; tiếp tục trạng thái hiện tại và hiển thị công khai nếu trước đó ACTIVE/RESOLVED & TC-F06\\\hline
+M2 & Cùng một người báo cáo lặp lại & Từ chối báo cáo trùng; không tăng số người báo cáo & TC-F06\\\hline
+M3 & Báo cáo thứ 3 từ người dùng khác nhau & Chuyển REPORTED, ẩn khỏi tìm kiếm công khai, đưa vào hàng đợi Admin & TC-F06\\\hline
+M4 & Admin chọn KEEP với bài REPORTED & Đưa khỏi hàng đợi và khôi phục trạng thái trước khi bị báo cáo (ACTIVE hoặc RESOLVED) & TC-F07\\\hline
+M5 & Admin chọn REMOVE với lý do không rỗng & Chuyển CLOSED/đã gỡ, ẩn công khai và hủy Claim PENDING & TC-F07\\\hline
+M6 & Người không phải Admin gọi thao tác kiểm duyệt; hoặc Admin bỏ trống lý do REMOVE/khóa tài khoản & Từ chối thao tác; không đổi dữ liệu & TC-F07\\\hline
+\end{longtable}
+PA2 UC-09 quy định ngưỡng vào hàng đợi; PA3 Mục 8 thay đổi 2 và Mục 4.5
+quy định thêm REPORTED/ẩn công khai và khôi phục trạng thái khi KEEP. Các
+quy tắc này không đồng nghĩa với duyệt trước khi đăng: bài hợp lệ mới tạo
+được ACTIVE ngay.

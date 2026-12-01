@@ -23,7 +23,7 @@ Test steps &
 3. Qua kết nối CSDL đọc riêng sau khi request kết thúc, đếm bài theo tiêu đề lượt chạy. Nếu có bài, đọc trạng thái, chủ bài, loại bài, số ảnh và bản ghi liên hệ theo ID. \newline
 4. Gọi \texttt{GET /posts} với từ khóa tiêu đề và \texttt{GET /me/posts} bằng token S-OWNER để đối chiếu kết quả. \\ \hline
 Expected result &
-Chờ BA xác nhận trường hợp 0 ảnh được chấp nhận hay bị từ chối. Sau xác nhận, bổ sung phản hồi, trạng thái Post, số bản ghi ảnh/liên hệ và khả năng xuất hiện trong danh sách tương ứng. Chưa gán Pass/Fail cho ca này. \\ \hline
+Theo bản bàn giao BA mới cho PA4, bộ A (LOST, 0 ảnh) được tạo ACTIVE với 0 bản ghi ảnh và một bản ghi liên hệ; bộ B (FOUND, 0 ảnh) bị từ chối và không lưu bài hoặc dữ liệu liên quan. Bản bàn giao đang chờ review/xác nhận trước khi chốt ca; chưa gán Pass/Fail. \\ \hline
 Post-conditions &
 Lưu kết quả theo mã lượt chạy. Dọn fixture trong CSDL kiểm thử hoặc tạo lại bộ dữ liệu trước khi chạy lại. \\ \hline
 \end{longtable}
@@ -75,7 +75,7 @@ Related requirement / use case & FR-06, FR-09, BR-04 / UC-08 \\ \hline
 Technique / Priority & Fault injection; transaction / High \\ \hline
 Automated? & Yes. Jest + Supertest trên local; gây lỗi SQL trong transaction và đọc lại bằng kết nối khác. \\ \hline
 Pre-conditions &
-P-TX là bài FOUND ACTIVE của S-OWNER. C-A và C-B là hai Claim PENDING do hai sinh viên khác nhau gửi. Các tài khoản đều đã xác minh và ACTIVE. API dùng CSDL kiểm thử thực; các repository trong transaction dùng cùng PgClient theo PA3. \\ \hline
+Nhóm đã chọn triển khai FR-09 để kiểm tra điểm gây lỗi khi ghi notification. P-TX là bài FOUND ACTIVE của S-OWNER. C-A và C-B là hai Claim PENDING do hai sinh viên khác nhau gửi. Các tài khoản đều đã xác minh và ACTIVE. API dùng CSDL kiểm thử thực; các repository trong transaction dùng cùng PgClient theo PA3. \\ \hline
 Test data &
 Token S-OWNER; ID C-A. Ghi snapshot Post, cả hai Claim và notification đã có cho P-TX. Chọn điểm gây lỗi khi ghi notification sau cập nhật Claim/Post, trước COMMIT. \\ \hline
 Test steps &
@@ -119,7 +119,7 @@ Test steps &
 Expected result &
 Bước 2 có đúng một yêu cầu thành công và một yêu cầu nhận 409 theo PA3. \newline
 P-RACE RESOLVED; đúng một Claim ACCEPTED, Claim còn lại REJECTED; không còn PENDING. Claim ACCEPTED ứng với request thành công. \newline
-Mỗi người gửi nhận đúng một notification quyết định, tương ứng ACCEPTED hoặc REJECTED; số notification mới bằng 2. \newline
+Nếu FR-09 được triển khai, mỗi người gửi nhận đúng một notification quyết định, tương ứng ACCEPTED hoặc REJECTED; số notification mới bằng 2. \newline
 Bước 4 trả 409. Trạng thái và số notification không đổi. \\ \hline
 Post-conditions &
 Gỡ điểm đồng bộ trong teardown và khôi phục fixture. Lưu mã phản hồi, hai ID kết nối và trạng thái sau commit. \\ \hline
@@ -152,7 +152,7 @@ Test steps &
 Expected result &
 Bước 1 ghi báo cáo thành công cho từng request, số reporter lần lượt 1 và 2; bài vẫn ACTIVE. \newline
 Bước 2 từ chối báo cáo lặp; chỉ có 2 Report và 2 reporter PENDING, bài vẫn ACTIVE và còn được tìm thấy. \newline
-Bước 3 ghi báo cáo thành công; đúng 3 Report PENDING từ 3 người khác nhau; bài REPORTED, \texttt{previous\_status} = ACTIVE. Chủ bài nhận đúng một notification mới với mã \texttt{POST\_REPORTED}. \newline
+Bước 3 ghi báo cáo thành công; đúng 3 Report PENDING từ 3 người khác nhau; bài REPORTED, \texttt{previous\_status} = ACTIVE. Nếu FR-09 được triển khai, chủ bài nhận đúng một notification mới với mã \texttt{POST\_REPORTED}. \newline
 Bước 4 không có bài trong kết quả công khai; hàng đợi Admin có đúng một mục cho P-REPORT với số reporter bằng 3. \\ \hline
 Post-conditions &
 Lưu số báo cáo, trạng thái và kết quả hai API đọc. Tạo lại fixture trước khi chạy lại để báo cáo cũ không ảnh hưởng lượt sau. \\ \hline
