@@ -23,11 +23,11 @@ vào bản PA5; nếu triển khai thì kiểm tra người nhận và sự ki�
 FR-10 (Could, OCR) và FR-11 (Would, AI Smart Matching) được loại khỏi kiểm
 thử bắt buộc vì là đề xuất ngoài các tính năng Must-have, chưa có cam kết
 triển khai hay tiêu chí chấp nhận đầy đủ. Kiểm thử tải OCR/AI cũng ngoài phạm
-vi tương ứng. Không dùng số lượng ảnh tối thiểu làm tiêu chí pass/fail cho
-đến khi nhóm thống nhất: PA3 Mục 8, thay đổi 5 ghi nhận PA3 thiết kế 1--5
-ảnh nhưng UC-05 PA2 và SCR-06 PA3 cho phép không có ảnh. Trong lúc chờ,
-kiểm tra các giới hạn đã thống nhất: định dạng JPG/PNG, tối đa 5 ảnh, tối đa
-5 MB mỗi ảnh; BA cần xin xác nhận nhóm về việc 0 ảnh hay tối thiểu 1 ảnh.
+vi tương ứng. PA2 UC-05 và PA3 SCR-06 cho phép không có ảnh, trong khi PA3
+Mục 8, thay đổi 5 ghi nhận thiết kế 1--5 ảnh. Theo quyết định BA được cung
+cấp cho PA4, baseline kiểm thử yêu cầu tối thiểu 1 và tối đa 5 ảnh JPG/PNG,
+mỗi ảnh tối đa 5 MB. Cập nhật tiêu chí chấp nhận và giao diện/validation
+theo baseline này trước khi chạy acceptance test.
 \subsection{Test Levels}
 
 \begin{longtable}{|p{.13\textwidth}|p{.30\textwidth}|p{.25\textwidth}|p{.29\textwidth}|}
@@ -505,13 +505,11 @@ Xuất báo cáo vào cuối tuần 11.
 \end{longtable}
 
 \noindent\textbf{Lưu ý về kiểm thử hình ảnh:}
-PA3 mục 8 chưa thống nhất số lượng hình ảnh tối thiểu 
-của một bài đăng. Các ca kiểm thử được thiết kế với 
-0, 1, 5 và 6 ảnh; định dạng JPG/PNG hoặc định dạng 
-không được hỗ trợ; kích thước ngay dưới, bằng và trên 
-5 MB. Kết quả mong đợi đối với trường hợp không có 
-ảnh phải được BA và Designer thống nhất trước khi 
-thực hiện kiểm thử nghiệm thu.
+PA2 UC-05/PA3 SCR-06 cho phép không có ảnh nhưng PA3 thiết kế ghi 1--5 ảnh.
+Theo quyết định BA cho PA4, bài đăng phải có từ 1 đến 5 ảnh JPG/PNG, mỗi ảnh
+không quá 5 MB. Bao phủ 0, 1, 5 và 6 ảnh; định dạng được hỗ trợ/không hỗ trợ;
+kích thước ngay dưới, bằng và trên 5 MB. Trước acceptance test, cập nhật
+Acceptance Criteria và validation theo baseline tối thiểu 1 ảnh này.
 
 \medskip
 
@@ -545,9 +543,9 @@ các điều kiện sau được đáp ứng:
     đã được rà soát. Các thay đổi yêu cầu, quy tắc 
     nghiệp vụ và tiêu chí chấp nhận đã được cập nhật 
     và thống nhất. Các vấn đề chưa rõ, đặc biệt là 
-    số lượng hình ảnh tối thiểu của bài đăng, 
-    phải được giải quyết trước khi thực hiện 
-    các ca kiểm thử liên quan.
+    số lượng ảnh tối thiểu đã được BA xác định là 1 trong baseline PA4;
+    Acceptance Criteria và validation phải được cập nhật theo quyết định này
+    trước khi thực hiện các ca kiểm thử liên quan.
 
     \item \textbf{Test Documentation Readiness:}
     Test Plan, Test Cases, Expected Results và 
@@ -1159,9 +1157,8 @@ gian cho Retesting và Regression Testing.
 \textbf{TR-02 -- Yêu cầu và thiết kế không nhất quán}
 
 Một số yêu cầu giữa PA2 và PA3 có sự thay đổi 
-hoặc chưa được thống nhất, đặc biệt là cơ chế 
-kiểm duyệt và số lượng hình ảnh tối thiểu 
-của bài đăng.
+hoặc khác nhau, đặc biệt là cơ chế kiểm duyệt và
+số lượng hình ảnh tối thiểu của bài đăng.
 
 \textit{Reference: PA1 R6; PA3 Section 8.}
 &
@@ -1172,9 +1169,8 @@ Cập nhật Acceptance Criteria, Test Cases và
 Traceability Matrix theo cơ chế hậu kiểm tại PA3, 
 ngưỡng ba người dùng khác nhau báo cáo và BR-04.
 
-Đối với số lượng ảnh tối thiểu, cần xác định 
-Expected Result trước khi thực hiện Acceptance Test, 
-không đánh giá Pass/Fail dựa trên giả định.
+Đối với ảnh, baseline PA4 theo quyết định BA là tối thiểu 1 và tối đa 5 ảnh;
+cập nhật Acceptance Criteria và implementation trước Acceptance Test.
 \\ \hline
 
 \textbf{TR-03 -- Phụ thuộc vào dịch vụ bên ngoài}

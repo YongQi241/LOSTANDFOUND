@@ -2,7 +2,7 @@
 
 Audience: Developer and Tester
 Owner: Woawynk (Business Analyst)
-Status: Ready for review; image minimum still needs a team decision.
+Status: Ready for review; PA4 image minimum set to 1 per BA decision.
 
 ## Rules to use in implementation and test design
 
@@ -15,9 +15,10 @@ Status: Ready for review; image minimum still needs a team decision.
 2. **Post publication and images (FR-03; UC-05; PA3 Section 8 changes 1, 3,
    5).** A valid post is published immediately as `ACTIVE`; there is no
    pre-moderation. Contact details are required, using a valid 10-digit phone
-   number or email. Images must be JPG/PNG, up to 5 MB each, at most 5 images.
-   PA2 UC-05 and PA3 SCR-06 allow no image while PA3 design says 1--5, so do
-   not enforce a minimum until the group confirms 0 or 1.
+   number or email. PA2 UC-05 and PA3 SCR-06 allow no image while PA3 design
+   says 1--5. Per the BA decision for PA4, use 1--5 JPG/PNG images, up to
+   5 MB each; reject a post with no image. Update the acceptance criteria and
+   validation to match before acceptance testing.
 3. **Claims and contact (FR-05, FR-06; BR-02, BR-04; UC-07/08; PA3 Section
    4.5).** For a Found post, the Claimant answers the owner's verification
    question. For a Lost post, the Claimant supplies a location description or

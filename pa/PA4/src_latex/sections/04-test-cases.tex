@@ -100,15 +100,15 @@ Student bị từ chối quyền quản trị; Admin được vào chức năng 
 AC-F02-01--05; PA3 Section 8 changes 1, 3, 5.
 \textbf{Technique/Priority:} EP, BVA, state transition / High.
 \textbf{Preconditions/data:} Student đã xác minh; dữ liệu bài Mất và Nhặt,
-thời gian quá khứ/hợp lệ và tương lai; ảnh JPG/PNG, định dạng sai, 5 MB,
-trên 5 MB, 5 ảnh và 6 ảnh.
+thời gian quá khứ/hợp lệ và tương lai; 0, 1, 5 và 6 ảnh; JPG/PNG, định
+dạng sai; 5 MB và trên 5 MB.
 \textbf{Steps:} tạo mỗi loại bài; gửi một bài thiếu trường bắt buộc và một
 bài có thời gian tương lai; gửi bài hợp lệ; sau đó sửa bài của chính mình
 và thử sửa bài của người khác.
 \textbf{Expected:} lỗi được chỉ tại trường sai; bài hợp lệ được lưu ACTIVE
 và xuất hiện công khai ngay, không chờ duyệt. Chỉ chủ bài được sửa. Giới
-hạn định dạng/kích thước/số ảnh theo PA3 được áp dụng. Ca không kết luận
-ảnh có bắt buộc hay không cho đến khi nhóm chốt số ảnh tối thiểu.
+hạn định dạng/kích thước/số ảnh theo baseline PA4 được áp dụng: 0 ảnh bị
+từ chối; 1--5 ảnh JPG/PNG, mỗi ảnh không quá 5 MB, được chấp nhận.
 
 \subsubsection{TC-F03 -- Tìm kiếm và kết hợp bộ lọc}
 \textbf{References:} FR-04; UC-03, UC-04; AC-F03-01--06.
