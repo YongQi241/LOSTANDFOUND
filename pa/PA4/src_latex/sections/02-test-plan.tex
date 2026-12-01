@@ -2,7 +2,32 @@
 \section{Test Plan}
 \subsection{Objectives and Scope}
 
-[Objectives of testing; features to be tested and features not to be tested (with reasons).]
+Mục tiêu kiểm thử là xác nhận các chức năng Must-have hoạt động theo PA2,
+đồng thời áp dụng những thay đổi hành vi đã chốt trong PA3 Mục 8. Kiểm thử
+cần bao phủ luồng chính, luồng thay thế, dữ liệu không hợp lệ, quyền theo vai
+trò và các chuyển trạng thái quan trọng; kết quả phải truy vết được về FR,
+UC, BR và AC tương ứng.
+
+Phạm vi chức năng bắt buộc gồm FR-01--FR-08: đăng ký/xác minh và phân quyền;
+tạo, sửa, quản lý bài; tìm kiếm/lọc; gửi và xử lý Claim; báo cáo/kiểm duyệt;
+quản lý danh mục và yêu cầu bổ sung trường. Với bài đăng, test theo PA3:
+bài hợp lệ xuất hiện ngay ở trạng thái ACTIVE, không chờ Admin duyệt
+(PA3 Mục 8, thay đổi 1; UC-05; BR-03). Khi có ba người dùng khác nhau báo
+cáo, bài chuyển REPORTED, bị ẩn công khai và vào hàng đợi (PA3 Mục 8, thay
+đổi 2). Claim chỉ được chấp nhận trên bài ACTIVE bởi chủ bài khi người gửi
+còn hợp lệ; chấp nhận chuyển bài sang RESOLVED và các Claim PENDING còn lại
+sang REJECTED (PA3 Mục 8, thay đổi 4; UC-08; BR-04 trong PA3).
+
+FR-09 (Should) chỉ nằm trong phạm vi kiểm thử nếu thông báo in-app được đưa
+vào bản PA5; nếu triển khai thì kiểm tra người nhận và sự kiện thông báo.
+FR-10 (Could, OCR) và FR-11 (Would, AI Smart Matching) được loại khỏi kiểm
+thử bắt buộc vì là đề xuất ngoài các tính năng Must-have, chưa có cam kết
+triển khai hay tiêu chí chấp nhận đầy đủ. Kiểm thử tải OCR/AI cũng ngoài phạm
+vi tương ứng. Không dùng số lượng ảnh tối thiểu làm tiêu chí pass/fail cho
+đến khi nhóm thống nhất: PA3 Mục 8, thay đổi 5 ghi nhận PA3 thiết kế 1--5
+ảnh nhưng UC-05 PA2 và SCR-06 PA3 cho phép không có ảnh. Trong lúc chờ,
+kiểm tra các giới hạn đã thống nhất: định dạng JPG/PNG, tối đa 5 ảnh, tối đa
+5 MB mỗi ảnh; BA cần xin xác nhận nhóm về việc 0 ảnh hay tối thiểu 1 ảnh.
 \subsection{Test Levels}
 
 \begin{longtable}{|p{.13\textwidth}|p{.30\textwidth}|p{.25\textwidth}|p{.29\textwidth}|}
