@@ -1,0 +1,105 @@
+% !TeX root = ../main.tex
+Các ca kỹ thuật dùng EP/BVA ở Mục 3.1 và quy tắc PA3. Cột “Automated?” ghi khả năng tự động hóa ở PA5 bằng Jest, Supertest và truy vấn PostgreSQL trên CSDL kiểm thử.
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.14}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.29}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.18}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.14}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.09}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.16}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{ID} & \tableheader{Title} & \tableheader{Req. / use case} & \tableheader{Technique} & \tableheader{Priority} & \tableheader{Automated?} \\ \hline
+\endhead
+TC-DEV-01 &
+Verify registration accepts a new school email and rejects malformed, unlisted or duplicate emails &
+FR-01, BR-01 / UC-01 &
+EP; API/DB &
+High & Yes \\ \hline
+TC-DEV-02 &
+Verify registration checks 7/8/9-character passwords and matching confirmation &
+FR-01 / UC-01 &
+EP, BVA &
+High & Yes \\ \hline
+TC-DEV-03 &
+Verify post validation rejects missing required fields, blank titles and titles over 200 characters &
+FR-03 / UC-05 &
+EP, BVA &
+High & Yes \\ \hline
+TC-DEV-04 &
+Verify LOST and FOUND posts with valid required fields and zero images are saved as ACTIVE &
+FR-03 / UC-05 &
+BVA; API/DB &
+High & Yes \\ \hline
+TC-DEV-05 &
+Verify post uploads enforce the five-image limit, JPG/PNG content and 5 MB per image &
+FR-03 / UC-05 &
+EP, BVA &
+High & Yes \\ \hline
+TC-DEV-06 &
+Verify post validation checks contact format and rejects future incident times &
+FR-03 / UC-05 &
+EP, BVA &
+High & Yes \\ \hline
+TC-DEV-07 &
+Verify date filters include both endpoint days and reject a reversed date range &
+FR-04 / UC-03 &
+EP, BVA &
+Medium & Yes \\ \hline
+TC-DEV-08 &
+Verify guests, unverified students and banned users cannot create posts through the API &
+FR-01, FR-02, FR-03, BR-01 / UC-05 &
+EP; API/DB &
+High & Yes \\ \hline
+TC-DEV-09 &
+Verify a student cannot edit or delete another student's post through the API &
+FR-02, FR-03 / UC-06 &
+EP; API/DB &
+High & Yes \\ \hline
+TC-DEV-10 &
+Verify Claim submission rejects self-claims and duplicate PENDING Claims but allows resubmission after rejection &
+FR-05 / UC-07 &
+EP; state transition &
+High & Yes \\ \hline
+TC-DEV-11 &
+Verify concurrent Claim submissions by the same student create only one PENDING Claim for a post &
+FR-05 / UC-07 &
+Concurrency; API/DB &
+High & Yes \\ \hline
+TC-DEV-12 &
+Verify accepting one Claim atomically resolves the post, rejects other pending Claims and saves notifications &
+FR-06, FR-09, BR-04 / UC-08 &
+State transition; API/DB &
+High & Yes \\ \hline
+TC-DEV-13 &
+Verify a database failure during Claim acceptance rolls back Claim, post and notification changes &
+FR-06, FR-09, BR-04 / UC-08 &
+Fault injection; transaction &
+High & Yes \\ \hline
+TC-DEV-14 &
+Verify concurrent acceptance of two Claims leaves exactly one ACCEPTED Claim and one RESOLVED post &
+FR-06, BR-04 / UC-08 &
+Concurrency; API/DB &
+High & Yes \\ \hline
+TC-DEV-15 &
+Verify the third distinct reporter hides an ACTIVE post and duplicate reports do not increase the count &
+FR-07, BR-03 / UC-09 &
+BVA; state transition &
+High & Yes \\ \hline
+TC-DEV-16 &
+Verify owner updates and new Claim submissions are rejected for non-ACTIVE posts &
+FR-03, FR-05 / UC-06, UC-07 &
+EP; state transition &
+High & Yes \\ \hline
+TC-DEV-17 &
+Verify a FOUND post's verification question cannot change while a Claim is PENDING &
+FR-03, FR-05 / UC-06 &
+State transition; API/DB &
+High & Yes \\ \hline
+TC-DEV-18 &
+Verify banning a student blocks protected API requests with an unexpired token and cancels their pending Claims &
+FR-02, FR-07 / UC-10 &
+State transition; API/DB &
+High & Yes \\ \hline
+\end{longtable}
