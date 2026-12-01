@@ -68,9 +68,9 @@ Thiếu, sai cú pháp hoặc chứa khoảng trắng bên trong. &
 \tableheader{Đầu vào / nguồn} & \tableheader{Phân vùng hợp lệ} & \tableheader{Phân vùng không hợp lệ} & \tableheader{Giá trị biên / đại diện} \\ \hline
 \endhead
 Số lượng ảnh\newline UC-05 &
-Từ 0 đến 5 ảnh. &
+Từ 1 đến 5 ảnh hợp lệ theo cả hai mô tả hiện có; số ảnh tối thiểu chờ BA xác nhận. &
 Từ 6 ảnh trở lên. &
-0 $\checkmark$, 1 $\checkmark$, 4 $\checkmark$, 5 $\checkmark$, 6 $\times$; các tệp dùng để kiểm tra số lượng đều hợp lệ. \\ \hline
+0 ảnh: chờ BA, chưa gán kết quả; 1 $\checkmark$, 4 $\checkmark$, 5 $\checkmark$, 6 $\times$. \\ \hline
 Dung lượng mỗi ảnh\newline UC-05 E2 &
 Tệp JPG/PNG đọc được, có dung lượng không quá $5\,242\,880$ byte (5 MB). &
 Tệp rỗng hoặc lớn hơn $5\,242\,880$ byte. &
@@ -95,11 +95,11 @@ JPEG $\checkmark$; PNG $\checkmark$; GIF, WebP $\times$; tệp văn bản đổi
 Khoảng ngày tìm kiếm\newline UC-03 E2 &
 Bỏ cả hai mốc; hoặc cung cấp hai ngày hợp lệ với ngày đầu $\leq$ ngày cuối. &
 Ngày không tồn tại, sai định dạng hoặc ngày đầu sau ngày cuối. &
-So sánh ngày đầu với ngày cuối: trước 1 ngày $\checkmark$, bằng nhau $\checkmark$, sau 1 ngày $\times$. Hai mốc cùng ngày phải trả bài xảy ra trong ngày đó. \\ \hline
+So sánh ngày đầu với ngày cuối: trước 1 ngày $\checkmark$, bằng nhau $\checkmark$, sau 1 ngày $\times$. Kết quả tại các mốc ngày chờ BA xác nhận. \\ \hline
 Thời điểm bài tại biên ngày\newline UC-03 &
-Thời điểm mất/nhặt nằm trong cả ngày đầu và ngày cuối, theo múi giờ Asia/Ho\_Chi\_Minh. &
-Chuỗi ngày sai định dạng bị từ chối. Bài ngoài khoảng ngày được loại khỏi kết quả. &
-Với khoảng từ $D_1$ đến $D_2$, đặt $a$ là 00:00 ngày $D_1$, $b$ là 00:00 ngày sau $D_2$. Bài tại $a-1$ giây bị loại, tại $a$ và $b-1$ giây được lấy, tại $b$ bị loại. \\ \hline
+Chờ BA xác nhận quy tắc lấy ngày bắt đầu, ngày kết thúc và múi giờ. &
+Chưa chốt phân vùng tại biên ngày khi thiếu quy tắc được xác nhận. &
+Chuẩn bị bài trước, đúng và sau từng mốc ngày. Kết quả mong đợi tại các mốc được bổ sung sau xác nhận BA. \\ \hline
 Số người báo cáo khác nhau\newline UC-09, BR-03; PA3 &
 Sinh viên hợp lệ, khác chủ bài; mỗi người báo cáo bài một lần. &
 Chủ bài tự báo cáo; người chưa xác minh hoặc bị khóa; cùng người báo cáo lại bài đó. &

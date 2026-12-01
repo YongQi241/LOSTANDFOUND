@@ -9,23 +9,21 @@
 \tableheader{Field} & \tableheader{Value} \\ \hline
 \endhead
 Test case ID & TC-DEV-04 \\ \hline
-Title & Verify LOST and FOUND posts with valid required fields and zero images are saved as ACTIVE \\ \hline
+Title & Verify post creation at the minimum image-count boundary (pending BA confirmation) \\ \hline
 Related requirement / use case & FR-03 / UC-05 \\ \hline
 Technique / Priority & BVA; API/DB / High \\ \hline
-Automated? & Yes. Jest + Supertest; truy vấn PostgreSQL để kiểm tra sau commit. \\ \hline
+Automated? & Có thể tự động hóa bằng Jest + Supertest và truy vấn PostgreSQL sau khi BA chốt quy tắc. \\ \hline
 Pre-conditions &
-API UC-05 chạy trên môi trường kiểm thử; có sinh viên S-OWNER đã xác minh, ACTIVE và token hợp lệ. Cơ sở C1 thuộc trường đã duyệt, danh mục K1 đang hoạt động. Ghi commit SHA và mốc thời gian $T$ của lượt chạy. \\ \hline
+BA/P4-02 xác nhận số ảnh tối thiểu trước khi thực thi ca này. API UC-05 chạy trên môi trường kiểm thử; có sinh viên S-OWNER đã xác minh, ACTIVE và token hợp lệ. Cơ sở C1 thuộc trường đã duyệt, danh mục K1 đang hoạt động. Ghi commit SHA và mốc thời gian $T$ của lượt chạy. \\ \hline
 Test data &
 Hai bộ đầu vào dùng tiêu đề riêng theo mã lượt chạy, C1, K1, thời điểm $T-1$ ngày và liên hệ \texttt{0900000001}. Bộ A chọn LOST, không gửi câu hỏi xác minh. Bộ B chọn FOUND, câu hỏi “Trong ví có những thẻ gì?”. Cả hai bộ đều không đính kèm tệp. \\ \hline
 Test steps &
 1. Lần lượt gửi \texttt{POST /posts} với từng bộ dữ liệu bằng token S-OWNER. \newline
-2. Ghi mã HTTP và ID bài trả về cho từng yêu cầu. \newline
-3. Qua kết nối CSDL đọc riêng sau khi request kết thúc, đếm bài theo tiêu đề lượt chạy và đọc trạng thái, chủ bài, loại bài. Đếm ảnh và bản ghi liên hệ theo từng ID. \newline
-4. Gọi \texttt{GET /posts} với từ khóa tiêu đề và \texttt{GET /me/posts} bằng token S-OWNER để tìm từng bài. \\ \hline
+2. Ghi phản hồi và ID bài nếu có cho từng yêu cầu. \newline
+3. Qua kết nối CSDL đọc riêng sau khi request kết thúc, đếm bài theo tiêu đề lượt chạy. Nếu có bài, đọc trạng thái, chủ bài, loại bài, số ảnh và bản ghi liên hệ theo ID. \newline
+4. Gọi \texttt{GET /posts} với từ khóa tiêu đề và \texttt{GET /me/posts} bằng token S-OWNER để đối chiếu kết quả. \\ \hline
 Expected result &
-Mỗi yêu cầu trả 201 và một ID bài riêng. Mỗi bộ dữ liệu tạo đúng một Post ACTIVE, đúng chủ bài và loại LOST/FOUND đã gửi. \newline
-Mỗi Post có 0 dòng trong \texttt{app.post\_images} và đúng một dòng trong \texttt{private.post\_details} chứa liên hệ đã nhập. \newline
-Hai bài xuất hiện trong kết quả tìm kiếm và danh sách bài của S-OWNER. Các response tạo bài và danh sách không chứa giá trị liên hệ. \\ \hline
+Chờ BA xác nhận trường hợp 0 ảnh được chấp nhận hay bị từ chối. Sau xác nhận, bổ sung phản hồi, trạng thái Post, số bản ghi ảnh/liên hệ và khả năng xuất hiện trong danh sách tương ứng. Chưa gán Pass/Fail cho ca này. \\ \hline
 Post-conditions &
 Lưu kết quả theo mã lượt chạy. Dọn fixture trong CSDL kiểm thử hoặc tạo lại bộ dữ liệu trước khi chạy lại. \\ \hline
 \end{longtable}
@@ -56,7 +54,7 @@ Test steps &
 4. Dùng token S-OWNER gửi PATCH chỉ đổi tiêu đề để xác nhận đường cập nhật của chủ bài hoạt động. \\ \hline
 Expected result &
 Bước 2 và 3 đều trả 403. Sau mỗi bước, Post vẫn ACTIVE, tiêu đề, chủ bài và dữ liệu ảnh/liên hệ giữ nguyên; Claim vẫn PENDING và không có notification mới. \newline
-Bước 4 trả 200, lưu tiêu đề mới cho đúng P-OWN; trạng thái bài và Claim vẫn ACTIVE/PENDING. \\ \hline
+Bước 4 cập nhật thành công, lưu tiêu đề mới cho đúng P-OWN; trạng thái bài và Claim vẫn ACTIVE/PENDING. \\ \hline
 Post-conditions &
 Khôi phục fixture ban đầu. Lưu mã HTTP và kết quả so sánh, che giá trị liên hệ và token trong minh chứng. \\ \hline
 \end{longtable}
@@ -87,9 +85,9 @@ Test steps &
 4. Dùng token người gửi C-A gọi \texttt{GET /posts/:id/contact}. \newline
 5. Bỏ điểm gây lỗi rồi gửi lại yêu cầu chấp nhận C-A một lần. \\ \hline
 Expected result &
-Bước 2 trả 500, nội dung lỗi không chứa stack trace, câu SQL hay liên hệ. \newline
+Bước 2 trả phản hồi lỗi; nội dung lỗi không chứa stack trace, câu SQL hay liên hệ. \newline
 Sau bước 3, P-TX vẫn ACTIVE; C-A và C-B vẫn PENDING, thời điểm quyết định chưa được ghi. Dữ liệu giống snapshot, không có notification quyết định mới. \newline
-Bước 4 trả 403. Bước 5 trả 200; C-A ACCEPTED, C-B REJECTED, P-TX RESOLVED. Chỉ có một thông báo quyết định cho mỗi Claim vừa đổi trạng thái. \\ \hline
+Bước 4 trả 403. Bước 5 thành công; C-A ACCEPTED, C-B REJECTED, P-TX RESOLVED. Chỉ có một thông báo quyết định cho mỗi Claim vừa đổi trạng thái. \\ \hline
 Post-conditions &
 Luôn gỡ mock gây lỗi trong bước teardown dù assertion thất bại. Khôi phục fixture và lưu bằng chứng rollback, retry. \\ \hline
 \end{longtable}
@@ -119,8 +117,8 @@ Test steps &
 3. Đọc Post, toàn bộ Claim và notification của P-RACE qua kết nối độc lập. \newline
 4. Gửi lại yêu cầu chấp nhận Claim đã thua, rồi đọc lại dữ liệu để kiểm tra không tạo quyết định mới. \\ \hline
 Expected result &
-Bước 2 có đúng một response 200 và một 409. \newline
-P-RACE RESOLVED; đúng một Claim ACCEPTED, Claim còn lại REJECTED; không còn PENDING. Claim ACCEPTED ứng với request trả 200. \newline
+Bước 2 có đúng một yêu cầu thành công và một yêu cầu nhận 409 theo PA3. \newline
+P-RACE RESOLVED; đúng một Claim ACCEPTED, Claim còn lại REJECTED; không còn PENDING. Claim ACCEPTED ứng với request thành công. \newline
 Mỗi người gửi nhận đúng một notification quyết định, tương ứng ACCEPTED hoặc REJECTED; số notification mới bằng 2. \newline
 Bước 4 trả 409. Trạng thái và số notification không đổi. \\ \hline
 Post-conditions &
@@ -152,9 +150,9 @@ Test steps &
 3. S-R3 gửi báo cáo. Đọc lại Post, Report và notification sau request. \newline
 4. Tìm bài qua API công khai bằng tiêu đề riêng, rồi dùng token ADMIN gọi \texttt{GET /admin/queue} và tìm đúng ID bài. \\ \hline
 Expected result &
-Bước 1 trả 201 cho từng request, số reporter lần lượt 1 và 2; bài vẫn ACTIVE. \newline
-Bước 2 trả 409; chỉ có 2 Report và 2 reporter PENDING, bài vẫn ACTIVE và còn được tìm thấy. \newline
-Bước 3 trả 201; đúng 3 Report PENDING từ 3 người khác nhau; bài REPORTED, \texttt{previous\_status} = ACTIVE. Chủ bài nhận đúng một notification mới với mã \texttt{POST\_REPORTED}. \newline
+Bước 1 ghi báo cáo thành công cho từng request, số reporter lần lượt 1 và 2; bài vẫn ACTIVE. \newline
+Bước 2 từ chối báo cáo lặp; chỉ có 2 Report và 2 reporter PENDING, bài vẫn ACTIVE và còn được tìm thấy. \newline
+Bước 3 ghi báo cáo thành công; đúng 3 Report PENDING từ 3 người khác nhau; bài REPORTED, \texttt{previous\_status} = ACTIVE. Chủ bài nhận đúng một notification mới với mã \texttt{POST\_REPORTED}. \newline
 Bước 4 không có bài trong kết quả công khai; hàng đợi Admin có đúng một mục cho P-REPORT với số reporter bằng 3. \\ \hline
 Post-conditions &
 Lưu số báo cáo, trạng thái và kết quả hai API đọc. Tạo lại fixture trước khi chạy lại để báo cáo cũ không ảnh hưởng lượt sau. \\ \hline
