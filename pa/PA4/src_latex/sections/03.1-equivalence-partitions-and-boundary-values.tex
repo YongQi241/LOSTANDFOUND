@@ -1,0 +1,109 @@
+% !TeX root = ../main.tex
+\subsection{Equivalence Partitions and Boundary Values}
+
+Các bảng dưới đây chọn dữ liệu theo phân vùng tương đương (EP) và giá trị biên (BVA) cho UC-01, UC-03, UC-05 và UC-09. Mỗi lần kiểm tra một đầu vào, giữ các đầu vào còn lại hợp lệ. Dấu $\checkmark$ chỉ dữ liệu được chấp nhận, dấu $\times$ chỉ dữ liệu bị từ chối. Với dữ liệu phân loại như loại bài hay định dạng tệp, chọn đại diện cho từng nhóm.
+
+\subsubsection*{Đăng ký tài khoản và thông tin bài đăng}
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.18}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.26}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.25}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.31}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Đầu vào / nguồn} & \tableheader{Phân vùng hợp lệ} & \tableheader{Phân vùng không hợp lệ} & \tableheader{Giá trị biên / đại diện} \\ \hline
+\endhead
+Họ tên khi đăng ký\newline UC-01; PA3, User &
+Chuỗi có nội dung, dài tối đa 150 ký tự. &
+Thiếu, rỗng, chỉ có khoảng trắng hoặc quá 150 ký tự. &
+Độ dài 0 $\times$, 1 $\checkmark$, 150 $\checkmark$, 151 $\times$; chuỗi toàn khoảng trắng $\times$. \\ \hline
+Email trường\newline UC-01, BR-01 &
+Đúng cú pháp; tên miền chính xác thuộc trường đã tham gia; email chưa đăng ký. &
+Thiếu hoặc sai cú pháp; tên miền ngoài danh sách; email đã đăng ký. &
+Với miền mẫu được duyệt \texttt{sv.example.edu.vn}: \nolinkurl{a@sv.example.edu.vn} $\checkmark$; \nolinkurl{a@gmail.com}, \nolinkurl{a@other.edu.vn}, \nolinkurl{a@sv.example.edu.vn.fake}, thiếu \texttt{@} và email trùng $\times$. \\ \hline
+Mật khẩu và xác nhận\newline UC-01 E3 &
+Ít nhất 8 ký tự; xác nhận giống mật khẩu. &
+Thiếu, dưới 8 ký tự hoặc xác nhận khác mật khẩu. &
+7 $\times$, 8 $\checkmark$, 9 $\checkmark$ ký tự; xác nhận lệch một ký tự $\times$. \\ \hline
+Loại bài\newline UC-05 &
+LOST hoặc FOUND. &
+Thiếu, rỗng hoặc giá trị ngoài hai loại. &
+LOST $\checkmark$; FOUND $\checkmark$; giá trị OTHER $\times$. \\ \hline
+Tiêu đề\newline UC-05; PA3, Post &
+Có nội dung, dài tối đa 200 ký tự. &
+Thiếu, rỗng, chỉ có khoảng trắng hoặc quá 200 ký tự. &
+Độ dài 0 $\times$, 1 $\checkmark$, 199 $\checkmark$, 200 $\checkmark$, 201 $\times$; chỉ có khoảng trắng $\times$. \\ \hline
+Cơ sở và danh mục\newline UC-05; PA3, PostService &
+ID tồn tại, đang hoạt động; cơ sở thuộc trường đã duyệt. &
+Thiếu ID, ID sai định dạng, không tồn tại hoặc đã ngừng hoạt động; trường chưa duyệt. &
+Chọn từng ID hợp lệ $\checkmark$; bỏ một trường, dùng UUID không tồn tại hoặc danh mục bị ẩn $\times$. \\ \hline
+Thời gian mất/nhặt\newline UC-05 E3 &
+Thời điểm hợp lệ, không sau thời gian máy chủ $T$. &
+Thiếu, sai định dạng, ngày không tồn tại hoặc sau $T$. &
+Cố định $T$; $T-1$ giây $\checkmark$, $T$ $\checkmark$, $T+1$ giây $\times$; ngày 31/02 $\times$. \\ \hline
+Câu hỏi xác minh\newline UC-05 &
+FOUND có câu hỏi chứa nội dung; LOST bỏ trống trường này. &
+FOUND thiếu câu hỏi, câu hỏi rỗng hoặc chỉ có khoảng trắng. &
+FOUND: 0 ký tự $\times$, 1 ký tự có nội dung $\checkmark$, toàn khoảng trắng $\times$; LOST không gửi câu hỏi $\checkmark$. \\ \hline
+Liên hệ bằng điện thoại\newline PA3, ContactDetails &
+Chuỗi gồm đúng 10 chữ số, giữ số 0 đầu. &
+Thiếu, khác 10 chữ số hoặc chứa chữ/ký hiệu. &
+9 chữ số $\times$, 10 $\checkmark$, 11 $\times$; \texttt{0900000001} $\checkmark$; chuỗi có chữ hoặc dấu \texttt{+} $\times$. \\ \hline
+Liên hệ bằng email\newline PA3, ContactDetails &
+Email có phần tên, \texttt{@} và tên miền hợp lệ. &
+Thiếu, sai cú pháp hoặc chứa khoảng trắng bên trong. &
+\nolinkurl{a@example.com} $\checkmark$; thiếu tên trước \texttt{@}, thiếu \texttt{@} hoặc thiếu miền $\times$. Chỉ cần một loại liên hệ hợp lệ. \\ \hline
+\end{longtable}
+
+\subsubsection*{Ảnh đính kèm bài đăng}
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.18}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.26}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.25}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.31}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Đầu vào / nguồn} & \tableheader{Phân vùng hợp lệ} & \tableheader{Phân vùng không hợp lệ} & \tableheader{Giá trị biên / đại diện} \\ \hline
+\endhead
+Số lượng ảnh\newline UC-05 &
+Từ 0 đến 5 ảnh. &
+Từ 6 ảnh trở lên. &
+0 $\checkmark$, 1 $\checkmark$, 4 $\checkmark$, 5 $\checkmark$, 6 $\times$; các tệp dùng để kiểm tra số lượng đều hợp lệ. \\ \hline
+Dung lượng mỗi ảnh\newline UC-05 E2 &
+Tệp JPG/PNG đọc được, có dung lượng không quá $5\,242\,880$ byte (5 MB). &
+Tệp rỗng hoặc lớn hơn $5\,242\,880$ byte. &
+0 byte $\times$; $5\,242\,879$ $\checkmark$, $5\,242\,880$ $\checkmark$, $5\,242\,881$ $\times$ byte. Giữ số ảnh bằng 1. \\ \hline
+Định dạng và nội dung tệp\newline UC-05 E2 &
+Ảnh JPEG hoặc PNG có nội dung giải mã được. &
+Định dạng khác; tệp hỏng; tệp giả mạo phần mở rộng hoặc MIME. &
+JPEG $\checkmark$; PNG $\checkmark$; GIF, WebP $\times$; tệp văn bản đổi đuôi \texttt{.jpg} $\times$. \\ \hline
+\end{longtable}
+
+\subsubsection*{Bộ lọc ngày và ngưỡng báo cáo}
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.18}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.26}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.25}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.31}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Đầu vào / nguồn} & \tableheader{Phân vùng hợp lệ} & \tableheader{Phân vùng không hợp lệ} & \tableheader{Giá trị biên / đại diện} \\ \hline
+\endhead
+Khoảng ngày tìm kiếm\newline UC-03 E2 &
+Bỏ cả hai mốc; hoặc cung cấp hai ngày hợp lệ với ngày đầu $\leq$ ngày cuối. &
+Ngày không tồn tại, sai định dạng hoặc ngày đầu sau ngày cuối. &
+So sánh ngày đầu với ngày cuối: trước 1 ngày $\checkmark$, bằng nhau $\checkmark$, sau 1 ngày $\times$. Hai mốc cùng ngày phải trả bài xảy ra trong ngày đó. \\ \hline
+Thời điểm bài tại biên ngày\newline UC-03 &
+Thời điểm mất/nhặt nằm trong cả ngày đầu và ngày cuối, theo múi giờ Asia/Ho\_Chi\_Minh. &
+Chuỗi ngày sai định dạng bị từ chối. Bài ngoài khoảng ngày được loại khỏi kết quả. &
+Với khoảng từ $D_1$ đến $D_2$, đặt $a$ là 00:00 ngày $D_1$, $b$ là 00:00 ngày sau $D_2$. Bài tại $a-1$ giây bị loại, tại $a$ và $b-1$ giây được lấy, tại $b$ bị loại. \\ \hline
+Số người báo cáo khác nhau\newline UC-09, BR-03; PA3 &
+Sinh viên hợp lệ, khác chủ bài; mỗi người báo cáo bài một lần. &
+Chủ bài tự báo cáo; người chưa xác minh hoặc bị khóa; cùng người báo cáo lại bài đó. &
+Bắt đầu từ bài ACTIVE: 0, 1, 2 reporter PENDING vẫn ACTIVE; người thứ 3 làm bài chuyển REPORTED. Người thứ 4 giữ REPORTED. Báo cáo lặp khi có 2 người bị từ chối và số người vẫn là 2. \\ \hline
+\end{longtable}
+
+Các phép thử ngưỡng báo cáo đếm người có báo cáo PENDING. Sau khi Admin xử lý và giữ bài, báo cáo đã xử lý không đóng góp vào ngưỡng lần tiếp theo; ràng buộc một lần báo cáo cho mỗi cặp người dùng/bài đăng vẫn được giữ theo PA3.
