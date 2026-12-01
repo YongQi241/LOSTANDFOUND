@@ -42,6 +42,21 @@ Status: Ready for review; PA4 image minimum set to 1 per BA decision.
    Admin-only actions require an Admin role; a reason is required for removal
    and account locking.
 
+5. **Date filter (BA/P4-02; FR-04; UC-03; AC-F03-04).** Apply the date
+   range through the existing post search endpoint `GET /posts`, filtering on
+   `incident_at` (when the item was lost/found), not `created_at` (when the
+   post was created). Interpret selected dates in `Asia/Ho_Chi_Minh`; both
+   start and end dates are inclusive calendar dates. Convert them to the
+   half-open instant interval `[start date 00:00 ICT, day after end date
+   00:00 ICT)` for comparison with UTC `timestamptz` values. For a 10/11–10/11
+   filter, a post created on 12/11 for an event on 10/11 is included; 10/11
+   23:59 ICT is included; 11/11 00:00 ICT is excluded. Likewise, 10/11
+   00:30 ICT (09/11 17:30 UTC) belongs to 10/11. Reject a range whose start
+   date is after its end date with a clear validation error. Dev owns the
+   query parameter names/serialization; mirror these expected results in
+   `TC-DEV-07` if that developer case is in their test set, and in BA case
+   `TC-F03`.
+
 ## Scope
 
 - FR-01--FR-08: functional test coverage is mandatory.
