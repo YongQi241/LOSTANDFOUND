@@ -29,10 +29,10 @@ FR-10 (Could, OCR) và FR-11 (Would, AI Smart Matching) được loại khỏi k
 thử bắt buộc vì là đề xuất ngoài các tính năng Must-have, chưa có cam kết
 triển khai hay tiêu chí chấp nhận đầy đủ. Kiểm thử tải OCR/AI cũng ngoài phạm
 vi tương ứng. PA2 UC-05 và PA3 SCR-06 cho phép không có ảnh, trong khi PA3
-Mục 8, thay đổi 5 ghi nhận thiết kế 1--5 ảnh. Theo quyết định BA được cung
-cấp cho PA4, baseline kiểm thử yêu cầu tối thiểu 1 và tối đa 5 ảnh JPG/PNG,
-mỗi ảnh tối đa 5 MB. Cập nhật tiêu chí chấp nhận và giao diện/validation
-theo baseline này trước khi chạy acceptance test.
+Mục 8, thay đổi 5 ghi nhận thiết kế 1--5 ảnh. Theo quyết định BA cho PA4,
+bài Nhặt đồ phải có 1--5 ảnh JPG/PNG; bài Mất đồ có thể có 0--5 ảnh. Mỗi
+ảnh tối đa 5 MB. Cập nhật tiêu chí chấp nhận và validation theo quy tắc
+phân biệt loại bài này trước khi chạy acceptance test.
 \subsection{Test Levels}
 
 \begin{longtable}{|p{.13\textwidth}|p{.30\textwidth}|p{.25\textwidth}|p{.29\textwidth}|}
@@ -511,10 +511,11 @@ Xuất báo cáo vào cuối tuần 11.
 
 \noindent\textbf{Lưu ý về kiểm thử hình ảnh:}
 PA2 UC-05/PA3 SCR-06 cho phép không có ảnh nhưng PA3 thiết kế ghi 1--5 ảnh.
-Theo quyết định BA cho PA4, bài đăng phải có từ 1 đến 5 ảnh JPG/PNG, mỗi ảnh
-không quá 5 MB. Bao phủ 0, 1, 5 và 6 ảnh; định dạng được hỗ trợ/không hỗ trợ;
-kích thước ngay dưới, bằng và trên 5 MB. Trước acceptance test, cập nhật
-Acceptance Criteria và validation theo baseline tối thiểu 1 ảnh này.
+Theo quyết định BA cho PA4, bài Nhặt đồ cần 1--5 ảnh, còn bài Mất đồ cho
+phép 0--5 ảnh; ảnh JPG/PNG và tối đa 5 MB mỗi ảnh. Bao phủ 0, 1, 5 và 6
+ảnh cho cả hai loại bài; định dạng được hỗ trợ/không hỗ trợ; kích thước
+ngay dưới, bằng và trên 5 MB. Cập nhật Acceptance Criteria/validation theo
+quy tắc riêng từng loại bài trước acceptance test.
 
 \medskip
 
@@ -548,9 +549,9 @@ các điều kiện sau được đáp ứng:
     đã được rà soát. Các thay đổi yêu cầu, quy tắc 
     nghiệp vụ và tiêu chí chấp nhận đã được cập nhật 
     và thống nhất. Các vấn đề chưa rõ, đặc biệt là 
-    số lượng ảnh tối thiểu đã được BA xác định là 1 trong baseline PA4;
-    Acceptance Criteria và validation phải được cập nhật theo quyết định này
-    trước khi thực hiện các ca kiểm thử liên quan.
+    số lượng ảnh tối thiểu theo loại bài đã được BA xác định trong baseline
+    PA4 (Nhặt đồ: 1; Mất đồ: tùy chọn); Acceptance Criteria và validation
+    phải được cập nhật theo quyết định này trước khi kiểm thử.
 
     \item \textbf{Test Documentation Readiness:}
     Test Plan, Test Cases, Expected Results và 
@@ -1174,8 +1175,9 @@ Cập nhật Acceptance Criteria, Test Cases và
 Traceability Matrix theo cơ chế hậu kiểm tại PA3, 
 ngưỡng ba người dùng khác nhau báo cáo và BR-04.
 
-Đối với ảnh, baseline PA4 theo quyết định BA là tối thiểu 1 và tối đa 5 ảnh;
-cập nhật Acceptance Criteria và implementation trước Acceptance Test.
+Đối với ảnh, baseline PA4 theo quyết định BA là bài Nhặt đồ cần 1--5 ảnh,
+bài Mất đồ tùy chọn 0--5 ảnh; cập nhật Acceptance Criteria và implementation
+theo loại bài trước Acceptance Test.
 \\ \hline
 
 \textbf{TR-03 -- Phụ thuộc vào dịch vụ bên ngoài}

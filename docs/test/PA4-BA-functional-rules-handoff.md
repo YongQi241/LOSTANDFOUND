@@ -19,8 +19,10 @@ Status: Ready for review; PA4 image minimum set to 1 per BA decision.
    5).** A valid post is published immediately as `ACTIVE`; there is no
    pre-moderation. Contact details are required, using a valid 10-digit phone
    number or email. PA2 UC-05 and PA3 SCR-06 allow no image while PA3 design
-   says 1--5. Per the BA decision for PA4, use 1--5 JPG/PNG images, up to
-   5 MB each; reject a post with no image. Update the acceptance criteria and
+   says 1--5. Per the BA decision for PA4, a **Found** post (person found an
+   item and is looking for its owner) requires 1--5 JPG/PNG images. A **Lost**
+   post (person lost an item and is looking for it) may have 0--5 images.
+   Images are limited to 5 MB each. Update the acceptance criteria and
    validation to match before acceptance testing.
 3. **Claims and contact (FR-05, FR-06; BR-02, BR-04; UC-07/08; PA3 Section
    4.5).** For a Found post, the Claimant answers the owner's verification

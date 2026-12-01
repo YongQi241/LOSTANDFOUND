@@ -1,8 +1,8 @@
 \section{Test Design}
 \subsection{Equivalence Partitions and Boundary Values}
 
-Các phân vùng dưới đây lấy ngưỡng từ PA2/PA3. PA2/PA3 có mâu thuẫn về ảnh
-tối thiểu; baseline PA4 theo quyết định BA là từ 1 đến 5 ảnh.
+Các phân vùng dưới đây lấy ngưỡng từ PA2/PA3. Baseline PA4 theo quyết định
+BA phân biệt yêu cầu ảnh theo loại bài.
 \begin{longtable}{|p{.17\textwidth}|p{.22\textwidth}|p{.25\textwidth}|p{.23\textwidth}|}
 \hline
 \rowcolor{TableBlue}
@@ -10,7 +10,7 @@ tối thiểu; baseline PA4 theo quyết định BA là từ 1 đến 5 ảnh.
 \hline
 Email trường & Hai miền nêu tại AC-F01-01 & Miền khác; email trùng; sai định dạng & AC-F01-01/02\\
 \hline
-Ảnh bài đăng & JPG/PNG, 1--5 ảnh, mỗi ảnh $\leq$ 5 MB & Không ảnh; định dạng khác; >5 MB; >5 ảnh & 0/1 ảnh; 5/6 ảnh; 5 MB\\
+Ảnh bài đăng & Nhặt đồ: 1--5; Mất đồ: 0--5; JPG/PNG, mỗi ảnh $\leq$ 5 MB & Nhặt đồ không ảnh; định dạng khác; >5 MB; >5 ảnh & Mất đồ: 0/1; Nhặt đồ: 0/1; 5/6; 5 MB\\
 \hline
 Ngưỡng báo cáo & 0--2 người dùng khác nhau & Báo trùng; người thứ 3 kích hoạt ngưỡng & 2, 3, 4 người khác nhau\\
 \hline
