@@ -3,22 +3,7 @@
 \subsection{Objectives and Scope}
 
 [Objectives of testing; features to be tested and features not to be tested (with reasons).]
-\subsection{Test Levels}
-
-\begin{longtable}{|p{.13\textwidth}|p{.30\textwidth}|p{.25\textwidth}|p{.29\textwidth}|}
-\hline
-\rowcolor{TableBlue}
-\tableheader{Level} & \tableheader{Target} & \tableheader{Responsible} & \tableheader{Approach / tools}\\
-\hline
-Unit & Business logic classes/functions & Developers & <e.g., JUnit, pytest, Jest>\\
-\hline
-Integration & API + database, component interactions & Developers + tester & \\
-\hline
-System & Complete system against the SRS & Tester & <manual + automated (Playwright, …)>\\
-\hline
-Acceptance & Acceptance criteria of Must-have features & Tester + BA & \\
-\hline
-\end{longtable}
+\input{sections/02.2-test-levels}
 
 \subsection{Test Types}
 \label{sec:test-types}
