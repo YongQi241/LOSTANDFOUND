@@ -1,0 +1,29 @@
+% !TeX root = ../main.tex
+\subsection{Test Levels}
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.16}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.24}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.17}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.43}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Cấp kiểm thử} & \tableheader{Đối tượng} & \tableheader{Phụ trách} & \tableheader{Cách thực hiện và công cụ} \\ \hline
+\endhead
+Đơn vị (Unit) &
+Hàm kiểm tra dữ liệu và quy tắc nghiệp vụ của từng module. &
+Developer &
+Dùng Jest để kiểm tra từng quy tắc với dữ liệu hợp lệ, không hợp lệ và giá trị biên. Ví dụ, cố định đồng hồ để kiểm tra thời điểm mất đồ bằng thời điểm hiện tại được chấp nhận, còn thời điểm trong tương lai bị từ chối. \\ \hline
+Tích hợp (Integration) &
+API Express, lớp nghiệp vụ và PostgreSQL kiểm thử. &
+Developer, Tester phối hợp &
+Dùng Jest và Supertest gửi yêu cầu chấp nhận Claim. Kiểm tra phản hồi HTTP và đọc lại dữ liệu sau giao dịch: Claim được chọn chuyển sang ACCEPTED, bài sang RESOLVED, các Claim đang chờ còn lại bị từ chối. Nếu giao dịch thất bại, kiểm tra các trạng thái giữ nguyên. \\ \hline
+Hệ thống (System) &
+Toàn bộ luồng từ trình duyệt qua API đến CSDL trên staging. &
+Tester &
+Dùng Playwright với hai tài khoản sinh viên: một người đăng bài nhặt được đồ, người kia tìm bài và gửi Claim. Kiểm tra từ giao diện của người gửi rằng liên hệ của chủ bài chỉ hiển thị sau khi Claim được chấp nhận. \\ \hline
+Chấp nhận (Acceptance) &
+Các tính năng Must-have và tiêu chí chấp nhận tương ứng của PA2, có cập nhật theo PA3. &
+BA và Tester &
+Tester thực hiện kịch bản nghiệp vụ trên staging. Ví dụ, ba sinh viên khác nhau báo cáo cùng một bài: bài phải ẩn khỏi kết quả công khai và xuất hiện trong hàng đợi của Admin. BA đối chiếu kết quả với tiêu chí, Tester ghi kết quả vào checklist nghiệm thu và liên kết GitHub Issue nếu có sai lệch. \\ \hline
+\end{longtable}

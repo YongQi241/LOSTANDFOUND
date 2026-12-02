@@ -37,22 +37,7 @@ Mục 8, thay đổi 5 ghi nhận thiết kế 1--5 ảnh. Theo quyết định 
 bài Nhặt đồ phải có 1--5 ảnh JPG/PNG; bài Mất đồ có thể có 0--5 ảnh. Mỗi
 ảnh tối đa 5 MB. Cập nhật tiêu chí chấp nhận và validation theo quy tắc
 phân biệt loại bài này trước khi chạy acceptance test.
-\subsection{Test Levels}
-
-\begin{longtable}{|p{.13\textwidth}|p{.30\textwidth}|p{.25\textwidth}|p{.29\textwidth}|}
-\hline
-\rowcolor{TableBlue}
-\tableheader{Level} & \tableheader{Target} & \tableheader{Responsible} & \tableheader{Approach / tools}\\
-\hline
-Unit & Business logic classes/functions & Developers & <e.g., JUnit, pytest, Jest>\\
-\hline
-Integration & API + database, component interactions & Developers + tester & \\
-\hline
-System & Complete system against the SRS & Tester & <manual + automated (Playwright, …)>\\
-\hline
-Acceptance & Acceptance criteria of Must-have features & Tester + BA & \\
-\hline
-\end{longtable}
+\input{sections/02.2-test-levels}
 
 \subsection{Test Types}
 \label{sec:test-types}
@@ -536,9 +521,7 @@ Mỗi quy tắc trong Decision Table phải được ánh xạ
 Table được trình bày tại mục 3; danh sách Test Case 
 tại mục 4 và ma trận truy vết tại mục 5.
 
-\subsection{Test Environment and Test Data}
-
-[Hardware, OS, browsers/devices, database, test accounts and test data.]
+\input{sections/02.5-test-environment-and-data}
 
 \subsection{Entry and Exit Criteria}
 

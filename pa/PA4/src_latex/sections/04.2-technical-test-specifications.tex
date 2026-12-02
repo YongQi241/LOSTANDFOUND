@@ -1,0 +1,163 @@
+% !TeX root = ../main.tex
+\subsubsection{Test Case TC-DEV-04}
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.26}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.74}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value} \\ \hline
+\endhead
+Test case ID & TC-DEV-04 \\ \hline
+Title & Verify zero-image LOST posts are published and zero-image FOUND posts are rejected \\ \hline
+Related requirement / use case & FR-03 / UC-05 \\ \hline
+Technique / Priority & BVA; API/DB / High \\ \hline
+Automated? & Yes. Jest + Supertest và truy vấn PostgreSQL sau khi request kết thúc. \\ \hline
+Pre-conditions &
+API UC-05 chạy trên môi trường kiểm thử; có sinh viên S-OWNER đã xác minh, ACTIVE và token hợp lệ. Cơ sở C1 thuộc trường đã duyệt, danh mục K1 đang hoạt động. Ghi commit SHA và mốc thời gian $T$ của lượt chạy. \\ \hline
+Test data &
+Hai bộ đầu vào dùng tiêu đề riêng theo mã lượt chạy, C1, K1, thời điểm $T-1$ ngày và liên hệ \texttt{0900000001}. Bộ A chọn LOST, không gửi câu hỏi xác minh. Bộ B chọn FOUND, câu hỏi “Trong ví có những thẻ gì?”. Cả hai bộ đều không đính kèm tệp. Chuẩn bị thêm một ảnh JPG hợp lệ dưới 5 MB cho bước đối chứng. \\ \hline
+Test steps &
+1. Lần lượt gửi \texttt{POST /posts} với từng bộ dữ liệu bằng token S-OWNER. \newline
+2. Ghi phản hồi và ID bài nếu có cho từng yêu cầu. \newline
+3. Qua kết nối CSDL đọc riêng sau khi request kết thúc, đếm bài theo tiêu đề lượt chạy. Nếu có bài, đọc trạng thái, chủ bài, loại bài, số ảnh và bản ghi liên hệ theo ID. \newline
+4. Gọi \texttt{GET /posts} với từ khóa tiêu đề và \texttt{GET /me/posts} bằng token S-OWNER để đối chiếu kết quả. \newline
+5. Gửi lại bộ B với một ảnh JPG hợp lệ; đọc Post, ảnh và liên hệ sau commit để xác nhận chỉ điều kiện thiếu ảnh gây từ chối ở lần trước. \\ \hline
+Expected result &
+Bộ A được tạo thành công: đúng một Post LOST, ACTIVE, thuộc S-OWNER; có 0 bản ghi ảnh và một bản ghi liên hệ đúng dữ liệu gửi. Bài xuất hiện trong kết quả công khai và danh sách của chủ bài. \newline
+Bộ B khi không ảnh bị từ chối với lỗi tại trường ảnh. Không có Post, ảnh hoặc liên hệ mới cho bộ B; không xuất hiện trong hai danh sách. \newline
+Ở bước 5, bộ B được tạo thành công thành một Post FOUND ACTIVE, có đúng một ảnh và một bản ghi liên hệ. Các response tạo bài và danh sách không chứa giá trị liên hệ. \\ \hline
+Post-conditions &
+Lưu kết quả theo mã lượt chạy. Dọn fixture trong CSDL kiểm thử hoặc tạo lại bộ dữ liệu trước khi chạy lại. \\ \hline
+\end{longtable}
+
+\clearpage
+\subsubsection{Test Case TC-DEV-09}
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.26}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.74}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value} \\ \hline
+\endhead
+Test case ID & TC-DEV-09 \\ \hline
+Title & Verify a student cannot edit or delete another student's post through the API \\ \hline
+Related requirement / use case & FR-02, FR-03 / UC-06 \\ \hline
+Technique / Priority & EP; API/DB / High \\ \hline
+Automated? & Yes. Jest + Supertest, so sánh dữ liệu CSDL trước và sau từng request. \\ \hline
+Pre-conditions &
+S-OWNER và S-OTHER là hai sinh viên đã xác minh, ACTIVE; có token riêng. P-OWN là bài FOUND đang ACTIVE của S-OWNER, có đầy đủ dữ liệu hợp lệ và một Claim PENDING do sinh viên thứ ba gửi. \\ \hline
+Test data &
+ID bài P-OWN; tiêu đề mới “Tiêu đề sửa trái phép”. Payload PATCH giữ nguyên dữ liệu khác và không đổi câu hỏi xác minh. \\ \hline
+Test steps &
+1. Xác nhận P-OWN tồn tại. Chụp trạng thái Post, Claim, ảnh, liên hệ và danh sách notification của fixture trong CSDL kiểm thử. \newline
+2. Dùng token S-OTHER gửi \texttt{PATCH /posts/:id} tới P-OWN với tiêu đề mới. Đọc lại dữ liệu và so với bước 1. \newline
+3. Dùng token S-OTHER gửi \texttt{DELETE /posts/:id} tới cùng bài. Đọc lại và so sánh lần nữa. \newline
+4. Dùng token S-OWNER gửi PATCH chỉ đổi tiêu đề để xác nhận đường cập nhật của chủ bài hoạt động. \\ \hline
+Expected result &
+Bước 2 và 3 đều trả 403. Sau mỗi bước, Post vẫn ACTIVE, tiêu đề, chủ bài và dữ liệu ảnh/liên hệ giữ nguyên; Claim vẫn PENDING và không có notification mới. \newline
+Bước 4 cập nhật thành công, lưu tiêu đề mới cho đúng P-OWN; trạng thái bài và Claim vẫn ACTIVE/PENDING. \\ \hline
+Post-conditions &
+Khôi phục fixture ban đầu. Lưu mã HTTP và kết quả so sánh, che giá trị liên hệ và token trong minh chứng. \\ \hline
+\end{longtable}
+
+\clearpage
+\subsubsection{Test Case TC-DEV-13}
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.26}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.74}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value} \\ \hline
+\endhead
+Test case ID & TC-DEV-13 \\ \hline
+Title & Verify a database failure during Claim acceptance rolls back Claim, post and notification changes \\ \hline
+Related requirement / use case & FR-06, FR-09, BR-04 / UC-08 \\ \hline
+Technique / Priority & Fault injection; transaction / High \\ \hline
+Automated? & Yes. Jest + Supertest trên local; gây lỗi SQL trong transaction và đọc lại bằng kết nối khác. \\ \hline
+Pre-conditions &
+Nhóm đã chọn triển khai FR-09 để kiểm tra điểm gây lỗi khi ghi notification. P-TX là bài FOUND ACTIVE của S-OWNER. C-A và C-B là hai Claim PENDING do hai sinh viên khác nhau gửi. Các tài khoản đều đã xác minh và ACTIVE. API dùng CSDL kiểm thử thực; các repository trong transaction dùng cùng PgClient theo PA3. \\ \hline
+Test data &
+Token S-OWNER; ID C-A. Ghi snapshot Post, cả hai Claim và notification đã có cho P-TX. Chọn điểm gây lỗi khi ghi notification sau cập nhật Claim/Post, trước COMMIT. \\ \hline
+Test steps &
+1. Trong test Jest, thay thao tác ghi notification bằng thao tác thực hiện \texttt{SELECT 1/0} trên chính PgClient của transaction. \newline
+2. Gửi \texttt{POST /claims/:id/accept} với C-A bằng token chủ bài. Xác nhận test đã đi tới điểm gây lỗi sau các lệnh cập nhật. \newline
+3. Khi request kết thúc, dùng kết nối CSDL riêng để đọc lại Post, các Claim và notification của P-TX. \newline
+4. Dùng token người gửi C-A gọi \texttt{GET /posts/:id/contact}. \newline
+5. Bỏ điểm gây lỗi rồi gửi lại yêu cầu chấp nhận C-A một lần. \\ \hline
+Expected result &
+Bước 2 trả phản hồi lỗi; nội dung lỗi không chứa stack trace, câu SQL hay liên hệ. \newline
+Sau bước 3, P-TX vẫn ACTIVE; C-A và C-B vẫn PENDING, thời điểm quyết định chưa được ghi. Dữ liệu giống snapshot, không có notification quyết định mới. \newline
+Bước 4 trả 403. Bước 5 thành công; C-A ACCEPTED, C-B REJECTED, P-TX RESOLVED. Chỉ có một thông báo quyết định cho mỗi Claim vừa đổi trạng thái. \\ \hline
+Post-conditions &
+Luôn gỡ mock gây lỗi trong bước teardown dù assertion thất bại. Khôi phục fixture và lưu bằng chứng rollback, retry. \\ \hline
+\end{longtable}
+
+\clearpage
+\subsubsection{Test Case TC-DEV-14}
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.26}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.74}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value} \\ \hline
+\endhead
+Test case ID & TC-DEV-14 \\ \hline
+Title & Verify concurrent acceptance of two Claims leaves exactly one ACCEPTED Claim and one RESOLVED post \\ \hline
+Related requirement / use case & FR-06, BR-04 / UC-08 \\ \hline
+Technique / Priority & Concurrency; API/DB / High \\ \hline
+Automated? & Yes. Jest + Supertest; hai request chồng lấn trên hai kết nối PostgreSQL riêng. \\ \hline
+Pre-conditions &
+Fixture P-RACE có bài FOUND ACTIVE và hai Claim C-A, C-B PENDING; các tài khoản đều hợp lệ. Pool cho phép ít nhất hai kết nối. Test local có thể đồng bộ tại điểm ngay trước khi lấy khóa User/Post trong luồng chấp nhận. \\ \hline
+Test data &
+Token chủ bài; ID C-A và C-B. Ghi trạng thái, số notification quyết định ban đầu. Mỗi lượt dùng fixture mới, không quy định Claim nào phải thắng. \\ \hline
+Test steps &
+1. Gửi hai request \texttt{POST /claims/:id/accept} cho C-A và C-B, chờ cả hai tới điểm đồng bộ rồi cho tiếp tục. \newline
+2. Chờ cả hai request kết thúc. Ghi mã HTTP theo Claim và xác nhận chúng đã dùng hai kết nối riêng. \newline
+3. Đọc Post, toàn bộ Claim và notification của P-RACE qua kết nối độc lập. \newline
+4. Gửi lại yêu cầu chấp nhận Claim đã thua, rồi đọc lại dữ liệu để kiểm tra không tạo quyết định mới. \\ \hline
+Expected result &
+Bước 2 có đúng một yêu cầu thành công và một yêu cầu nhận 409 theo PA3. \newline
+P-RACE RESOLVED; đúng một Claim ACCEPTED, Claim còn lại REJECTED; không còn PENDING. Claim ACCEPTED ứng với request thành công. \newline
+Nếu FR-09 được triển khai, mỗi người gửi nhận đúng một notification quyết định, tương ứng ACCEPTED hoặc REJECTED; số notification mới bằng 2. \newline
+Bước 4 trả 409. Trạng thái và số notification không đổi. \\ \hline
+Post-conditions &
+Gỡ điểm đồng bộ trong teardown và khôi phục fixture. Lưu mã phản hồi, hai ID kết nối và trạng thái sau commit. \\ \hline
+\end{longtable}
+
+\clearpage
+\subsubsection{Test Case TC-DEV-15}
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.26}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.74}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Field} & \tableheader{Value} \\ \hline
+\endhead
+Test case ID & TC-DEV-15 \\ \hline
+Title & Verify the third distinct reporter hides an ACTIVE post and duplicate reports do not increase the count \\ \hline
+Related requirement / use case & FR-07, BR-03 / UC-09 \\ \hline
+Technique / Priority & BVA; state transition / High \\ \hline
+Automated? & Yes. Jest + Supertest; truy vấn Post, Report và notification trong PostgreSQL kiểm thử. \\ \hline
+Pre-conditions &
+P-REPORT là bài ACTIVE công khai, chưa có báo cáo. S-R1, S-R2, S-R3 là ba sinh viên đã xác minh, ACTIVE, khác chủ bài. Có token ADMIN để đọc hàng đợi. Không có tác vụ Admin xử lý bài trong lúc chạy. \\ \hline
+Test data &
+ID P-REPORT; lý do SPAM. Dùng riêng token của từng reporter. Ghi số notification ban đầu cho bài. \\ \hline
+Test steps &
+1. S-R1 và S-R2 lần lượt gửi \texttt{POST /posts/:id/reports}. Sau mỗi request, đọc số reporter PENDING và trạng thái bài. \newline
+2. S-R1 gửi lại báo cáo cùng bài. Kiểm tra số báo cáo, trạng thái và khả năng tìm thấy bài qua \texttt{GET /posts}. \newline
+3. S-R3 gửi báo cáo. Đọc lại Post, Report và notification sau request. \newline
+4. Tìm bài qua API công khai bằng tiêu đề riêng, rồi dùng token ADMIN gọi \texttt{GET /admin/queue} và tìm đúng ID bài. \\ \hline
+Expected result &
+Bước 1 ghi báo cáo thành công cho từng request, số reporter lần lượt 1 và 2; bài vẫn ACTIVE. \newline
+Bước 2 từ chối báo cáo lặp; chỉ có 2 Report và 2 reporter PENDING, bài vẫn ACTIVE và còn được tìm thấy. \newline
+Bước 3 ghi báo cáo thành công; đúng 3 Report PENDING từ 3 người khác nhau; bài REPORTED, \texttt{previous\_status} = ACTIVE. Nếu FR-09 được triển khai, chủ bài nhận đúng một notification mới với mã \texttt{POST\_REPORTED}. \newline
+Bước 4 không có bài trong kết quả công khai; hàng đợi Admin có đúng một mục cho P-REPORT với số reporter bằng 3. \\ \hline
+Post-conditions &
+Lưu số báo cáo, trạng thái và kết quả hai API đọc. Tạo lại fixture trước khi chạy lại để báo cáo cũ không ảnh hưởng lượt sau. \\ \hline
+\end{longtable}
+\clearpage

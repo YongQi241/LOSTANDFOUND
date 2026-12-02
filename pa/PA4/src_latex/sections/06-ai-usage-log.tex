@@ -21,8 +21,29 @@ nội dung của mình.
 Soạn nháp Mục 2.3 (Test Types), các ca kiểm thử phi chức năng TC-NF-01 đến TC-NF-11 ở Mục 4.1, đặc tả 6 ca ở Mục 4.2 và bảng quyết định xem liên hệ đề xuất cho Mục 3.2. &
 Đối chiếu chỉ số và cách đo với NFR-01 đến NFR-05 (PA2 Mục 5.2). Đối chiếu môi trường, endpoint và quy tắc xem liên hệ với PA3 (Bảng 12, ADR-004, ADR-005, Mục 4.3.7). Rà lại với các mục khác của PA4 và sửa chỗ lệch: người bấm giờ usability theo bảng phân công ở 2.8, ghi riêng thời gian cold start theo rủi ro TR-04, ghi NFR-05 là Pending theo Mục 2.6. Chuyển bảng sang định dạng chung của nhóm và viết lại câu chữ trước khi đưa vào báo cáo.\\
 \hline
-2 & Woawynk (Business Analyst) & ChatGPT &
+2 & Nguyễn Gia & Codex & Soạn bảng bốn cấp kiểm thử ở Mục 2.2. &
+Đối chiếu ví dụ với UC-05, UC-08 của PA2 và quy tắc hậu kiểm của PA3. Đối chiếu vai trò, công cụ và môi trường với Mục 2.3 và 2.8 của PA4.\\
+\hline
+3 & Nguyễn Gia & Codex & Soạn môi trường và dữ liệu kiểm thử cho Mục 2.5. &
+Đối chiếu mô hình staging và schema với PA3. Kiểm tra thiết bị, quy mô dữ liệu tìm kiếm, mã tài khoản và trạng thái Claim theo các ca TC-NF-01, 04, 05, 08 và 09 của PA4.\\
+\hline
+4 & Nguyễn Gia & Codex & Soạn bảng EP/BVA ở Mục 3.1. &
+Đối chiếu UC-01, UC-03, UC-05, BR-03 với PA2; kiểm tra giới hạn trường và cách đếm báo cáo trong PA3. Rút lại giả định 0 ảnh và biên ngày; để các phần này chờ BA xác nhận theo handoff. Biên dịch và kiểm tra bố cục PDF.\\
+\hline
+5 & Nguyễn Gia & Codex & Bổ sung danh sách ca kỹ thuật cho Mục 4.1. &
+Đối chiếu FR/UC với PA2, EP/BVA ở Mục 3.1 và quy tắc trạng thái, transaction, phân quyền của PA3. Kiểm tra mã TC-DEV riêng, ánh xạ yêu cầu và khả năng tự động hóa; biên dịch và xem bố cục PDF.\\
+\hline
+6 & Nguyễn Gia & Codex & Đặc tả 5 ca kỹ thuật ở Mục 4.2. &
+Đối chiếu mã và tiêu đề với 4.1; endpoint, transaction và khóa với PA3. Rút lại mã HTTP tự ấn định; giữ ca số ảnh tối thiểu ở trạng thái chờ BA. Kiểm tra nội dung, biên dịch và xem bảng trong PDF.\\
+\hline
+7 & Woawynk (Business Analyst) & ChatGPT &
 Soạn bản nháp phạm vi/mục tiêu kiểm thử (Mục 2.1), bốn bảng quyết định (Mục 3.2), tám ca chức năng và đặc tả (Mục 4.1--4.2), ma trận truy vết (Mục 5). Đối chiếu PA2 FR/AC/UC/BR với các thay đổi và máy trạng thái PA3. &
-Đối chiếu miền email với FR-01/BR-01, AC-F01-01/02, UC-01/UC-13 PA2 và mô hình miền .edu.vn đã duyệt ở PA3; không giới hạn vĩnh viễn ở hai miền ban đầu. Đối chiếu quy tắc bài đăng hậu kiểm/ngưỡng ba báo cáo/trạng thái REPORTED với PA3 Mục 8; Claim với UC-07/08 PA2 và PA3 Mục 4.5; phạm vi Must/Should/Could/Would với PA2 Mục 5.1. Áp dụng quyết định BA về ảnh theo loại bài vào baseline PA4: Nhặt đồ bắt buộc 1--5 ảnh, Mất đồ tùy chọn 0--5 ảnh. Chuyển các ví dụ BA đưa về bộ lọc ngày thành expected results cho FR-04/TC-F03; đối chiếu trường incident_at với UC-03/AC-F03-04 PA2 và schema PA3. Cách chuyển hai ngày địa phương thành khoảng UTC nửa mở là chi tiết kỹ thuật được đề xuất để kiểm thử ranh giới. Woawynk cần review/xác nhận bản nháp trước khi xem là quy tắc đã chốt.\\
+Đối chiếu miền email với FR-01/BR-01, AC-F01-01/02, UC-01/UC-13 PA2 và mô hình miền .edu.vn đã duyệt ở PA3; không giới hạn vĩnh viễn ở hai miền ban đầu. Đối chiếu quy tắc bài đăng hậu kiểm/ngưỡng ba báo cáo/trạng thái REPORTED với PA3 Mục 8; Claim với UC-07/08 PA2 và PA3 Mục 4.5; phạm vi Must/Should/Could/Would với PA2 Mục 5.1. Áp dụng quyết định BA về ảnh theo loại bài vào baseline PA4: Nhặt đồ bắt buộc 1--5 ảnh, Mất đồ tùy chọn 0--5 ảnh. Chuyển các ví dụ BA đưa về bộ lọc ngày thành expected results cho FR-04/TC-F03; đối chiếu trường \texttt{incident\_at} với UC-03/AC-F03-04 PA2 và schema PA3. Cách chuyển hai ngày địa phương thành khoảng UTC nửa mở là chi tiết kỹ thuật được đề xuất để kiểm thử ranh giới. Woawynk cần review/xác nhận bản nháp trước khi xem là quy tắc đã chốt.\\
+\hline
+8 & Nguyễn Gia & Codex & Hoàn thiện kiểm thử ảnh theo bản bàn giao BA đã merge. &
+Đối chiếu quy tắc FOUND 1--5 ảnh, LOST 0--5 ảnh tại docs/test/PA4-BA-functional-rules-handoff.md và commit 6ec3b26. Cập nhật 3.1, TC-DEV-04/05, kết quả CSDL và bước đối chứng. Kiểm tra tiêu đề khớp 4.1--4.2, biên dịch và xem PDF. Biên ngày/múi giờ tiếp tục chờ BA.\\
+\hline
+9 & Nguyễn Gia & Codex & Gộp main và hoàn thiện kiểm thử bộ lọc ngày theo bàn giao BA. &
+Đối chiếu mục 5 của bản bàn giao BA với TC-F03 mới. Giữ bảng 3.1 chi tiết, cập nhật TC-DEV-07 theo thời gian sự việc, lịch Việt Nam và khoảng UTC nửa mở. Kiểm tra biên đầu/cuối ngày, bài đăng muộn và múi giờ; biên dịch, kiểm tra PDF sau merge.\\
 \hline
 \end{longtable}

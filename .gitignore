@@ -158,3 +158,5 @@ vite.config.ts.timestamp-*
 *.xdv
 *.zip
 *.synctex
+docs/Checklist.md
+docs/pa4-quyet-dinh-anh-bai-dang.md

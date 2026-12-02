@@ -5,6 +5,8 @@
 % Định dạng tiêu đề: Action + Function + Condition
 % (ví dụ: "Verify registration fails when the course is full").
 
+\input{sections/04.1-technical-test-entries}
+
 \begin{longtable}{|p{.09\textwidth}|p{.24\textwidth}|p{.17\textwidth}|p{.13\textwidth}|p{.13\textwidth}|p{.13\textwidth}|}
 \hline
 \rowcolor{TableBlue}
@@ -77,7 +79,8 @@ PA3 Mục 6.3; NFR-03, NFR-04 / UC-07–UC-09 & Checklist & Medium & Partial (Pl
 \hline
 \end{longtable}
 
-\subsection{Functional Case Specifications (BA draft)}
+\subsection{Test Case Specifications}
+\subsubsection*{Functional cases (BA draft)}
 Các ca dưới đây bao phủ luồng bình thường, thay thế và ngoại lệ cho FR-01--
 FR-08. Dữ liệu kiểm thử phải dùng tài khoản và bài đăng mẫu; không dùng dữ
 liệu cá nhân thật. Kết quả thực tế sẽ được Tester ghi ở PA5.
@@ -207,10 +210,13 @@ phá tham chiếu; duyệt/từ chối cập nhật đúng trạng thái và dan
 miền đăng ký; chỉ miền được duyệt cho phép đăng ký; Student bị từ chối toàn
 bộ thao tác quản trị.
 
-\subsection{Test Case Specifications}
+\clearpage
+\subsubsection*{Technical and non-functional cases}
 
 % Đặc tả 15–20 ca quan trọng nhất. Kết quả thực tế ghi ở PA5.
 % Tester: thêm đặc tả các ca chức năng (TC-01, ...) theo đúng mẫu bảng bên dưới.
+
+\input{sections/04.2-technical-test-specifications}
 
 % ---------------------------------------------------------------------
 \subsubsection{Test Case TC-NF-01}

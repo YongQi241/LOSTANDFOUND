@@ -1,22 +1,5 @@
 \section{Test Design}
-\subsection{Equivalence Partitions and Boundary Values}
-
-Các phân vùng dưới đây lấy ngưỡng từ PA2/PA3. Baseline PA4 theo quyết định
-BA phân biệt yêu cầu ảnh theo loại bài.
-\begin{longtable}{|p{.17\textwidth}|p{.22\textwidth}|p{.25\textwidth}|p{.23\textwidth}|}
-\hline
-\rowcolor{TableBlue}
-\tableheader{Input} & \tableheader{Valid partitions} & \tableheader{Invalid partitions} & \tableheader{Boundary values}\\
-\hline
-Email trường & Hai miền nêu tại AC-F01-01 & Miền khác; email trùng; sai định dạng & AC-F01-01/02\\
-\hline
-Ảnh bài đăng & Nhặt đồ: 1--5; Mất đồ: 0--5; JPG/PNG, mỗi ảnh $\leq$ 5 MB & Nhặt đồ không ảnh; định dạng khác; >5 MB; >5 ảnh & Mất đồ: 0/1; Nhặt đồ: 0/1; 5/6; 5 MB\\
-\hline
-Khoảng ngày FR-04 & Ngày sự việc xảy ra theo lịch Asia/Ho_Chi_Minh; tính cả ngày bắt đầu và kết thúc & Ngày bắt đầu sau ngày kết thúc; bài có incident date ngoài khoảng & 00:00 ngày bắt đầu; 23:59:59 ngày kết thúc; 00:00 ngày kế tiếp bị loại\\
-\hline
-Ngưỡng báo cáo & 0--2 người dùng khác nhau & Báo trùng; người thứ 3 kích hoạt ngưỡng & 2, 3, 4 người khác nhau\\
-\hline
-\end{longtable}
+\input{sections/03.1-equivalence-partitions-and-boundary-values}
 
 \subsection{Decision Tables}
 
@@ -25,6 +8,7 @@ Các bảng dưới đây dùng mã quy tắc riêng cho từng quyết định 
 Các quy tắc về hậu kiểm, trạng thái Claim và ngưỡng báo cáo theo PA3 Mục 8
 và Mục 4.5 được ưu tiên hơn mô tả PA2 đã bị thay đổi.
 
+\clearpage
 \subsubsection{DT-01 -- Điều kiện email trường (FR-01, BR-01)}
 \begin{longtable}{|p{.10\textwidth}|p{.28\textwidth}|p{.28\textwidth}|p{.20\textwidth}|}
 \hline
@@ -50,6 +34,7 @@ P4 & Student gọi màn hình/API quản trị & Từ chối; không thay đổi
 P5 & Admin đã đăng nhập & Cho thao tác quản trị; vẫn bắt buộc lý do với thao tác yêu cầu lý do & TC-F07, TC-F08\\\hline
 \end{longtable}
 
+\clearpage
 \subsubsection{DT-03 -- Bằng chứng và quyết định Claim (FR-05, FR-06, BR-02, BR-04)}
 \begin{longtable}{|p{.10\textwidth}|p{.35\textwidth}|p{.30\textwidth}|p{.13\textwidth}|}
 \hline
@@ -67,6 +52,7 @@ trả lời câu hỏi xác minh; bài Mất đồ cho phép mô tả nơi nhặ
 nhất một). Chấp nhận dựa trên xem xét của chủ bài, không tự động chấm điểm
 bằng chứng.
 
+\clearpage
 \subsubsection{DT-04 -- Báo cáo và kiểm duyệt bài (FR-07, BR-03)}
 \begin{longtable}{|p{.10\textwidth}|p{.36\textwidth}|p{.28\textwidth}|p{.14\textwidth}|}
 \hline
