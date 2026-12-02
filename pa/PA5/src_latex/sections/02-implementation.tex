@@ -23,9 +23,61 @@ UC-01 & Must &  &  \\
 \hline
 \end{longtable}
 
-\subsection{Coding Standards and Code Review}
+\subsection{Quy ước lập trình và rà soát mã nguồn}
 
-[Coding conventions used; number of pull requests and reviews; 1–2 examples of review comments that improved the code.]
+Nhóm áp dụng các quy ước này cho kiến trúc đã chọn trong PA3: giao diện web
+gọi REST API xây dựng bằng Express; các mô-đun API tách lớp controller,
+service và repository. Phạm vi áp dụng là các chức năng Must-have và phần mã
+hỗ trợ trực tiếp.
+
+\textbf{Quy ước lập trình.}
+\begin{itemize}
+  \item Dùng chung một cấu hình định dạng và kiểm tra mã cho từng phần của hệ
+        thống; chạy các công cụ này trước khi hợp nhất pull request. Đặt tên
+        rõ nghĩa: \texttt{camelCase} cho biến và hàm, \texttt{PascalCase} cho
+        kiểu và component; tên route API, cột dữ liệu và ca kiểm thử phải mô
+        tả đúng mục đích. Tránh viết tắt khó hiểu.
+  \item Controller chỉ xử lý request và response; service chứa quy tắc nghiệp
+        vụ; repository thực hiện truy cập dữ liệu. Giao diện web không gọi
+        trực tiếp cơ sở dữ liệu hoặc nhà cung cấp xác thực, đúng với ranh giới
+        API trong ADR-001 và ADR-003.
+  \item Kiểm tra dữ liệu đầu vào ở phía máy chủ, dùng truy vấn SQL có tham số,
+        trả lỗi theo cấu trúc thống nhất và không lộ stack trace hoặc thông tin
+        liên hệ riêng tư. Mỗi request được bảo vệ phải kiểm tra xác thực,
+        trạng thái tài khoản và quyền truy cập. Cần chú ý đặc biệt đến luồng
+        Claim và việc hiển thị thông tin liên hệ.
+  \item Lưu bí mật trong biến môi trường; chỉ đưa tệp cấu hình mẫu không chứa
+        thông tin đăng nhập vào repository. Viết unit test cho quy tắc nghiệp
+        vụ và integration test cho ranh giới API/cơ sở dữ liệu. Đặt tên ca
+        kiểm thử theo hành vi và liên kết với mã ca kiểm thử PA4 khi phù hợp.
+\end{itemize}
+
+\textbf{Rà soát pull request.} Mỗi thay đổi nên nằm trong một pull request
+có phạm vi hẹp, liên kết yêu cầu hoặc use case liên quan, tóm tắt thay đổi,
+trình bày cách kiểm thử và kèm ảnh chụp nếu giao diện thay đổi. Ít nhất một
+thành viên khác tác giả rà soát trước khi hợp nhất. Người rà soát đối chiếu
+với yêu cầu, xem mức bao phủ kiểm thử, ranh giới các lớp, xử lý lỗi và luồng
+dữ liệu nhạy cảm. CI phải build và chạy unit test; không hợp nhất khi kiểm tra
+thất bại hoặc còn ý kiến rà soát chưa giải quyết. Nếu quyền quản trị
+repository cho phép, nhóm nên bật yêu cầu review và status check cho nhánh
+chính trên GitHub.
+
+Danh mục rà soát dựa trên hướng dẫn OWASP về kiểm tra đầu vào, xác thực, phân
+quyền, dữ liệu nhạy cảm và xử lý lỗi. Với hệ thống này, hai câu hỏi quan trọng
+là: ``Người không có quyền có thể lấy thông tin liên hệ từ response này
+không?'' và ``Tài khoản bị khóa có mất quyền truy cập ngay, kể cả khi token
+cũ còn hiệu lực không?''
+
+\textbf{Bằng chứng cho báo cáo cuối kỳ.} Ghi số pull request triển khai đã
+hợp nhất, số pull request được thành viên khác rà soát và liên kết tới một
+hoặc hai cuộc trao đổi review thực tế dẫn đến sửa mã. Với mỗi ví dụ, nêu vấn
+đề ban đầu, nhận xét của người rà soát, commit sửa đổi và cách xác minh.
+Hiện chưa báo cáo các số liệu hay ví dụ này vì thư mục \texttt{src/} chưa có
+mã triển khai ứng dụng; ghi nhận review đã hoàn tất lúc này sẽ không có căn cứ.
+
+\noindent\textit{Tài liệu tham khảo:}
+\href{https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html}{OWASP Secure Code Review Cheat Sheet};
+\href{https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches}{GitHub: bảo vệ nhánh và yêu cầu review}.
 
 \subsection{Static Analysis}
 
