@@ -1,31 +1,212 @@
+% !TeX root = ../main.tex
 \section{Requirements--Test Traceability}
-Mỗi yêu cầu Must-have được liên kết với ít nhất một ca chức năng. Phạm vi
-FR-09--FR-11 được ghi riêng ở Mục 2.1.
-\begin{longtable}{|p{.2\textwidth}|p{.45\textwidth}|p{.2\textwidth}|}
+Ma trận dưới đây liên kết các yêu cầu PA2 với ca kiểm thử Mục 4 và cập nhật
+các thay đổi tại PA3 Mục 8, baseline PA4 Mục 2.1 và các bảng quyết định Mục 3.
+''Yes'' nghĩa là có ca kiểm thử được thiết kế, không phải kết quả Pass.
+''Conditional'' là yêu cầu chỉ kiểm thử nếu được chọn triển khai;
+''N/A'' là ngoài phạm vi bắt buộc. Kết quả thực thi được ghi ở PA5.
+Các khoảng mã TC được hiểu là bao gồm tất cả ID giữa hai đầu mút.
+\subsection*{Functional Requirements}
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.13}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.12}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.60}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.15}}|}
 \hline
 \rowcolor{TableBlue}
-\tableheader{Req. ID} & \tableheader{Test cases} & \tableheader{Covered?}\\
+\tableheader{Req. ID} & \tableheader{Priority} & \tableheader{Test cases} & \tableheader{Covered?} \\ \hline
+\endfirsthead
 \hline
-FR-01 & TC-F01 & Yes\\
-\hline
-FR-02 & TC-F01, TC-F07, TC-F08 & Yes\\
-\hline
-FR-03 & TC-F02 & Yes\\
-\hline
-FR-04 & TC-F03 & Yes\\
-\hline
-FR-05 & TC-F04 & Yes\\
-\hline
-FR-06 & TC-F05 & Yes\\
-\hline
-FR-07 & TC-F06, TC-F07 & Yes\\
-\hline
-FR-08 & TC-F08 & Yes\\
-\hline
-FR-09 & TC-F04/TC-F05 có thể mở rộng kiểm tra notification nếu FR-09 được chọn triển khai; không thuộc coverage bắt buộc PA4 & Conditional\\
-\hline
-FR-10 & Ngoài scope bắt buộc; không có ca nếu OCR chưa được phê duyệt vào PA5 & No\\
-\hline
-FR-11 & Ngoài scope bắt buộc; không có ca nếu AI matching chưa được phê duyệt vào PA5 & No\\
-\hline
+\rowcolor{TableBlue}
+\tableheader{Req. ID} & \tableheader{Priority} & \tableheader{Test cases} & \tableheader{Covered?} \\ \hline
+\endhead
+FR-01 & Must & TC-F01; TC-DEV-01, TC-DEV-02, TC-DEV-08 & Yes \\ \hline
+FR-02 & Must & TC-F01, TC-F07, TC-F08; TC-DEV-08, TC-DEV-09, TC-DEV-18 & Yes \\ \hline
+FR-03 & Must & TC-F02; TC-DEV-03--TC-DEV-06, TC-DEV-08, TC-DEV-09, TC-DEV-16, TC-DEV-17 & Yes \\ \hline
+FR-04 & Must & TC-F03; TC-DEV-07; TC-NF-01, TC-NF-02 & Yes \\ \hline
+FR-05 & Must & TC-F04; TC-DEV-10, TC-DEV-11, TC-DEV-16, TC-DEV-17 & Yes \\ \hline
+FR-06 & Must & TC-F05; TC-DEV-12--TC-DEV-14 & Yes \\ \hline
+FR-07 & Must & TC-F06, TC-F07; TC-DEV-15, TC-DEV-18 & Yes \\ \hline
+FR-08 & Must & TC-F08; TC-F01 (miền trường sau duyệt) & Yes \\ \hline
+FR-09 & Should & TC-F09; phần notification của TC-F04--TC-F07, TC-DEV-12--TC-DEV-15 (nếu triển khai) & Conditional \\ \hline
+FR-10 & Could & Ngoài phạm vi bắt buộc: OCR chưa cam kết triển khai & N/A \\ \hline
+FR-11 & Would & Ngoài phạm vi bắt buộc: AI Smart Matching chưa cam kết triển khai & N/A \\ \hline
 \end{longtable}
+
+\noindent Độ bao phủ thiết kế Must-have: 8/8 FR (100\%). FR-09 có kế hoạch
+kiểm thử có điều kiện; FR-10 và FR-11 không được tính vào mẫu số.
+\subsection*{Non-functional Requirements}
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.12}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.32}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.41}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.15}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Req. ID} & \tableheader{Test cases} & \tableheader{Verification / acceptance target} & \tableheader{Covered?} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{TableBlue}
+\tableheader{Req. ID} & \tableheader{Test cases} & \tableheader{Verification / acceptance target} & \tableheader{Covered?} \\ \hline
+\endhead
+NFR-01 & TC-NF-01, TC-NF-02 & 100 VU / 5 phút, P95 $\leq$ 2 giây; tỉ lệ lỗi dưới 1\% là tiêu chí bổ sung Mục 2.3. & Yes \\ \hline
+NFR-02 & TC-NF-03--TC-NF-06; TC-F04, TC-F05 & Không lộ contact qua API không được phép; chỉ đúng quyền mới mở contact; HTTP sang HTTPS. & Yes \\ \hline
+NFR-03 & TC-NF-07; TC-NF-11 (bổ trợ) & Ít nhất 4/5 sinh viên mới tạo bài hợp lệ trong 180 giây không hướng dẫn. & Yes \\ \hline
+NFR-04 & TC-NF-08, TC-NF-09, TC-NF-11 & Chrome/Firefox/Safari, 360--1920 px; không cuộn ngang trang, chức năng dùng được; Android/iPhone thật. & Yes \\ \hline
+NFR-05 & TC-NF-10 & Uptime $\geq$ 99\% cho web/API, mỗi 5 phút trong tuần 10--11; kết quả cuối tuần 11. & Yes \\ \hline
+\end{longtable}
+
+\noindent Độ bao phủ thiết kế NFR: 5/5 (100\%). NFR-05 chỉ có thể kết luận sau
+khi hoàn thành khoảng giám sát tuần 10--11.
+\subsection*{Use Cases and Business Rules}
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.20}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.80}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Use case} & \tableheader{Test cases} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{TableBlue}
+\tableheader{Use case} & \tableheader{Test cases} \\ \hline
+\endhead
+UC-01 & TC-F01; TC-DEV-01, TC-DEV-02 \\ \hline
+UC-02 & TC-F01; TC-DEV-18 \\ \hline
+UC-03 & TC-F03; TC-DEV-07; TC-NF-01, TC-NF-02, TC-NF-08, TC-NF-09 \\ \hline
+UC-04 & TC-F03, TC-F05; TC-NF-03--TC-NF-05 \\ \hline
+UC-05 & TC-F02; TC-DEV-03--TC-DEV-06, TC-DEV-08; TC-NF-07 \\ \hline
+UC-06 & TC-F02; TC-DEV-09, TC-DEV-16, TC-DEV-17; TC-NF-03 \\ \hline
+UC-07 & TC-F04; TC-DEV-10, TC-DEV-11, TC-DEV-16; TC-NF-09, TC-NF-11 \\ \hline
+UC-08 & TC-F05; TC-DEV-12--TC-DEV-14; TC-NF-03--TC-NF-05, TC-NF-11 \\ \hline
+UC-09 & TC-F06; TC-DEV-15; TC-NF-11 \\ \hline
+UC-10 & TC-F07; TC-DEV-18 \\ \hline
+UC-11 & TC-F08 \\ \hline
+UC-12 & TC-F08 \\ \hline
+UC-13 & TC-F01, TC-F08 \\ \hline
+\end{longtable}
+
+\noindent 13/13 UC Must-have có ca kiểm thử. UC-14 có điều kiện (TC-F09);
+UC-15 (OCR) ngoài phạm vi bắt buộc.
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-6\tabcolsep-4\arrayrulewidth)*\real{0.17}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-6\tabcolsep-4\arrayrulewidth)*\real{0.45}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-6\tabcolsep-4\arrayrulewidth)*\real{0.38}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Rule} & \tableheader{Test cases} & \tableheader{Coverage focus} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{TableBlue}
+\tableheader{Rule} & \tableheader{Test cases} & \tableheader{Coverage focus} \\ \hline
+\endhead
+BR-01 & TC-F01, TC-F02, TC-F04; TC-DEV-01, TC-DEV-08 & Email xác minh, quyền tạo bài/gửi Claim. \\ \hline
+BR-02 & TC-F02, TC-F03, TC-F04, TC-F05; TC-NF-03--TC-NF-05 & Ẩn contact, cấp quyền đúng actor/Claim/Post. \\ \hline
+BR-03 & TC-F06, TC-F07; TC-DEV-15 & 3 reporter khác nhau, ẩn bài và hậu kiểm. \\ \hline
+BR-04 (PA3) & TC-F05; TC-DEV-12--TC-DEV-14; TC-NF-05 & Duyệt một Claim, Post RESOLVED, nguyên tử và quyền contact. \\ \hline
+\end{longtable}
+
+\subsection*{Decision-table Rule Coverage}
+Đối chiếu trực tiếp 21 quy tắc khả thi ở Mục 3.2 (DT-01--DT-04). Cột Test cases
+bao gồm ca chính của BA và các ca bổ trợ kỹ thuật/phi chức năng. Mỗi quy tắc
+và từng nhánh điều kiện OR được chạy riêng trên fixture tương ứng.
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.13}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.09}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.42}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.36}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Table} & \tableheader{Rule} & \tableheader{Test cases} & \tableheader{Coverage focus} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{TableBlue}
+\tableheader{Table} & \tableheader{Rule} & \tableheader{Test cases} & \tableheader{Coverage focus} \\ \hline
+\endhead
+DT-01 & E1 & TC-F01, TC-F08; TC-DEV-01 & Email hợp lệ và miền đã duyệt. \\ \hline
+DT-01 & E2 & TC-F01, TC-F08; TC-DEV-01 & Miền ngoài danh sách hoặc không .edu.vn. \\ \hline
+DT-01 & E3 & TC-F01; TC-DEV-01 & Email trùng. \\ \hline
+DT-02 & P1 & TC-F01, TC-F03; TC-DEV-08 & Guest đọc công khai, không tác vụ bảo vệ. \\ \hline
+DT-02 & P2 & TC-F01, TC-F02, TC-F04 & Student hợp lệ tạo bài/Claim. \\ \hline
+DT-02 & P3 & TC-F01, TC-F07; TC-DEV-08, TC-DEV-18 & Chưa xác minh/BANNED bị chặn. \\ \hline
+DT-02 & P4 & TC-F07, TC-F08 & Student không có quyền quản trị. \\ \hline
+DT-02 & P5 & TC-F07, TC-F08 & Admin đủ quyền, lý do khi bắt buộc. \\ \hline
+DT-03 & C1 & TC-F04; TC-DEV-10 & Claim hợp lệ PENDING. \\ \hline
+DT-03 & C2 & TC-F04 & FOUND thiếu câu trả lời. \\ \hline
+DT-03 & C3 & TC-F04 & LOST thiếu cả hai bằng chứng. \\ \hline
+DT-03 & C4 & TC-F04; TC-DEV-10, TC-DEV-11, TC-DEV-16 & Tự Claim, trùng, hoặc Post không ACTIVE. \\ \hline
+DT-03 & C5 & TC-F05; TC-DEV-12--TC-DEV-14; TC-NF-05 & ACCEPT nguyên tử, mở contact đúng quyền. \\ \hline
+DT-03 & C6 & TC-F05 & REJECT, Post ACTIVE. \\ \hline
+DT-03 & C7 & TC-F05, TC-F07; TC-DEV-18 & PENDING bị hủy khi khóa/xóa/gỡ. \\ \hline
+DT-04 & M1 & TC-F06; TC-DEV-15 & Dưới 3 người báo cáo. \\ \hline
+DT-04 & M2 & TC-F06; TC-DEV-15 & Báo cáo trùng không tăng. \\ \hline
+DT-04 & M3 & TC-F06; TC-DEV-15 & Người thứ 3 làm bài REPORTED. \\ \hline
+DT-04 & M4 & TC-F07 & KEEP khôi phục previous status. \\ \hline
+DT-04 & M5 & TC-F07, TC-F05 & REMOVE có lý do, hủy PENDING. \\ \hline
+DT-04 & M6 & TC-F07 & Không đủ quyền hoặc thiếu lý do. \\ \hline
+\end{longtable}
+
+\noindent 21/21 quy tắc E1--E3, P1--P5, C1--C7 và M1--M6 được truy vết
+(100\% độ bao phủ thiết kế quy tắc).
+
+\subsection*{Contact-access Decision Rules (NFR-02, BR-02)}
+Bảng bổ sung cụ thể hóa các mã R1--R14 được tham chiếu trong phần bàn giao
+NFR; thêm R15--R16 để kiểm tra Post tự RESOLVED và Post REPORTED theo
+PA3 Mục 4.3.7, ADR-005. Các fixture P1/P2 và C-PEND/C-REJ/C-ACC ở TC-NF-04
+được dùng lại cho TC-NF-05, mỗi phép biến đổi trạng thái dùng fixture riêng.
+``Post'' chỉ \texttt{GET /posts/:id/contact}; ``Claim'' chỉ
+\texttt{GET /claims/:id/contact}. Các ID đều tồn tại; trừ Guest và actor
+BANNED, actor đã xác thực. Mọi response bị từ chối không chứa contact,
+stack trace hay dữ liệu riêng; response thành công chỉ chứa DTO cho phép,
+không lưu cache. Quyền chủ bài đọc liên hệ của mình (R11) độc lập với quyền
+xem contact của đối phương.
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.09}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.44}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.32}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.15}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Rule} & \tableheader{Actor / resource / condition} & \tableheader{Expected decision} & \tableheader{Test case} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{TableBlue}
+\tableheader{Rule} & \tableheader{Actor / resource / condition} & \tableheader{Expected decision} & \tableheader{Test case} \\ \hline
+\endhead
+R1 & Post P1; Guest không token & 401; không contact & TC-NF-04 \\ \hline
+R2 & Post P1; S-OTHER không Claim & 403 & TC-NF-04 \\ \hline
+R3 & Post P1; S-PEND có PENDING & 403 & TC-NF-04 \\ \hline
+R4 & Post P1; S-REJ có REJECTED & 403 & TC-NF-04 \\ \hline
+R5 & Post P1; S-ACC chỉ ACCEPTED ở P2 & 403 & TC-NF-04 \\ \hline
+R6 & Post P1; ADMIN không là chủ/Claimant & 403 & TC-NF-04 \\ \hline
+R7 & Claim C-ACC; Guest không token & 401; không contact & TC-NF-04 \\ \hline
+R8 & Claim C-ACC; S-OTHER, S-ACC hoặc ADMIN (không phải chủ Post) & 403 & TC-NF-04 \\ \hline
+R9 & Claim C-PEND; S-OWNER & 403 & TC-NF-04 \\ \hline
+R10 & Claim C-REJ; S-OWNER & 403 & TC-NF-04 \\ \hline
+R11 & Post P1; S-OWNER đọc contact bài của mình; tài khoản ACTIVE & 200; chỉ contact của chính bài & TC-NF-05 \\ \hline
+R12 & Post P2; S-ACC có ACCEPTED đúng Post RESOLVED; cả hai ACTIVE & 200; contact chủ bài & TC-NF-05 \\ \hline
+R13 & Claim C-ACC; S-OWNER; Claim ACCEPTED, Post RESOLVED; cả hai ACTIVE & 200; email trường đã xác minh của Claimant & TC-NF-05 \\ \hline
+R14 & P2/C-ACC; khóa một bên sau ACCEPTED; thử actor còn ACTIVE và token cũ actor BANNED & Actor còn ACTIVE không được đọc contact đối phương (403); actor BANNED bị chặn xác thực/phân quyền & TC-NF-05 \\ \hline
+R15 & Post tự RESOLVED không có Claim ACCEPTED; Claimant cũ hoặc người khác & 403; không mở contact đối phương & TC-NF-05 \\ \hline
+R16 & P2/C-ACC sau khi Post chuyển REPORTED; actor khác chủ đọc Post contact hoặc chủ đọc Claim contact & 403; Post không còn RESOLVED & TC-NF-05 \\ \hline
+\end{longtable}
+
+\noindent 16/16 quy tắc quyền liên hệ có ca thiết kế. Các status 401/403 áp
+cho fixture ID tồn tại; không đánh đồng với 404 cho tài nguyên không tồn tại.
+
+\subsection*{Traceability Review}
+\begin{itemize}
+  \item PA3 Mục 8: hậu kiểm và ẩn bài ở ngưỡng 3 reporter (TC-F02, TC-F06,
+  TC-F07, TC-DEV-15); contact bắt buộc (TC-F02, TC-DEV-06); BR-04 và
+  transaction (TC-F05, TC-DEV-12--TC-DEV-14); baseline ảnh PA4
+  (TC-F02, TC-DEV-04, TC-DEV-05); cải tiến UI (TC-NF-07--TC-NF-09, TC-NF-11).
+  \item Phân vùng/biên Mục 3.1: tên/email/mật khẩu (TC-F01, TC-DEV-01/02),
+  loại bài/tiêu đề/cơ sở/danh mục/câu hỏi (TC-F02, TC-DEV-03), ảnh
+  (TC-DEV-04/05), liên hệ/thời gian (TC-DEV-06), bộ lọc ngày (TC-F03,
+  TC-DEV-07), reporter (TC-F06, TC-DEV-15).
+  \item Kết quả rà soát thiết kế: 38 ID duy nhất trong Mục 4.1; 18 đặc tả
+  trong Mục 4.2 (8 BA, 5 Developer, 5 Designer). Ca nghiệp vụ và API/DB
+  có mục tiêu/tầng kiểm thử khác nhau; không đổi ID đã dùng trong Mục 2/3.
+  \item Trước PA5, Tester và BA xác nhận các biến thể test, fixture, tiêu
+  chí và phạm vi FR-09; chỉ báo Pass sau khi thực thi. Cập nhật ma trận nếu
+  phạm vi hoặc baseline thay đổi; đính kèm link Issue/PR khi nhóm commit.
+\end{itemize}
