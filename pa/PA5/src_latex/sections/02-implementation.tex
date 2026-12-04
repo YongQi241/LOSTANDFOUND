@@ -23,14 +23,14 @@ UC-01 & Must &  &  \\
 \hline
 \end{longtable}
 
-\subsection{Quy ước lập trình và rà soát mã nguồn}
+\subsection{Coding Standards and Code Review}
 
 Nhóm áp dụng các quy ước này cho kiến trúc đã chọn trong PA3: giao diện web
 gọi REST API xây dựng bằng Express; các mô-đun API tách lớp controller,
 service và repository. Phạm vi áp dụng là các chức năng Must-have và phần mã
 hỗ trợ trực tiếp.
 
-\textbf{Quy ước lập trình.}
+\textbf{Coding Standards.}
 \begin{itemize}
   \item Dùng chung một cấu hình định dạng và kiểm tra mã cho từng phần của hệ
         thống; chạy các công cụ này trước khi hợp nhất pull request. Đặt tên
@@ -52,7 +52,7 @@ hỗ trợ trực tiếp.
         kiểm thử theo hành vi và liên kết với mã ca kiểm thử PA4 khi phù hợp.
 \end{itemize}
 
-\textbf{Rà soát pull request.} Mỗi thay đổi nên nằm trong một pull request
+\textbf{Code Review.} Mỗi thay đổi nên nằm trong một pull request
 có phạm vi hẹp, liên kết yêu cầu hoặc use case liên quan, tóm tắt thay đổi,
 trình bày cách kiểm thử và kèm ảnh chụp nếu giao diện thay đổi. Ít nhất một
 thành viên khác tác giả rà soát trước khi hợp nhất. Người rà soát đối chiếu
@@ -68,7 +68,7 @@ là: ``Người không có quyền có thể lấy thông tin liên hệ từ re
 không?'' và ``Tài khoản bị khóa có mất quyền truy cập ngay, kể cả khi token
 cũ còn hiệu lực không?''
 
-\textbf{Bằng chứng cho báo cáo cuối kỳ.} Ghi số pull request triển khai đã
+\textbf{Evidence for final report.} Ghi số pull request triển khai đã
 hợp nhất, số pull request được thành viên khác rà soát và liên kết tới một
 hoặc hai cuộc trao đổi review thực tế dẫn đến sửa mã. Với mỗi ví dụ, nêu vấn
 đề ban đầu, nhận xét của người rà soát, commit sửa đổi và cách xác minh.
