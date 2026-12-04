@@ -69,7 +69,7 @@ kiểm thử nhóm sẽ làm.
 \hline
 \endhead
 Functional &
-FR-01 đến FR-09 (FR-10 nếu làm kịp), UC-01 đến UC-14, BR-01 đến BR-04 &
+FR-01 -- FR-08 , UC-01 -- UC-13, BR-01 -- BR-04, FR-09/UC-14 chỉ khi triển khai; FR-10/UC-15 và FR-11 ngoài phạm vi bắt buộc &
 Viết ca từ use case và acceptance criteria. Chọn dữ liệu bằng EP, BVA, bảng
 quyết định và chuyển trạng thái (Mục 2.4 và Mục 3). &
 Jest, Supertest, Vitest, Playwright, Postman &
@@ -178,7 +178,7 @@ PA3 Mục 4.3.7, nhóm thấy còn vài trường hợp dễ bị bỏ sót:
   \item Claimant được chấp nhận, nhưng ở một bài khác.
   \item Admin, vì Admin không có quyền xem liên hệ mặc định.
 \end{itemize}
-Vì vậy các trường hợp được gom lại thành bảng quyết định ở Mục 3.2. Dữ liệu
+Vì vậy các trường hợp được gom lại thành bảng quyết định quyền liên hệ ở mục 5. Dữ liệu
 mẫu dùng số điện thoại và chuỗi “đánh dấu” riêng, nhờ vậy có thể tìm trong
 toàn bộ response chứ không chỉ kiểm tra một tên trường. Bộ test này chạy tự
 động trong CI ở mỗi PR.
@@ -395,8 +395,10 @@ khóa tài khoản và quyền thực hiện thao tác quản trị.
 
 Quản lý danh mục và trường & FR-08 & UC-11, UC-12, UC-13 & -- & UC, EP, DT, ST, WB
 &
-Kiểm tra thêm, sửa, xóa danh mục; xử lý danh mục
-trùng hoặc đang được sử dụng. Kiểm tra yêu cầu
+Kiểm tra thêm, sửa, ẩn và hiện lại danh mục; kiểm tra tên danh mục rỗng hoặc trùng lặp. 
+Danh mục bị ẩn không xuất hiện trong form đăng bài, các bài cũ vẫn giữ danh mục.
+Khi hiện lại, danh mục có thể được sử dụng
+bình thường trong form đăng bài và bộ lọc. Kiểm tra yêu cầu
 thêm trường với dữ liệu hợp lệ, không hợp lệ
 hoặc trùng tên miền. Kiểm tra quyền xét duyệt
 yêu cầu PENDING và gửi email thông báo kết quả.
@@ -492,7 +494,7 @@ thanh cuộn ngang.
 &
 Sử dụng UptimeRobot giám sát endpoint 
 \texttt{/health} mỗi 5 phút trong tuần 10–11. 
-Hệ thống phải đạt uptime ≥ 99. 
+Hệ thống phải đạt uptime ≥ 99\%. 
 Xuất báo cáo vào cuối tuần 11.
 \\ \hline
 
@@ -642,7 +644,7 @@ Quá trình kiểm thử được xem là hoàn thành khi
     tại PA2, mục 5.2.
 
     Đối với NFR-05, hệ thống phải đạt uptime 
-    $\geq 99\%$ trong tuần 10–11. Nếu thời gian 
+    $\geq 99 \%$ trong tuần 10–11. Nếu thời gian 
     giám sát chưa kết thúc tại thời điểm bàn giao 
     PA5, kết quả được ghi nhận là Pending và 
     xác nhận vào cuối tuần 11.

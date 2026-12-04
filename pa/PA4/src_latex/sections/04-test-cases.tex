@@ -1,59 +1,44 @@
-﻿% !TeX root = ../main.tex
+% !TeX root = ../main.tex
 \section{Test Cases}
 \subsection{List of Test Cases}
 
 % Định dạng tiêu đề: Action + Function + Condition
 % (ví dụ: "Verify registration fails when the course is full").
 
-\input{sections/04.1-technical-test-entries}
+Các ca kỹ thuật dùng EP/BVA ở Mục 3.1; cột ``Automated?'' ghi khả năng tự động hóa dự kiến. Các bước liên quan FR-09 chỉ áp dụng nếu tính năng được chọn triển khai.
 
+\begingroup
+\small
 \begin{longtable}{|
   >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.13}}|
-  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.28}}|
-  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.24}}|
-  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.14}}|
-  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.10}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.25}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.23}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.15}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.13}}|
   >{\raggedright\arraybackslash}p{(\linewidth-12\tabcolsep-7\arrayrulewidth)*\real{0.11}}|
 }
 \hline
 \rowcolor{TableBlue}
-\tableheader{ID} & \tableheader{Title} & \tableheader{Req. / use case} & \tableheader{Technique} & \tableheader{Priority} & \tableheader{Automated?}\\
+\tableheader{ID} & \tableheader{Title} & \tableheader{Req. / use case} & \tableheader{Technique} & \tableheader{Priority} & \tableheader{Auto\-mated?}\\
 \hline
 \endfirsthead
 \hline
 \rowcolor{TableBlue}
-\tableheader{ID} & \tableheader{Title} & \tableheader{Req. / use case} & \tableheader{Technique} & \tableheader{Priority} & \tableheader{Automated?}\\
+\tableheader{ID} & \tableheader{Title} & \tableheader{Req. / use case} & \tableheader{Technique} & \tableheader{Priority} & \tableheader{Auto\-mated?}\\
 \hline
 \endhead
 % Tester: thêm các ca chức năng (TC-01, TC-02, ...) ngay dưới dòng này.
 % Mỗi dòng có dạng: ID & Title & Req. / use case & Technique & Priority & Automated?\\ \hline
-TC-F01 & Verify school registration, verification, login and role access for valid and invalid accounts & FR-01, FR-02 / UC-01, UC-02, UC-10; BR-01; AC-F01-01--05, AC-F05-07 & DT, EP, BVA, ST & High & Partial \\ \hline
-TC-F02 & Verify post creation, validation and owner management under PA4 rules & FR-03 / UC-05, UC-06; BR-01, BR-02; AC-F02-01--05 & EP, BVA, state transition & High & Partial \\ \hline
+TC-F01 & Verify school registration, verification, login/logout, lockout and role access for valid and invalid accounts & FR-01, FR-02 / UC-01, UC-02, UC-10; BR-01; AC-F01-01--05, AC-F05-07 & DT, EP, BVA, ST & High & Partial \\ \hline
+TC-F02 & Verify post creation, validation, owner management and manual resolution & FR-03 / UC-05, UC-06; FR-06 (status); BR-01, BR-02; AC-F02-01--05 & EP, BVA, state transition & High & Partial \\ \hline
 TC-F03 & Verify public search, detail, combined filters and empty results & FR-04 / UC-03, UC-04; AC-F03-01--06; BR-02 & EP, BVA & High & Partial \\ \hline
 TC-F04 & Verify Claim submission for valid evidence and ineligible requests & FR-05 / UC-07; BR-01, BR-02; AC-F04-01, AC-F04-02, AC-F04-06 & Decision table, EP & High & Partial \\ \hline
-TC-F05 & Verify Claim acceptance, rejection, cancellation and contact access & FR-06 / UC-08; BR-02, BR-04 (PA3); AC-F04-03--06 & Decision table, state transition & High & Partial \\ \hline
+TC-F05 & Verify Claim acceptance, rejection and contact access & FR-06 / UC-08; BR-02, BR-04 (PA3); AC-F04-03--06 & Decision table, state transition & High & Partial \\ \hline
 TC-F06 & Verify distinct-report threshold and duplicate or ineligible reports & FR-07 / UC-09; BR-03; PA3 Section 8 change 2 & Decision table, BVA & High & Partial \\ \hline
-TC-F07 & Verify Admin moderation and account bans with authorized and unauthorized actors & FR-07, FR-02 / UC-09, UC-10; BR-03; AC-F05-01--03, AC-F05-07 & Decision table, state transition & High & Partial \\ \hline
-TC-F08 & Verify category and school request management with valid and invalid data & FR-08, FR-02 / UC-11--UC-13; AC-F05-04--07 & UC, EP, DT, ST & High & Partial \\ \hline
+TC-F07 & Verify Admin KEEP restores ACTIVE/RESOLVED, REMOVE and account bans enforce authorization & FR-07, FR-02 / UC-09, UC-10; BR-03; AC-F05-01--03, AC-F05-07 & Decision table, state transition & High & Partial \\ \hline
+TC-F08 & Verify category hide/show, public school-request submission and Admin approval/rejection & FR-08, FR-02 / UC-11--UC-13; AC-F05-04--07 & UC, EP, DT, ST & High & Partial \\ \hline
 TC-F09 & Verify notification recipients, events and read state when FR-09 is implemented & FR-09 / UC-14, UC-07, UC-08, UC-09, UC-10 & UC, EP, ST & Medium & Partial \\ \hline
-TC-DEV-01 & Verify registration accepts approved emails and rejects invalid names, unlisted or duplicate emails & FR-01, BR-01 / UC-01 & EP, BVA; API/DB & High & Yes \\ \hline
-TC-DEV-02 & Verify registration checks 7/8/9-character passwords and matching confirmation & FR-01 / UC-01 & EP, BVA & High & Yes \\ \hline
-TC-DEV-03 & Verify post validation rejects invalid type, fields, title, campus, category or verification question & FR-03 / UC-05 & EP, BVA & High & Yes \\ \hline
-TC-DEV-04 & Verify zero-image LOST posts are published and zero-image FOUND posts are rejected & FR-03 / UC-05 & BVA; API/DB & High & Yes \\ \hline
-TC-DEV-05 & Verify image count, decoded JPG/PNG content and size at 5 MB boundaries & FR-03 / UC-05 & EP, BVA & High & Yes \\ \hline
-TC-DEV-06 & Verify phone/email format and incident-time boundaries against server time & FR-03 / UC-05 & EP, BVA & High & Yes \\ \hline
-TC-DEV-07 & Verify incident-date filters include both endpoint days in Vietnam time and reject invalid or reversed ranges & FR-04 / UC-03 & EP, BVA & Medium & Yes \\ \hline
-TC-DEV-08 & Verify guests, unverified students and banned users cannot create posts through the API & FR-01, FR-02, FR-03, BR-01 / UC-05 & EP; API/DB & High & Yes \\ \hline
-TC-DEV-09 & Verify a student cannot edit or delete another student's post through the API & FR-02, FR-03 / UC-06 & EP; API/DB & High & Yes \\ \hline
-TC-DEV-10 & Verify Claim submission rejects self-claims and duplicate PENDING Claims but allows resubmission after rejection & FR-05 / UC-07 & EP; state transition & High & Yes \\ \hline
-TC-DEV-11 & Verify concurrent Claim submissions by the same student create only one PENDING Claim for a post & FR-05 / UC-07 & Concur\-rency; API/DB & High & Yes \\ \hline
-TC-DEV-12 & Verify Claim acceptance atomically resolves the post and rejects other pending Claims, including notifications if enabled & FR-06, BR-04; FR-09 (conditional) / UC-08 & State transition; API/DB & High & Yes \\ \hline
-TC-DEV-13 & Verify a database failure during Claim acceptance rolls back all changes & FR-06, BR-04; FR-09 (conditional) / UC-08 & Fault injection; transaction & High & Yes \\ \hline
-TC-DEV-14 & Verify concurrent acceptance of two Claims leaves exactly one ACCEPTED Claim and one RESOLVED post & FR-06, BR-04 / UC-08 & Concur\-rency; API/DB & High & Yes \\ \hline
-TC-DEV-15 & Verify the third distinct report hides the post and duplicate or fourth reports preserve correct state & FR-07, BR-03 / UC-09 & BVA; state transition & High & Yes \\ \hline
-TC-DEV-16 & Verify owner updates and new Claim submissions are rejected for non-ACTIVE posts & FR-03, FR-05 / UC-06, UC-07 & EP; state transition & High & Yes \\ \hline
-TC-DEV-17 & Verify a FOUND post's verification question cannot change while a Claim is PENDING & FR-03, FR-05 / UC-06 & State transition; API/DB & High & Yes \\ \hline
-TC-DEV-18 & Verify banning a student blocks protected API requests with an unexpired token and cancels their pending Claims & FR-02, FR-07 / UC-10 & State transition; API/DB & High & Yes \\ \hline
+\input{sections/04.1-technical-test-entries}
 TC-NF-01 & Verify search/filter P95 $\leq$ 2 s with 100 virtual users for 5 minutes & NFR-01, FR-04 / UC-03 & Load test (k6) & High & Yes \\ \hline
 TC-NF-02 & Verify P95 $\leq$ 2 s for the heaviest query with 100 virtual users & NFR-01 / UC-03 & Load test; worst-case partition & Medium & Yes \\ \hline
 TC-NF-03 & Verify ordinary API responses omit protected contacts across account types & NFR-02, BR-02 / UC-03, UC-04, UC-06, UC-08 & EP by account type & High & Yes \\ \hline
@@ -67,6 +52,7 @@ TC-NF-10 & Verify uptime $\geq$ 99\% in weeks 10--11 with 5-minute checks & NFR-
 TC-NF-11 & Verify keyboard navigation, visible focus and focus trap in popups SCR-08, SCR-09b, SCR-10 & PA3 Mục 6.3; NFR-03, NFR-04 / UC-07--UC-09 & Checklist & Medium & Partial \\ \hline
 \hline
 \end{longtable}
+\endgroup
 
 \noindent\textbf{Ghi chú thực thi các ca không có đặc tả chi tiết:}
 \begin{itemize}
@@ -82,20 +68,20 @@ TC-NF-11 & Verify keyboard navigation, visible focus and focus trap in popups SC
   nhận, sự kiện, chưa đọc/đã đọc và không chứa contact; đăng nhập tài khoản
   khác để xác nhận không đọc được notification của người khác.
   \item TC-NF-02: dùng cùng môi trường và tải TC-NF-01 nhưng chỉ truy vấn
-  từ khóa + đủ bốn bộ lọc, trang 2; ghi P95 và tỉ lệ lỗi.
+  từ khóa + đủ bốn bộ lọc, trang 2; ghi P95 và tỉ lệ lỗi; áp dụng cùng ngưỡng P95 không quá 2.000 ms (bao gồm biên 2.000 ms).
   \item TC-NF-03: kiểm tra toàn bộ response tìm kiếm, chi tiết, bài cá nhân
   và danh sách Claim bằng từng actor hợp lệ/không hợp lệ; không có contact
   riêng tư, không lộ stack trace, giữ bằng chứng Claim chỉ cho actor được
   phép theo PA3. Dùng sentinel của TC-NF-04.
   \item TC-NF-05: thực thi từng dòng R11--R16 ở Mục 5; kiểm tra đúng giá trị
   được cấp quyền, không lộ thông tin ngoài DTO, header \texttt{Cache-Control: no-store},
-  và không mở lại liên hệ sau khi mất điều kiện. Dùng fixture riêng cho mỗi
+  và không mở lại liên hệ sau khi mất điều kiện. Với R15, tự hoàn tất LOST/FOUND từ ACTIVE theo TC-F02 trước khi gọi API; không dùng chỉ fixture RESOLVED dựng sẵn. Dùng fixture riêng cho mỗi
   lần khóa hoặc ẩn bài; reset fixture sau test.
   \item TC-NF-06: trên staging và prod, dùng \texttt{curl -sI} với HTTP trang
   chủ, chi tiết, \texttt{/health} và
   \texttt{/posts?page=1};
   xác nhận chuyển HTTPS
-  cùng host/đường dẫn/query (301/302/307/308), chứng chỉ hợp lệ (không dùng
+  cùng host/đường dẫn/query (301, 302, 307 hoặc 308), chứng chỉ hợp lệ (không dùng
   \texttt{-k}), không có mixed content hay request HTTP trong Chrome Network.
   Lưu log làm bằng chứng và chạy lại sau thay đổi deploy.
   \item TC-NF-09: trên Android và iPhone thật, chạy tìm kiếm, đăng bài, gửi
@@ -111,46 +97,54 @@ TC-NF-11 & Verify keyboard navigation, visible focus and focus trap in popups SC
 % section 4.2: Test Case Specifications
 \subsection{Test Case Specifications}
 \subsubsection*{Functional cases (BA draft)}
-18 ca được đặc tả chi tiết: 8 ca nghiệp vụ của BA, 5 ca kỹ thuật của Developer
-và 5 ca phi chức năng của Designer. Các ca còn lại nằm trong danh sách Mục 4.1,
+19 ca được đặc tả chi tiết: 8 ca nghiệp vụ của BA, 5 ca kỹ thuật của Developer
+và 6 ca phi chức năng của Designer (giữ đặc tả HTTPS TC-NF-06). Các ca còn lại nằm trong danh sách Mục 4.1,
 được thực thi theo dữ liệu và quy tắc liên quan. Chỉ ghi Expected Result
 trong PA4; Actual Result, Pass/Fail, bằng chứng và defect ghi ở PA5.
 Dữ liệu kiểm thử là dữ liệu giả lập; dùng fixture độc lập, không phá hủy dữ liệu prod.
 
 \subsubsection{TC-F01 -- Đăng ký, xác minh và quyền theo vai trò}
-\textbf{References:} FR-01, FR-02; UC-01, UC-02, UC-10; BR-01;
-AC-F01-01--05, AC-F05-07. \textbf{Technique/Priority:} decision table, EP / High.
-\textbf{Preconditions/data:} miền trường .edu.vn đang được duyệt (bao gồm
-hai miền nêu ở AC-F01-01), miền .edu.vn chưa được duyệt, miền không phải
-.edu.vn, email trùng; một yêu cầu thêm trường/miền đang chờ; tài khoản
-Student chưa xác minh/đã xác minh, Guest và Admin.
-\textbf{Steps:} (1) Đăng ký bằng từng loại miền. (2) thử đăng ký bằng miền
-đang chờ duyệt. (3) Admin duyệt yêu cầu trường mới rồi thử đăng ký bằng
-miền đó; lặp lại với một yêu cầu bị từ chối. (4) thử email trùng. (5) xác
-minh tài khoản hợp lệ và thử tạo bài/gửi Claim trước xác minh. (6) gọi thao
-tác quản trị bằng Student rồi bằng Admin.
-\textbf{Expected:} chỉ miền .edu.vn gắn với trường đã được duyệt mới được
-đăng ký; miền mới trở thành hợp lệ sau khi Admin duyệt UC-13, miền đang chờ
-hoặc bị từ chối và miền ngoài .edu.vn bị từ chối. Email trùng bị từ chối.
-Chưa xác minh thì không được tạo bài/Claim; Student bị từ chối quyền quản
-trị, Admin được vào chức năng quản trị.
+\textbf{References:} FR-01, FR-02; UC-01, UC-02 (main flow, A1, E1--E4), UC-10; BR-01;
+AC-F01-01--05, AC-F05-07.
+\textbf{Technique/Priority:} DT, EP, BVA, ST / High.
+
+\textbf{Preconditions:} Có trường và miền đã duyệt, miền chưa duyệt, yêu cầu trường đang chờ; tài khoản Guest, Student đã/chưa xác minh, Student bị Admin khóa và Admin. Tài khoản dùng thử khóa tạm chưa có lần đăng nhập sai; đồng hồ kiểm thử có thể điều khiển hoặc chờ thật 15 phút.
+
+\textbf{Test data:} Hai miền ban đầu AC-F01-01; miền .edu.vn chưa duyệt; miền ngoài .edu.vn; email trùng; mật khẩu đúng/sai, email không tồn tại; tài khoản hợp lệ riêng cho lockout.
+
+\textbf{Steps:}
+\begin{enumerate}
+  \item Đăng ký bằng từng loại miền, email trùng; thử miền đang chờ, miền sau khi Admin duyệt và miền của yêu cầu bị từ chối.
+  \item Với tài khoản đăng ký hợp lệ chưa xác minh, thử đăng nhập, tạo bài và gửi Claim. Xác minh qua link hợp lệ.
+  \item Đăng nhập Student đã xác minh bằng email/mật khẩu đúng; kiểm tra Trang chủ và phiên đăng nhập. Đăng xuất, kiểm tra trở về chế độ Guest và gọi API cần xác thực bằng phiên/token vừa đăng xuất.
+  \item Thử email không tồn tại và mật khẩu sai trên fixture độc lập; thử đăng nhập tài khoản bị Admin khóa. Đăng nhập Admin đúng thông tin; thử quyền quản trị bằng Student và Admin.
+  \item Trên tài khoản hợp lệ riêng, nhập sai mật khẩu liên tiếp 5 lần; ghi trạng thái sau lần 4 và 5, thời điểm khóa $T$. Không đặt lại bộ đếm hoặc sửa trạng thái khóa giữa các lần thử.
+  \item Thử mật khẩu đúng khi chưa đủ 15 phút (ví dụ $T+14$ phút 59 giây). Khi đủ 15 phút (từ $T+15$ phút), thử lại mật khẩu đúng; dùng đồng hồ kiểm thử hoặc chờ thật, không bỏ qua cơ chế xác thực.
+\end{enumerate}
+\textbf{Expected:} (1) Chỉ miền .edu.vn đã duyệt và email chưa đăng ký được chấp nhận; miền đang chờ/bị từ chối bị chặn. (2) Chưa xác minh thì không đăng nhập/tạo bài/Claim; link hợp lệ xác minh tài khoản. (3) Student vào Trang chủ; đăng xuất hủy phiên và API bảo vệ không còn truy cập được bằng phiên cũ. (4) Sai email hoặc mật khẩu bị từ chối với thông báo chung, không tiết lộ trường sai; tài khoản bị khóa bị từ chối kèm lý do; Admin vào Dashboard, Student không có quyền quản trị. (5) Sau 4 lần sai chưa kích hoạt khóa tạm; lần sai thứ 5 kích hoạt khóa 15 phút. (6) Mật khẩu đúng vẫn bị chặn trong thời gian khóa; khi hết khóa, đăng nhập đúng thành công nếu tài khoản vẫn hợp lệ.
+
+\textbf{Postconditions:} Hủy các phiên thử, khôi phục fixture, bộ đếm đăng nhập và đồng hồ kiểm thử; lưu kết quả từng biến thể trong PA5.
 
 \subsubsection{TC-F02 -- Tạo bài hợp lệ và xử lý dữ liệu bài đăng}
-\textbf{References:} FR-03; UC-05, UC-06; BR-01, BR-02;
-AC-F02-01--05; PA3 Section 8 changes 1, 3, 5.
-\textbf{Technique/Priority:} EP, BVA, state transition / High.
-\textbf{Preconditions/data:} Student đã xác minh; dữ liệu bài Mất và Nhặt,
-thời gian quá khứ/hợp lệ và tương lai; 0, 1, 5 và 6 ảnh; JPG/PNG, định
-dạng sai; 5 MB và trên 5 MB.
-\textbf{Steps:} gửi bài Mất không ảnh; gửi bài Nhặt không ảnh rồi thêm một
-ảnh hợp lệ và gửi lại; thử 6 ảnh, định dạng sai, ảnh trên 5 MB; gửi một
-bài thiếu trường bắt buộc và một bài có thời gian tương lai; sau đó sửa bài
-của chính mình và thử sửa bài của người khác.
-\textbf{Expected:} lỗi được chỉ tại trường sai; bài hợp lệ được lưu ACTIVE
-và xuất hiện công khai ngay, không chờ duyệt. Chỉ chủ bài được sửa. Giới
-hạn định dạng/kích thước theo baseline PA4 được áp dụng: bài Mất không ảnh
-được chấp nhận; bài Nhặt không ảnh bị từ chối nhưng được chấp nhận khi có
-1--5 ảnh JPG/PNG, mỗi ảnh không quá 5 MB.
+\textbf{References:} FR-03, FR-06; UC-05, UC-06 (A1--A4, E2, E4); BR-01, BR-02;
+AC-F02-01--05; PA3 Mục 4.5 và Mục 8 changes 1, 3, 5.
+\textbf{Technique/Priority:} EP, BVA, ST / High.
+
+\textbf{Preconditions:} Student đã xác minh, hoạt động; có Student khác và dữ liệu hợp lệ để tạo bài. Chuẩn bị hai bài riêng LOST và FOUND ở ACTIVE, mỗi bài có ít nhất hai Claim PENDING của các Student khác, không có Claim ACCEPTED; một bài riêng để thử xóa.
+
+\textbf{Test data:} Dữ liệu bài Mất/Nhặt hợp lệ; thời gian quá khứ và tương lai; 0, 1, 5 và 6 ảnh; JPG/PNG, định dạng sai, ảnh 5 MB và trên 5 MB; contact hợp lệ; token chủ bài và Claimant.
+
+\textbf{Steps:}
+\begin{enumerate}
+  \item Gửi LOST không ảnh; gửi FOUND không ảnh rồi thêm ảnh hợp lệ và gửi lại. Thử 6 ảnh, sai định dạng, ảnh quá 5 MB, thiếu trường bắt buộc và ngày tương lai.
+  \item Mở ``Bài đăng của tôi'', sửa bài của mình và thử sửa bài người khác; thử thay câu hỏi xác minh trên FOUND đang có Claim PENDING.
+  \item Trên bài LOST ACTIVE riêng, chủ bài nhấn ``Đã tìm được đồ'' và xác nhận nếu giao diện yêu cầu. Đọc lại Post và mọi Claim, thử sửa bài/gửi Claim mới; các Claimant cũ thử mở contact qua UI và API.
+  \item Lặp bước 3 độc lập với bài FOUND ACTIVE, dùng ``Đã trả đồ''. Không chấp nhận Claim trước thao tác tự hoàn tất.
+  \item Trên fixture ACTIVE khác có Claim PENDING, chủ bài chọn xóa và xác nhận; đọc lại bài và Claim, kiểm tra truy cập công khai.
+\end{enumerate}
+\textbf{Expected:} (1) Bài hợp lệ được lưu ACTIVE và công khai ngay; LOST 0--5 ảnh, FOUND 1--5 ảnh JPG/PNG, tối đa 5 MB/ảnh; dữ liệu sai bị từ chối. (2) Danh sách cá nhân hiển thị đúng; chỉ chủ bài được sửa khi ACTIVE, không đổi câu hỏi xác minh nếu còn Claim PENDING. (3--4) Cả LOST và FOUND chuyển ACTIVE sang RESOLVED; toàn bộ Claim PENDING chuyển REJECTED, không sinh ACCEPTED. Không tự mở contact đối phương; Claimant không đủ quyền bị từ chối tại API contact. Bài RESOLVED chỉ xem, không sửa hoặc gửi Claim mới. (5) Bài bị đóng/xóa và ẩn khỏi công khai; Claim PENDING chuyển CANCELLED (không phải REJECTED). Kiểm tra thông báo tương ứng chỉ nếu FR-09 triển khai.
+
+\textbf{Postconditions:} Lưu bằng chứng trạng thái và phản hồi API cho từng loại bài; khôi phục các fixture kiểm thử.
 
 \subsubsection{TC-F03 -- Tìm kiếm và kết hợp bộ lọc}
 \textbf{References:} FR-04; UC-03, UC-04; AC-F03-01--06.
@@ -177,7 +171,9 @@ ngày kết thúc bị báo lỗi rõ ràng và không chạy tìm kiếm. REPOR
 
 \subsubsection{TC-F04 -- Gửi Claim với điều kiện hợp lệ và ngoại lệ}
 \textbf{References:} FR-05; UC-07; BR-01, BR-02; AC-F04-01, AC-F04-02,
-AC-F04-06. \textbf{Technique/Priority:} decision table, EP / High.
+AC-F04-06.
+
+\textbf{Technique/Priority:} decision table, EP / High.
 \textbf{Preconditions/data:} bài Nhặt ACTIVE có câu hỏi xác minh; bài Mất
 ACTIVE; bài không ACTIVE; hai tài khoản Student; Claim PENDING đã tồn tại.
 \textbf{Steps:} gửi câu trả lời cho bài Nhặt; thử câu trả lời trống; gửi
@@ -213,34 +209,46 @@ ACTIVE; báo cáo thứ ba từ người khác nhau chuyển bài REPORTED, ẩn
 kiếm và xuất hiện trong hàng đợi.
 
 \subsubsection{TC-F07 -- Admin giữ/gỡ bài và kiểm tra quyền}
-\textbf{References:} FR-02, FR-07; UC-09, UC-10; BR-03;
-AC-F05-01--03, AC-F05-07; PA3 Section 8 changes 1--2.
-\textbf{Technique/Priority:} decision table, state transition / High.
-\textbf{Preconditions/data:} một bài REPORTED trước đó ACTIVE, một bài
-REPORTED trước đó RESOLVED; một Student vi phạm và một Admin; Student và
-Admin kiểm thử; lý do gỡ/khóa hợp lệ hoặc trống.
-\textbf{Steps:} Student gọi thao tác Admin; Admin chọn KEEP cho bài thứ
-nhất; Admin REMOVE bài thứ hai với lý do; thử REMOVE thiếu lý do; khóa
-Student vi phạm với lý do; thử khóa Admin khác và thử khóa thiếu lý do.
-\textbf{Expected:} Student và thao tác thiếu lý do bị từ chối, không đổi
-dữ liệu; không cho khóa Admin. KEEP khôi phục đúng trạng thái trước
-REPORTED. REMOVE đóng/ẩn bài, hủy Claim PENDING liên quan và ghi nhận lý
-do. Khóa Student kết thúc phiên, ẩn bài đang mở, hủy Claim PENDING do tài
-khoản đó gửi và ghi nhận lý do.
+\textbf{References:} FR-02, FR-07; UC-09, UC-10 (main flow, A1, A2, E1--E2); BR-03;
+AC-F05-01--03, AC-F05-07; PA3 Mục 4.5 và Mục 8 changes 1--2.
+\textbf{Technique/Priority:} DT, ST / High.
+
+\textbf{Preconditions:} Admin và Student hợp lệ; Student vi phạm; Admin khác. Chuẩn bị ba fixture REPORTED độc lập: P-A trước đó ACTIVE, P-R trước đó RESOLVED (có Claim ACCEPTED hợp lệ), P-X trước đó ACTIVE có Claim PENDING để REMOVE. P-A/P-R/P-X đều có báo cáo đang chờ. Chuẩn bị tài khoản vi phạm có phiên đang hoạt động, bài mở và Claim PENDING đã gửi.
+
+\textbf{Test data:} Token Student/Admin; ID ba bài, ID tài khoản; lý do hợp lệ và lý do rỗng; snapshot previous status, báo cáo và Claim.
+
+\textbf{Steps:}
+\begin{enumerate}
+  \item Student thử truy cập Dashboard và gọi thao tác kiểm duyệt; Admin đăng nhập, mở hàng đợi, xem báo cáo.
+  \item Admin chọn KEEP P-A. Đọc lại Post, danh sách công khai, hàng đợi và báo cáo.
+  \item Admin chọn KEEP P-R. Đọc lại Post, hàng đợi và báo cáo; thử gửi Claim mới/sửa bài và kiểm tra quyền xem contact của Claim ACCEPTED hợp lệ.
+  \item Trên P-X thử REMOVE với lý do rỗng, sau đó REMOVE với lý do hợp lệ; kiểm tra trạng thái Post, Claim, kết quả công khai và audit log.
+  \item Thử khóa Student thiếu lý do, khóa Admin khác, sau đó khóa Student vi phạm với lý do hợp lệ. Kiểm tra phiên cũ, bài đang mở, Claim đã gửi và audit log.
+\end{enumerate}
+\textbf{Expected:} (1) Student bị từ chối, không đổi dữ liệu; Admin được thao tác. (2) P-A trở lại ACTIVE; (3) P-R trở lại RESOLVED, tuyệt đối không trở về ACTIVE, không cho tạo Claim mới hay sửa; contact chỉ được khôi phục đối với Claim ACCEPTED đủ quyền. Cả hai bài ra khỏi hàng đợi, báo cáo được đánh dấu đã xử lý và hiển thị công khai nếu chủ bài vẫn hợp lệ. (4) Lý do rỗng bị từ chối; REMOVE hợp lệ đóng/gỡ và ẩn P-X, hủy Claim PENDING, ghi lý do. (5) Không cho khóa Admin hoặc thiếu lý do; khóa Student kết thúc phiên, ẩn bài đang mở, hủy Claim PENDING do tài khoản đó gửi và ghi lại thao tác. Kiểm tra thông báo nếu FR-09 triển khai.
+
+\textbf{Postconditions:} Lưu trạng thái trước/sau, audit log và kết quả từng fixture; khôi phục tài khoản và dữ liệu kiểm thử.
 
 \subsubsection{TC-F08 -- Quản lý danh mục và yêu cầu bổ sung trường}
-\textbf{References:} FR-08; UC-11--UC-13; AC-F05-04--06.
-\textbf{Technique/Priority:} requirements-based, EP / Medium.
-\textbf{Preconditions/data:} Admin đăng nhập; danh mục chưa dùng và danh
-mục đang được bài đăng tham chiếu; yêu cầu bổ sung trường PENDING hợp lệ
-với miền .edu.vn chưa được duyệt.
-\textbf{Steps:} thêm/sửa danh mục; thử xóa danh mục đang dùng; duyệt một
-yêu cầu trường/miền; từ chối yêu cầu khác; kiểm tra đăng ký với miền được
-duyệt và miền bị từ chối; thử các thao tác bằng Student.
-\textbf{Expected:} thay đổi danh mục hợp lệ được lưu; thao tác xóa không
-phá tham chiếu; duyệt/từ chối cập nhật đúng trạng thái và danh sách trường,
-miền đăng ký; chỉ miền được duyệt cho phép đăng ký; Student bị từ chối toàn
-bộ thao tác quản trị.
+\textbf{References:} FR-08, FR-02; UC-11 (A1--A3, E1), UC-12 (main flow, A1, E1--E3), UC-13 (main flow, A1, E1--E4); AC-F05-04--07.
+\textbf{Technique/Priority:} UC, EP, DT, ST / High.
+
+\textbf{Preconditions:} Có Admin, Student hợp lệ, đại diện trường chưa có tài khoản/phiên; môi trường có danh mục đang hiện và bài cũ tham chiếu danh mục; có trường/miền đã duyệt, một yêu cầu PENDING trùng miền và SMTP kiểm thử. Chuẩn bị hai miền mới khác nhau chưa tồn tại để duyệt/từ chối. Không seed sẵn hai yêu cầu này: phải tạo từ UC-12.
+
+\textbf{Test data:} Danh mục mới, tên trống và tên trùng; tên trường, miền email sinh viên (ví dụ \texttt{new-a.edu.vn}, \texttt{new-b.edu.vn}), danh sách cơ sở, tên người liên hệ, email liên hệ hợp lệ và ghi chú tùy chọn; miền sai (\texttt{example.com}), trường đã tồn tại, miền có yêu cầu PENDING, dữ liệu lần lượt thiếu mỗi trường bắt buộc. Dùng dữ liệu giả lập và fixture độc lập.
+
+\textbf{Steps:}
+\begin{enumerate}
+  \item Admin thêm/sửa danh mục; thử tên trống và tên trùng. Kiểm tra form đăng bài và bộ lọc.
+  \item Admin ẩn danh mục đang được bài cũ tham chiếu. Student mở form tạo bài và thử gửi trực tiếp ID danh mục ẩn qua API; mở bài cũ và đối chiếu ID/tên danh mục, dữ liệu bài. Admin hiện lại danh mục; Student chọn lại và đăng bài hợp lệ, kiểm tra bộ lọc.
+  \item Trong trình duyệt chưa đăng nhập, đại diện trường mở ``Đề nghị thêm trường'' ở chân trang. Điền đầy đủ và gửi hai yêu cầu mới độc lập; ghi mã yêu cầu, kiểm tra trạng thái PENDING và hàng đợi Admin. Kiểm tra sinh viên thuộc miền mới chưa thể đăng ký.
+  \item Lặp UC-12 với từng trường bắt buộc để trống (giữ các trường khác hợp lệ), miền không kết thúc .edu.vn, trường đã tồn tại và miền đã có yêu cầu PENDING. Thử gửi lại chính yêu cầu vừa gửi; thử nút Hủy trên form hợp lệ. Đối chiếu số bản ghi và dữ liệu trước/sau.
+  \item Admin mở hàng đợi thực tế từ bước 3, duyệt yêu cầu A và từ chối yêu cầu B có lý do. Trước khi từ chối thử lý do trống; kiểm tra trạng thái, email kết quả, danh sách trường/cơ sở và đăng ký theo từng miền.
+  \item Trên fixture riêng, thử duyệt yêu cầu mà miền đã được một yêu cầu khác duyệt trước; thử SMTP lỗi khi xét duyệt rồi gửi lại; kiểm tra hàng đợi trống. Student thử thao tác quản trị danh mục/xét duyệt qua UI/API.
+\end{enumerate}
+\textbf{Expected:} (1) Danh mục hợp lệ được lưu và hiển thị; tên trống/trùng bị từ chối. (2) Danh mục ẩn không xuất hiện trong form đăng bài, không thể chọn để tạo bài mới qua API; bài cũ còn nguyên tham chiếu, không bị xóa; hiện lại thì dùng bình thường trong form và bộ lọc. (3) Đại diện trường không cần tài khoản; mỗi yêu cầu hợp lệ được lưu PENDING, có mã và thông báo kết quả qua email; Admin thấy yêu cầu; miền chưa duyệt không cho đăng ký. (4) Thiếu trường, sai miền, trường đã tồn tại hoặc yêu cầu đang chờ trùng miền bị báo lỗi; không tạo bản ghi trùng/không hợp lệ; Hủy không lưu. (5) Duyệt thêm trường, cơ sở, miền, cập nhật trạng thái và cho đăng ký; từ chối không thêm trường/miền, gửi email kèm lý do; lý do rỗng bị chặn. (6) Miền đã tồn tại không được duyệt trùng; lỗi email không hoàn tác quyết định, có thể gửi lại; hàng đợi trống có thông báo phù hợp; Student không được thực hiện thao tác Admin. Email xét duyệt trường là UC-13, không phụ thuộc FR-09 (in-app notification).
+
+\textbf{Postconditions:} Lưu mã yêu cầu, trạng thái, bằng chứng email và danh mục; dọn dữ liệu thử, khôi phục fixture và SMTP.
 
 \clearpage
 \subsubsection*{Technical and non-functional cases}
@@ -284,20 +292,20 @@ Test data &
 Script seed tạo khoảng 1.000 bài: 2 trường, 4 cơ sở, 6 danh mục, bài Mất và bài Nhặt gần bằng nhau, ngày xảy ra rải trong 90 ngày. Khoảng 90\% bài ở trạng thái ACTIVE hoặc RESOLVED; phần còn lại là REPORTED hoặc CLOSED để xem kết quả có lọc đúng không. \newline
 20 từ khóa tiếng Việt có dấu, ví dụ "ví", "thẻ sinh viên", "tai nghe", "chìa khóa". \newline
 Mỗi lượt, người dùng ảo chọn ngẫu nhiên một kiểu tìm: 30\% xem bài mới nhất, 30\% chỉ nhập từ khóa, 25\% chọn một đến hai bộ lọc, 15\% nhập từ khóa và chọn đủ bốn bộ lọc. \newline
-Cấu hình k6: \texttt{constant-vus}, 100 VUs trong \texttt{5m}, \texttt{sleep(1)} sau mỗi request, gắn tag \texttt{name=search}. Ngưỡng đạt: \texttt{p(95)<2000} cho \texttt{http\_req\_duration} và \texttt{rate<0.01} cho \texttt{http\_req\_failed}.\\
+Cấu hình k6: \texttt{constant-vus}, 100 VUs trong \texttt{5m}, \texttt{sleep(1)} sau mỗi request, gắn tag \texttt{name=search}. Ngưỡng đạt: \texttt{p(95)<=2000} cho \texttt{http\_req\_duration} và \texttt{rate<0.01} cho \texttt{http\_req\_failed}.\\
 \hline
 Test steps &
 1. Gọi \texttt{GET /health} khi API đang ngủ và ghi thời gian phản hồi của request đầu tiên vào báo cáo (cold start). Sau đó tìm thử 10 lần bằng tay để API chạy ổn định. Các request này không tính vào P95. \newline
 2. Gọi \texttt{GET /posts}, kiểm tra mỗi trang có tối đa 20 bài và dữ liệu mẫu đã đủ. \newline
-3. Chạy \texttt{k6 run --summary-export=k6-search-summary.json docs/test/nfr/k6-search.js}. \newline
+3. Chạy \texttt{k6 run} \nolinkurl{--summary-export=k6-search-summary.json} \nolinkurl{docs/test/nfr/k6-search.js}. \newline
 4. Trong lúc chạy, mở mục Metrics của Render để xem CPU và RAM (giới hạn 512 MB); ghi lại nếu service bị khởi động lại. \newline
 5. Đọc P95, tỉ lệ lỗi và tổng số request trong báo cáo k6. \newline
 6. Lưu file summary, ảnh chụp Metrics, thời gian cold start và commit SHA vào thư mục kết quả PA5. \newline
 7. Nếu không đạt: tạo issue mức High, kèm các truy vấn chậm nhất. Developer xem bằng \texttt{EXPLAIN ANALYZE}, sửa xong thì chạy lại từ bước 1.\\
 \hline
 Expected result &
-P95 thời gian phản hồi của request tìm kiếm không quá 2.000 ms. \newline
-Tỉ lệ lỗi dưới 1\%. Mọi response trả 200 và có tối đa 20 bài. \newline
+P95 thời gian phản hồi của request tìm kiếm không quá 2.000 ms (đúng 2.000 ms vẫn đạt; lớn hơn 2.000 ms không đạt). \newline
+Tỉ lệ lỗi dưới 1\% (tiêu chí bổ sung Mục 2.3); các response tìm kiếm thành công trả 200 và có tối đa 20 bài. \newline
 Không response nào có bài REPORTED, bài CLOSED hay trường liên hệ. \newline
 Render không bị khởi động lại vì hết RAM trong lúc đo.\\
 \hline
@@ -326,7 +334,7 @@ Title & Verify contact endpoints return 401/403 for guests and users without an 
 \hline
 Related requirement / use case & NFR-02, BR-02 / UC-04, UC-08\\
 \hline
-Technique & Decision table (dòng R1–R10 của bảng quyết định ở Mục 3.2)\\
+Technique & Decision table (dòng R1–R10 của bảng quyết định quyền liên hệ ở Mục 5)\\
 \hline
 Priority & High\\
 \hline
@@ -354,7 +362,7 @@ Không response nào chứa chuỗi cấm hay stack trace. \newline
 Chạy bằng Jest + Supertest hay Postman đều cho cùng kết quả.\\
 \hline
 Post-conditions &
-Dữ liệu không đổi vì chỉ gọi GET. Báo cáo của Jest và Postman được lưu lại làm bằng chứng. TC-NF-05 dùng tiếp dữ liệu này cho R11–R14.\\
+Dữ liệu không đổi vì chỉ gọi GET. Báo cáo của Jest và Postman được lưu lại làm bằng chứng. TC-NF-05 dùng tiếp dữ liệu này cho R11-–R16.\\
 \hline
 \end{longtable}
 
