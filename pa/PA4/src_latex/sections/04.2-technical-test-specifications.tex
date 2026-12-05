@@ -73,26 +73,29 @@ Khôi phục fixture ban đầu. Lưu mã HTTP và kết quả so sánh, che gi�
 \tableheader{Field} & \tableheader{Value} \\ \hline
 \endhead
 Test case ID & TC-DEV-13 \\ \hline
-Title & Verify a database failure during Claim acceptance rolls back Claim, post and notification changes \\ \hline
-Related requirement / use case & FR-06, FR-09, BR-04 / UC-08 \\ \hline
+Title & Verify a database failure before COMMIT rolls back Claim/Post independently of notifications \\ \hline
+Related requirement / use case & FR-06, BR-04 / UC-08; FR-09 (conditional) \\ \hline
 Technique / Priority & Fault injection; transaction / High \\ \hline
-Automated? & Yes. Jest + Supertest trên local; gây lỗi SQL trong transaction và đọc lại bằng kết nối khác. \\ \hline
+Automated? & Yes. Jest + Supertest trên local với CSDL kiểm thử thực và kết nối đọc độc lập. \\ \hline
 Pre-conditions &
-Nhóm đã chọn triển khai FR-09 để kiểm tra điểm gây lỗi khi ghi notification. P-TX là bài FOUND ACTIVE của S-OWNER. C-A và C-B là hai Claim PENDING do hai sinh viên khác nhau gửi. Các tài khoản đều đã xác minh và ACTIVE. API dùng CSDL kiểm thử thực; các repository trong transaction dùng cùng PgClient theo PA3. \\ \hline
+P-TX là bài FOUND ACTIVE của S-OWNER. C-A và C-B là hai Claim PENDING do hai Student khác nhau gửi; mọi tài khoản đã xác minh và ACTIVE. Các repository dùng cùng PgClient và transaction theo PA3. Không yêu cầu FR-09. Có điểm chèn lỗi chỉ trong môi trường test sau cập nhật Post/Claim, trước COMMIT. \\ \hline
 Test data &
-Token S-OWNER; ID C-A. Ghi snapshot Post, cả hai Claim và notification đã có cho P-TX. Chọn điểm gây lỗi khi ghi notification sau cập nhật Claim/Post, trước COMMIT. \\ \hline
+Token S-OWNER; ID C-A, C-B; snapshot Post, cả hai Claim và thời điểm quyết định. Nếu có FR-09, ghi thêm snapshot notification liên quan. \\ \hline
 Test steps &
-1. Trong test Jest, thay thao tác ghi notification bằng thao tác thực hiện \texttt{SELECT 1/0} trên chính PgClient của transaction. \newline
-2. Gửi \texttt{POST /claims/:id/accept} với C-A bằng token chủ bài. Xác nhận test đã đi tới điểm gây lỗi sau các lệnh cập nhật. \newline
-3. Khi request kết thúc, dùng kết nối CSDL riêng để đọc lại Post, các Claim và notification của P-TX. \newline
-4. Dùng token người gửi C-A gọi \texttt{GET /posts/:id/contact}. \newline
-5. Bỏ điểm gây lỗi rồi gửi lại yêu cầu chấp nhận C-A một lần. \\ \hline
+1. Dùng spy/test hook trên bước transaction trước COMMIT (sau khi các cập nhật Post/Claim thật đã thành công), thực thi \texttt{SELECT 1/0} bằng chính PgClient; để lỗi SQL lan ra transaction wrapper và kích hoạt rollback. Không mock các lệnh cập nhật Post/Claim. \newline
+2. Gửi \texttt{POST /claims/:id/accept} với C-A bằng token chủ bài. Xác nhận hook được gọi sau cập nhật trạng thái và chưa COMMIT. \newline
+3. Sau khi request kết thúc, dùng kết nối CSDL độc lập đọc lại Post và hai Claim, so sánh snapshot. \newline
+4. Dùng token C-A gọi \texttt{GET /posts/:id/contact}; kiểm tra cả C-B nếu cần. \newline
+5. Gỡ hook lỗi, gửi lại yêu cầu chấp nhận C-A; đọc lại trạng thái. \newline
+6. Nếu FR-09 triển khai, trên fixture độc lập lặp kiểm thử tại bước ghi notification trong cùng transaction (nếu có), kiểm tra không có notification quyết định bị lưu sau rollback. \\ \hline
 Expected result &
-Bước 2 trả phản hồi lỗi; nội dung lỗi không chứa stack trace, câu SQL hay liên hệ. \newline
-Sau bước 3, P-TX vẫn ACTIVE; C-A và C-B vẫn PENDING, thời điểm quyết định chưa được ghi. Dữ liệu giống snapshot, không có notification quyết định mới. \newline
-Bước 4 trả 403. Bước 5 thành công; C-A ACCEPTED, C-B REJECTED, P-TX RESOLVED. Chỉ có một thông báo quyết định cho mỗi Claim vừa đổi trạng thái. \\ \hline
+Bước 2 trả lỗi có kiểm soát; không tiết lộ stack trace, SQL hay contact. \newline
+Bước 3: P-TX vẫn ACTIVE; C-A/C-B vẫn PENDING; các trường quyết định và dữ liệu khớp snapshot, không có cập nhật một phần. \newline
+Bước 4: Claimant không được xem contact (403). \newline
+Bước 5: C-A ACCEPTED, C-B REJECTED, P-TX RESOLVED; xác nhận lỗi đã được gỡ. \newline
+Bước 6 chỉ áp dụng nếu có FR-09: không phát sinh notification quyết định sau rollback; retry thành công không tạo thông báo trùng. \\ \hline
 Post-conditions &
-Luôn gỡ mock gây lỗi trong bước teardown dù assertion thất bại. Khôi phục fixture và lưu bằng chứng rollback, retry. \\ \hline
+Luôn gỡ hook/mock trong teardown dù assertion thất bại. Khôi phục fixture, lưu snapshot trước/sau, bằng chứng rollback và retry. Không cài điểm chèn lỗi vào production. \\ \hline
 \end{longtable}
 
 \clearpage
@@ -139,24 +142,27 @@ Gỡ điểm đồng bộ trong teardown và khôi phục fixture. Lưu mã ph�
 \tableheader{Field} & \tableheader{Value} \\ \hline
 \endhead
 Test case ID & TC-DEV-15 \\ \hline
-Title & Verify the third distinct reporter hides an ACTIVE post and duplicate reports do not increase the count \\ \hline
+Title & Verify the third distinct report hides the post and duplicate or fourth reports preserve correct state \\ \hline
 Related requirement / use case & FR-07, BR-03 / UC-09 \\ \hline
 Technique / Priority & BVA; state transition / High \\ \hline
-Automated? & Yes. Jest + Supertest; truy vấn Post, Report và notification trong PostgreSQL kiểm thử. \\ \hline
+Automated? & Yes. Jest + Supertest; truy vấn Post, Report trong PostgreSQL kiểm thử và notification nếu FR-09 được triển khai. \\ \hline
 Pre-conditions &
-P-REPORT là bài ACTIVE công khai, chưa có báo cáo. S-R1, S-R2, S-R3 là ba sinh viên đã xác minh, ACTIVE, khác chủ bài. Có token ADMIN để đọc hàng đợi. Không có tác vụ Admin xử lý bài trong lúc chạy. \\ \hline
+P-REPORT là bài ACTIVE công khai, chưa có báo cáo. S-R1, S-R2, S-R3, S-R4 là bốn sinh viên khác nhau, đã xác minh, ACTIVE, khác chủ bài. Có token ADMIN để đọc hàng đợi. Không có tác vụ Admin xử lý bài trong lúc chạy. \\ \hline
 Test data &
-ID P-REPORT; lý do SPAM. Dùng riêng token của từng reporter. Ghi số notification ban đầu cho bài. \\ \hline
+ID P-REPORT; lý do SPAM. Dùng riêng token của từng reporter. Nếu FR-09 được triển khai, ghi số notification ban đầu cho bài. \\ \hline
 Test steps &
 1. S-R1 và S-R2 lần lượt gửi \texttt{POST /posts/:id/reports}. Sau mỗi request, đọc số reporter PENDING và trạng thái bài. \newline
 2. S-R1 gửi lại báo cáo cùng bài. Kiểm tra số báo cáo, trạng thái và khả năng tìm thấy bài qua \texttt{GET /posts}. \newline
-3. S-R3 gửi báo cáo. Đọc lại Post, Report và notification sau request. \newline
-4. Tìm bài qua API công khai bằng tiêu đề riêng, rồi dùng token ADMIN gọi \texttt{GET /admin/queue} và tìm đúng ID bài. \\ \hline
+3. S-R3 gửi báo cáo. Đọc lại Post, Report và notification (nếu FR-09 được triển khai) sau request. \newline
+4. Tìm bài qua API công khai bằng tiêu đề riêng, rồi dùng token ADMIN gọi \texttt{GET /admin/queue} và tìm đúng ID bài. \newline
+5. S-R4 gửi báo cáo cho cùng bài đăng. Đọc lại trạng thái Post, số reporter và hàng đợi kiểm duyệt của Admin.\\ \hline
 Expected result &
 Bước 1 ghi báo cáo thành công cho từng request, số reporter lần lượt 1 và 2; bài vẫn ACTIVE. \newline
 Bước 2 từ chối báo cáo lặp; chỉ có 2 Report và 2 reporter PENDING, bài vẫn ACTIVE và còn được tìm thấy. \newline
 Bước 3 ghi báo cáo thành công; đúng 3 Report PENDING từ 3 người khác nhau; bài REPORTED, \texttt{previous\_status} = ACTIVE. Nếu FR-09 được triển khai, chủ bài nhận đúng một notification mới với mã \texttt{POST\_REPORTED}. \newline
-Bước 4 không có bài trong kết quả công khai; hàng đợi Admin có đúng một mục cho P-REPORT với số reporter bằng 3. \\ \hline
+Bước 4 không có bài trong kết quả công khai; hàng đợi Admin có đúng một mục cho P-REPORT với số reporter bằng 3. \newline
+Bước 5: Bài vẫn ở trạng thái REPORTED, \texttt{previous\_status} không thay đổi. Không tạo thêm mục trong hàng đợi kiểm duyệt.
+Nếu FR-09 được triển khai, không phát sinh \texttt{notification POST\_REPORTED} trùng lặp. \\ \hline
 Post-conditions &
 Lưu số báo cáo, trạng thái và kết quả hai API đọc. Tạo lại fixture trước khi chạy lại để báo cáo cũ không ảnh hưởng lượt sau. \\ \hline
 \end{longtable}

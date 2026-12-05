@@ -2,7 +2,7 @@
 \section{Requirements--Test Traceability}
 Ma trận dưới đây liên kết các yêu cầu PA2 với ca kiểm thử Mục 4 và cập nhật
 các thay đổi tại PA3 Mục 8, baseline PA4 Mục 2.1 và các bảng quyết định Mục 3.
-''Yes'' nghĩa là có ca kiểm thử được thiết kế, không phải kết quả Pass.
+''Yes'' nghĩa là đã ánh xạ tới ít nhất một ca kiểm thử dự kiến, không khẳng định mọi luồng đã được bao phủ hoặc đã Pass. Các biến thể và điều kiện nghiệm thu cần được xác minh khi chạy PA5.
 ''Conditional'' là yêu cầu chỉ kiểm thử nếu được chọn triển khai;
 ''N/A'' là ngoài phạm vi bắt buộc. Kết quả thực thi được ghi ở PA5.
 Các khoảng mã TC được hiểu là bao gồm tất cả ID giữa hai đầu mút.
@@ -14,27 +14,26 @@ Các khoảng mã TC được hiểu là bao gồm tất cả ID giữa hai đ�
   >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.15}}|}
 \hline
 \rowcolor{TableBlue}
-\tableheader{Req. ID} & \tableheader{Priority} & \tableheader{Test cases} & \tableheader{Covered?} \\ \hline
+\tableheader{Req. ID} & \tableheader{Priority} & \tableheader{Test cases} & \tableheader{Mapped?} \\ \hline
 \endfirsthead
 \hline
 \rowcolor{TableBlue}
-\tableheader{Req. ID} & \tableheader{Priority} & \tableheader{Test cases} & \tableheader{Covered?} \\ \hline
+\tableheader{Req. ID} & \tableheader{Priority} & \tableheader{Test cases} & \tableheader{Mapped?} \\ \hline
 \endhead
 FR-01 & Must & TC-F01; TC-DEV-01, TC-DEV-02, TC-DEV-08 & Yes \\ \hline
 FR-02 & Must & TC-F01, TC-F07, TC-F08; TC-DEV-08, TC-DEV-09, TC-DEV-18 & Yes \\ \hline
 FR-03 & Must & TC-F02; TC-DEV-03--TC-DEV-06, TC-DEV-08, TC-DEV-09, TC-DEV-16, TC-DEV-17 & Yes \\ \hline
 FR-04 & Must & TC-F03; TC-DEV-07; TC-NF-01, TC-NF-02 & Yes \\ \hline
 FR-05 & Must & TC-F04; TC-DEV-10, TC-DEV-11, TC-DEV-16, TC-DEV-17 & Yes \\ \hline
-FR-06 & Must & TC-F05; TC-DEV-12--TC-DEV-14 & Yes \\ \hline
+FR-06 & Must & TC-F05; TC-F02 (tự hoàn tất); TC-DEV-12--TC-DEV-14 & Yes \\ \hline
 FR-07 & Must & TC-F06, TC-F07; TC-DEV-15, TC-DEV-18 & Yes \\ \hline
-FR-08 & Must & TC-F08; TC-F01 (miền trường sau duyệt) & Yes \\ \hline
+FR-08 & Must & TC-F08 (ẩn/hiện danh mục, Guest gửi yêu cầu trường, validation và xét duyệt); TC-F01 (đăng ký theo miền sau duyệt) & Yes \\ \hline
 FR-09 & Should & TC-F09; phần notification của TC-F04--TC-F07, TC-DEV-12--TC-DEV-15 (nếu triển khai) & Conditional \\ \hline
 FR-10 & Could & Ngoài phạm vi bắt buộc: OCR chưa cam kết triển khai & N/A \\ \hline
 FR-11 & Would & Ngoài phạm vi bắt buộc: AI Smart Matching chưa cam kết triển khai & N/A \\ \hline
 \end{longtable}
 
-\noindent Độ bao phủ thiết kế Must-have: 8/8 FR (100\%). FR-09 có kế hoạch
-kiểm thử có điều kiện; FR-10 và FR-11 không được tính vào mẫu số.
+\noindent 8/8 FR Must-have đã có ít nhất một ca được ánh xạ ở mức yêu cầu. Đây là mức truy vết, không phải độ bao phủ đầy đủ các luồng, nhánh, AC hoặc kết quả thực thi. FR-09 có kế hoạch có điều kiện; FR-10/FR-11 ngoài phạm vi bắt buộc.
 \subsection*{Non-functional Requirements}
 \begin{longtable}{|
   >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.12}}|
@@ -43,11 +42,11 @@ kiểm thử có điều kiện; FR-10 và FR-11 không được tính vào mẫ
   >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.15}}|}
 \hline
 \rowcolor{TableBlue}
-\tableheader{Req. ID} & \tableheader{Test cases} & \tableheader{Verification / acceptance target} & \tableheader{Covered?} \\ \hline
+\tableheader{Req. ID} & \tableheader{Test cases} & \tableheader{Verification / acceptance target} & \tableheader{Mapped?} \\ \hline
 \endfirsthead
 \hline
 \rowcolor{TableBlue}
-\tableheader{Req. ID} & \tableheader{Test cases} & \tableheader{Verification / acceptance target} & \tableheader{Covered?} \\ \hline
+\tableheader{Req. ID} & \tableheader{Test cases} & \tableheader{Verification / acceptance target} & \tableheader{Mapped?} \\ \hline
 \endhead
 NFR-01 & TC-NF-01, TC-NF-02 & 100 VU / 5 phút, P95 $\leq$ 2 giây; tỉ lệ lỗi dưới 1\% là tiêu chí bổ sung Mục 2.3. & Yes \\ \hline
 NFR-02 & TC-NF-03--TC-NF-06; TC-F04, TC-F05 & Không lộ contact qua API không được phép; chỉ đúng quyền mới mở contact; HTTP sang HTTPS. & Yes \\ \hline
@@ -56,8 +55,7 @@ NFR-04 & TC-NF-08, TC-NF-09, TC-NF-11 & Chrome/Firefox/Safari, 360--1920 px; kh�
 NFR-05 & TC-NF-10 & Uptime $\geq$ 99\% cho web/API, mỗi 5 phút trong tuần 10--11; kết quả cuối tuần 11. & Yes \\ \hline
 \end{longtable}
 
-\noindent Độ bao phủ thiết kế NFR: 5/5 (100\%). NFR-05 chỉ có thể kết luận sau
-khi hoàn thành khoảng giám sát tuần 10--11.
+\noindent 5/5 NFR có ca dự kiến và tiêu chí đo. Chưa xác nhận đạt các NFR; NFR-05 chỉ kết luận sau khi hoàn thành giám sát tuần 10--11.
 \subsection*{Use Cases and Business Rules}
 \begin{longtable}{|
   >{\raggedright\arraybackslash}p{(\linewidth-4\tabcolsep-3\arrayrulewidth)*\real{0.20}}|
@@ -71,22 +69,21 @@ khi hoàn thành khoảng giám sát tuần 10--11.
 \tableheader{Use case} & \tableheader{Test cases} \\ \hline
 \endhead
 UC-01 & TC-F01; TC-DEV-01, TC-DEV-02 \\ \hline
-UC-02 & TC-F01; TC-DEV-18 \\ \hline
+UC-02 & TC-F01 (đăng nhập đúng/sai, đăng xuất, 5 lần sai, khóa 15 phút và hết khóa); TC-DEV-18 \\ \hline
 UC-03 & TC-F03; TC-DEV-07; TC-NF-01, TC-NF-02, TC-NF-08, TC-NF-09 \\ \hline
 UC-04 & TC-F03, TC-F05; TC-NF-03--TC-NF-05 \\ \hline
 UC-05 & TC-F02; TC-DEV-03--TC-DEV-06, TC-DEV-08; TC-NF-07 \\ \hline
-UC-06 & TC-F02; TC-DEV-09, TC-DEV-16, TC-DEV-17; TC-NF-03 \\ \hline
+UC-06 & TC-F02 (sửa/xóa, tự hoàn tất LOST/FOUND, REJECTED và không mở contact); TC-DEV-09, TC-DEV-16, TC-DEV-17; TC-NF-03, TC-NF-05 (R15) \\ \hline
 UC-07 & TC-F04; TC-DEV-10, TC-DEV-11, TC-DEV-16; TC-NF-09, TC-NF-11 \\ \hline
 UC-08 & TC-F05; TC-DEV-12--TC-DEV-14; TC-NF-03--TC-NF-05, TC-NF-11 \\ \hline
 UC-09 & TC-F06; TC-DEV-15; TC-NF-11 \\ \hline
-UC-10 & TC-F07; TC-DEV-18 \\ \hline
-UC-11 & TC-F08 \\ \hline
-UC-12 & TC-F08 \\ \hline
-UC-13 & TC-F01, TC-F08 \\ \hline
+UC-10 & TC-F07 (KEEP ACTIVE và RESOLVED độc lập, REMOVE, ban); TC-DEV-18 \\ \hline
+UC-11 & TC-F08 (thêm/sửa, ẩn/hiện, bài cũ giữ danh mục) \\ \hline
+UC-12 & TC-F08 (đại diện trường chưa có tài khoản gửi form, thiếu trường, sai miền, trùng và Hủy) \\ \hline
+UC-13 & TC-F08 (duyệt/từ chối yêu cầu đã gửi từ UC-12); TC-F01 (đăng ký theo miền sau duyệt) \\ \hline
 \end{longtable}
 
-\noindent 13/13 UC Must-have có ca kiểm thử. UC-14 có điều kiện (TC-F09);
-UC-15 (OCR) ngoài phạm vi bắt buộc.
+\noindent 13/13 UC Must-have có ánh xạ dự kiến. Cần thực thi và ghi kết quả từng luồng; không suy ra toàn bộ UC đã được kiểm thử. UC-14 có điều kiện (TC-F09); UC-15 (OCR) ngoài phạm vi bắt buộc.
 \begin{longtable}{|
   >{\raggedright\arraybackslash}p{(\linewidth-6\tabcolsep-4\arrayrulewidth)*\real{0.17}}|
   >{\raggedright\arraybackslash}p{(\linewidth-6\tabcolsep-4\arrayrulewidth)*\real{0.45}}|
@@ -136,17 +133,16 @@ DT-03 & C3 & TC-F04 & LOST thiếu cả hai bằng chứng. \\ \hline
 DT-03 & C4 & TC-F04; TC-DEV-10, TC-DEV-11, TC-DEV-16 & Tự Claim, trùng, hoặc Post không ACTIVE. \\ \hline
 DT-03 & C5 & TC-F05; TC-DEV-12--TC-DEV-14; TC-NF-05 & ACCEPT nguyên tử, mở contact đúng quyền. \\ \hline
 DT-03 & C6 & TC-F05 & REJECT, Post ACTIVE. \\ \hline
-DT-03 & C7 & TC-F05, TC-F07; TC-DEV-18 & PENDING bị hủy khi khóa/xóa/gỡ. \\ \hline
+DT-03 & C7 & TC-F02, TC-F07; TC-DEV-18 & PENDING bị hủy khi khóa/xóa/gỡ. \\ \hline
 DT-04 & M1 & TC-F06; TC-DEV-15 & Dưới 3 người báo cáo. \\ \hline
 DT-04 & M2 & TC-F06; TC-DEV-15 & Báo cáo trùng không tăng. \\ \hline
 DT-04 & M3 & TC-F06; TC-DEV-15 & Người thứ 3 làm bài REPORTED. \\ \hline
-DT-04 & M4 & TC-F07 & KEEP khôi phục previous status. \\ \hline
-DT-04 & M5 & TC-F07, TC-F05 & REMOVE có lý do, hủy PENDING. \\ \hline
+DT-04 & M4 & TC-F07 & KEEP khôi phục ACTIVE hoặc RESOLVED tương ứng. \\ \hline
+DT-04 & M5 & TC-F07 & REMOVE có lý do, hủy PENDING. \\ \hline
 DT-04 & M6 & TC-F07 & Không đủ quyền hoặc thiếu lý do. \\ \hline
 \end{longtable}
 
-\noindent 21/21 quy tắc E1--E3, P1--P5, C1--C7 và M1--M6 được truy vết
-(100\% độ bao phủ thiết kế quy tắc).
+\noindent 21 quy tắc E1--E3, P1--P5, C1--C7 và M1--M6 có ánh xạ. Các tổ hợp và nhánh OR phải được kiểm tra riêng; chưa có kết quả thực thi.
 
 \subsection*{Contact-access Decision Rules (NFR-02, BR-02)}
 Bảng bổ sung cụ thể hóa các mã R1--R14 được tham chiếu trong phần bàn giao
@@ -186,11 +182,11 @@ R11 & Post P1; S-OWNER đọc contact bài của mình; tài khoản ACTIVE & 20
 R12 & Post P2; S-ACC có ACCEPTED đúng Post RESOLVED; cả hai ACTIVE & 200; contact chủ bài & TC-NF-05 \\ \hline
 R13 & Claim C-ACC; S-OWNER; Claim ACCEPTED, Post RESOLVED; cả hai ACTIVE & 200; email trường đã xác minh của Claimant & TC-NF-05 \\ \hline
 R14 & P2/C-ACC; khóa một bên sau ACCEPTED; thử actor còn ACTIVE và token cũ actor BANNED & Actor còn ACTIVE không được đọc contact đối phương (403); actor BANNED bị chặn xác thực/phân quyền & TC-NF-05 \\ \hline
-R15 & Post tự RESOLVED không có Claim ACCEPTED; Claimant cũ hoặc người khác & 403; không mở contact đối phương & TC-NF-05 \\ \hline
+R15 & Chủ bài tự hoàn tất LOST/FOUND từ ACTIVE, không có Claim ACCEPTED; Claimant cũ hoặc người khác & 403; không mở contact đối phương; các Claim PENDING bị REJECTED & TC-F02; TC-NF-05 \\ \hline
 R16 & P2/C-ACC sau khi Post chuyển REPORTED; actor khác chủ đọc Post contact hoặc chủ đọc Claim contact & 403; Post không còn RESOLVED & TC-NF-05 \\ \hline
 \end{longtable}
 
-\noindent 16/16 quy tắc quyền liên hệ có ca thiết kế. Các status 401/403 áp
+\noindent 16 quy tắc quyền liên hệ có ca được ánh xạ, chưa có kết quả thực thi. Các status 401/403 áp
 cho fixture ID tồn tại; không đánh đồng với 404 cho tài nguyên không tồn tại.
 
 \subsection*{Traceability Review}
@@ -203,9 +199,10 @@ cho fixture ID tồn tại; không đánh đồng với 404 cho tài nguyên kh�
   loại bài/tiêu đề/cơ sở/danh mục/câu hỏi (TC-F02, TC-DEV-03), ảnh
   (TC-DEV-04/05), liên hệ/thời gian (TC-DEV-06), bộ lọc ngày (TC-F03,
   TC-DEV-07), reporter (TC-F06, TC-DEV-15).
-  \item Kết quả rà soát thiết kế: 38 ID duy nhất trong Mục 4.1; 18 đặc tả
-  trong Mục 4.2 (8 BA, 5 Developer, 5 Designer). Ca nghiệp vụ và API/DB
+  \item Kết quả rà soát thiết kế: 38 dòng với 38 ID duy nhất trong Mục 4.1; 19 đặc tả
+  trong Mục 4.2 (8 BA, 5 Developer, 6 Designer). Ca nghiệp vụ và API/DB
   có mục tiêu/tầng kiểm thử khác nhau; không đổi ID đã dùng trong Mục 2/3.
+  \item Kiểm tra bổ sung UC-02 (khóa tạm/hết khóa), UC-06 (tự hoàn tất), UC-10 (KEEP bài RESOLVED), UC-11 (ẩn/hiện), UC-12 (gửi yêu cầu công khai) và TC-DEV-13 (rollback độc lập FR-09). Các trường hợp trên là kế hoạch kiểm thử, không phải kết quả Pass.
   \item Trước PA5, Tester và BA xác nhận các biến thể test, fixture, tiêu
   chí và phạm vi FR-09; chỉ báo Pass sau khi thực thi. Cập nhật ma trận nếu
   phạm vi hoặc baseline thay đổi; đính kèm link Issue/PR khi nhóm commit.
