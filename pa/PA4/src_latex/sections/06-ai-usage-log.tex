@@ -6,6 +6,12 @@ AI tạo ra chỉ được xem là bản nháp. Người dùng tự đối chi�
 mục khác của PA4, sửa lại rồi mới đưa vào báo cáo, và chịu trách nhiệm về phần
 nội dung của mình.
 
+Các dòng 1--9 giữ lịch sử sử dụng AI đã có trong nguồn báo cáo. Các câu
+``chờ BA'' mô tả tình trạng tại lượt soạn tương ứng; baseline hiện tại ở
+Mục 2.1 đã áp dụng bàn giao BA về ảnh và ngày. Dòng 10--11 bổ sung khai báo
+của Tester và Lead được xác nhận ngày 05/12/2026. Việc kiểm chứng thủ công
+tài liệu không phải kết quả thực thi kiểm thử phần mềm PA5.
+
 \begin{longtable}{|p{.05\textwidth}|p{.14\textwidth}|p{.11\textwidth}|p{.27\textwidth}|p{.32\textwidth}|}
 \hline
 \rowcolor{TableBlue}
@@ -36,7 +42,7 @@ Soạn nháp Mục 2.3 (Test Types), các ca kiểm thử phi chức năng TC-NF
 6 & Nguyễn Gia & Codex & Đặc tả 5 ca kỹ thuật ở Mục 4.2. &
 Đối chiếu mã và tiêu đề với 4.1; endpoint, transaction và khóa với PA3. Rút lại mã HTTP tự ấn định; giữ ca số ảnh tối thiểu ở trạng thái chờ BA. Kiểm tra nội dung, biên dịch và xem bảng trong PDF.\\
 \hline
-7 & Woawynk (Business Analyst) & ChatGPT &
+7 & Huỳnh Thái Hòa (Woawynk) & ChatGPT &
 Soạn bản nháp phạm vi/mục tiêu kiểm thử (Mục 2.1), bốn bảng quyết định (Mục 3.2), tám ca chức năng và đặc tả (Mục 4.1--4.2), ma trận truy vết (Mục 5). Đối chiếu PA2 FR/AC/UC/BR với các thay đổi và máy trạng thái PA3. &
 Đối chiếu miền email với FR-01/BR-01, AC-F01-01/02, UC-01/UC-13 PA2 và mô hình miền .edu.vn đã duyệt ở PA3; không giới hạn vĩnh viễn ở hai miền ban đầu. Đối chiếu quy tắc bài đăng hậu kiểm/ngưỡng ba báo cáo/trạng thái REPORTED với PA3 Mục 8; Claim với UC-07/08 PA2 và PA3 Mục 4.5; phạm vi Must/Should/Could/Would với PA2 Mục 5.1. Áp dụng quyết định BA về ảnh theo loại bài vào baseline PA4: Nhặt đồ bắt buộc 1--5 ảnh, Mất đồ tùy chọn 0--5 ảnh. Chuyển các ví dụ BA đưa về bộ lọc ngày thành expected results cho FR-04/TC-F03; đối chiếu trường \texttt{incident\_at} với UC-03/AC-F03-04 PA2 và schema PA3. Cách chuyển hai ngày địa phương thành khoảng UTC nửa mở là chi tiết kỹ thuật được đề xuất để kiểm thử ranh giới. Woawynk cần review/xác nhận bản nháp trước khi xem là quy tắc đã chốt.\\
 \hline
@@ -45,5 +51,30 @@ Soạn bản nháp phạm vi/mục tiêu kiểm thử (Mục 2.1), bốn bảng 
 \hline
 9 & Nguyễn Gia & Codex & Gộp main và hoàn thiện kiểm thử bộ lọc ngày theo bàn giao BA. &
 Đối chiếu mục 5 của bản bàn giao BA với TC-F03 mới. Giữ bảng 3.1 chi tiết, cập nhật TC-DEV-07 theo thời gian sự việc, lịch Việt Nam và khoảng UTC nửa mở. Kiểm tra biên đầu/cuối ngày, bài đăng muộn và múi giờ; biên dịch, kiểm tra PDF sau merge.\\
+\hline
+10 & Trần Thiên Phú & ChatGPT &
+Hỗ trợ thực hiện các issue PA4 được giao: Mục 2.4, 2.6, 2.7, 2.9
+(\href{https://github.com/YongQi241/LOSTANDFOUND/issues/64}{Issue \#64})
+và tích hợp ca kiểm thử, ma trận truy vết Mục 4--5
+(\href{https://github.com/YongQi241/LOSTANDFOUND/issues/65}{Issue \#65}). &
+Theo khai báo được xác nhận, nội dung AI hỗ trợ đã được kiểm chứng lại thủ công.
+Minh chứng chỉnh sửa là
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/68}{PR \#68},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/84}{PR \#84}
+và \href{https://github.com/YongQi241/LOSTANDFOUND/pull/85}{PR \#85}:
+thống nhất ID ca, bổ sung gửi yêu cầu trường, ẩn/hiện danh mục,
+đăng nhập/khóa tạm, KEEP bài RESOLVED và rollback độc lập FR-09.
+Các PR chứng minh nội dung đã thay đổi; tên công cụ được ghi theo khai báo thành viên.\\
+\hline
+11 & Đỗ Vĩnh Kỳ & Codex &
+Kiểm tra tổng quát PA4; thu thập phân công, trạng thái issue và PR từ GitHub;
+điền bảng đóng góp, tổng hợp log AI và hoàn thiện báo cáo theo
+\href{https://github.com/YongQi241/LOSTANDFOUND/issues/66}{Issue \#66}. &
+Đối chiếu issue \#60--66, tác giả/trạng thái merge của PR \#67--73, \#84--85
+và lịch sử commit với các phần trong báo cáo. Dùng tỷ lệ 20\% mỗi người do nhóm
+xác nhận, không suy ra từ số commit; không tính PR \#71 là đã merge.
+Đối chiếu PA2/PA3, bàn giao BA và danh sách/đặc tả/ma trận; sửa phần thiếu,
+kiểm tra nguồn và biên dịch PDF. Lead xác nhận có kiểm chứng lại thủ công.
+Chỉ ghi kế hoạch/expected result, giữ kết quả thực thi cho PA5.\\
 \hline
 \end{longtable}
