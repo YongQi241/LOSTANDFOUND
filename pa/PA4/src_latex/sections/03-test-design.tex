@@ -44,8 +44,8 @@ C2 & Bài Nhặt đồ; câu trả lời xác minh để trống & Chặn gửi 
 C3 & Bài Mất đồ; mô tả nơi nhặt và ảnh đều thiếu & Chặn gửi theo UC-07 A3 (ít nhất một bằng chứng) & TC-F04\\\hline
 C4 & Claimant là chủ bài, đã có Claim PENDING trùng, hoặc Post không ACTIVE & Chặn tạo Claim; không đổi trạng thái hay lộ liên hệ & TC-F04\\\hline
 C5 & Chủ bài chấp nhận Claim PENDING; Post ACTIVE; Claimant còn hợp lệ & Claim ACCEPTED, Post RESOLVED, Claim PENDING khác REJECTED; chỉ hai bên đủ điều kiện xem liên hệ & TC-F05\\\hline
-C6 & Chủ bài từ chối Claim PENDING & Claim REJECTED; Post vẫn ACTIVE; không mở liên hệ cho Claimant đó & TC-F05\\\hline
-C7 & Claimant bị khóa hoặc Post bị xóa/gỡ khi Claim còn PENDING & Không thể chấp nhận; Claim PENDING chuyển CANCELLED theo PA3 Mục 4.5 & TC-F05, TC-F07\\\hline
+C6 & Chủ bài từ chối Claim PENDING trên Post ACTIVE & Claim REJECTED; Post vẫn ACTIVE; không mở liên hệ cho Claimant đó & TC-F05\\\hline
+C7 & Claimant bị khóa hoặc Post bị xóa/gỡ khi Claim còn PENDING & Không thể chấp nhận; Claim PENDING chuyển CANCELLED theo PA3 Mục 4.5 & TC-F02, TC-F07; TC-DEV-18\\\hline
 \end{longtable}
 Quy tắc bằng chứng theo loại bài lấy từ UC-07 PA2: bài Nhặt đồ yêu cầu câu
 trả lời câu hỏi xác minh; bài Mất đồ cho phép mô tả nơi nhặt hoặc ảnh (ít

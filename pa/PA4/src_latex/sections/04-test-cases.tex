@@ -5,7 +5,13 @@
 % Định dạng tiêu đề: Action + Function + Condition
 % (ví dụ: "Verify registration fails when the course is full").
 
-Các ca kỹ thuật dùng EP/BVA ở Mục 3.1; cột ``Automated?'' ghi khả năng tự động hóa dự kiến. Các bước liên quan FR-09 chỉ áp dụng nếu tính năng được chọn triển khai.
+Danh sách có 38 ID duy nhất: 9 ca chức năng, 18 ca kỹ thuật và 11 ca phi chức năng.
+TC-F09 là ca có điều kiện; các bước notification trong ca khác chỉ áp dụng
+nếu nhóm chọn triển khai FR-09. Cột ``Automated?'' ghi khả năng tự động hóa
+dự kiến, không phải trạng thái đã có script hay kết quả đã chạy.
+Mỗi ID có thể gồm nhiều biến thể dữ liệu/quyền/trạng thái; khi thực thi PA5,
+ghi kết quả từng biến thể và chỉ kết luận ca đạt khi mọi biến thể áp dụng đều đạt.
+Các ca kỹ thuật dùng EP/BVA ở Mục 3.1.
 
 \begingroup
 \small
@@ -96,7 +102,7 @@ TC-NF-11 & Verify keyboard navigation, visible focus and focus trap in popups SC
 % ---------------------------------------------------------------------
 % section 4.2: Test Case Specifications
 \subsection{Test Case Specifications}
-\subsubsection*{Functional cases (BA draft)}
+\subsubsection*{Functional cases}
 19 ca được đặc tả chi tiết: 8 ca nghiệp vụ của BA, 5 ca kỹ thuật của Developer
 và 6 ca phi chức năng của Designer (giữ đặc tả HTTPS TC-NF-06). Các ca còn lại nằm trong danh sách Mục 4.1,
 được thực thi theo dữ liệu và quy tắc liên quan. Chỉ ghi Expected Result
@@ -120,10 +126,17 @@ AC-F01-01--05, AC-F05-07.
   \item Thử email không tồn tại và mật khẩu sai trên fixture độc lập; thử đăng nhập tài khoản bị Admin khóa. Đăng nhập Admin đúng thông tin; thử quyền quản trị bằng Student và Admin.
   \item Trên tài khoản hợp lệ riêng, nhập sai mật khẩu liên tiếp 5 lần; ghi trạng thái sau lần 4 và 5, thời điểm khóa $T$. Không đặt lại bộ đếm hoặc sửa trạng thái khóa giữa các lần thử.
   \item Thử mật khẩu đúng khi chưa đủ 15 phút (ví dụ $T+14$ phút 59 giây). Khi đủ 15 phút (từ $T+15$ phút), thử lại mật khẩu đúng; dùng đồng hồ kiểm thử hoặc chờ thật, không bỏ qua cơ chế xác thực.
+  \item Trên fixture đăng ký riêng, thử link sai, link đã dùng và link quá 24 giờ.
+  Gửi lại link rồi kiểm tra link cũ vô hiệu, link mới xác minh được tài khoản.
+  Gây lỗi SMTP khi đăng ký/gửi lại để kiểm tra trạng thái tài khoản được giữ.
 \end{enumerate}
 \textbf{Expected:} (1) Chỉ miền .edu.vn đã duyệt và email chưa đăng ký được chấp nhận; miền đang chờ/bị từ chối bị chặn. (2) Chưa xác minh thì không đăng nhập/tạo bài/Claim; link hợp lệ xác minh tài khoản. (3) Student vào Trang chủ; đăng xuất hủy phiên và API bảo vệ không còn truy cập được bằng phiên cũ. (4) Sai email hoặc mật khẩu bị từ chối với thông báo chung, không tiết lộ trường sai; tài khoản bị khóa bị từ chối kèm lý do; Admin vào Dashboard, Student không có quyền quản trị. (5) Sau 4 lần sai chưa kích hoạt khóa tạm; lần sai thứ 5 kích hoạt khóa 15 phút. (6) Mật khẩu đúng vẫn bị chặn trong thời gian khóa; khi hết khóa, đăng nhập đúng thành công nếu tài khoản vẫn hợp lệ.
 
-\textbf{Postconditions:} Hủy các phiên thử, khôi phục fixture, bộ đếm đăng nhập và đồng hồ kiểm thử; lưu kết quả từng biến thể trong PA5.
+Link sai/đã dùng/hết hạn không xác minh tài khoản; có thể yêu cầu link mới,
+không tạo tài khoản trùng. Lỗi SMTP không làm mất tài khoản chưa xác minh,
+không tự cấp quyền Student; gửi lại thành công cho phép tiếp tục xác minh.
+
+\textbf{Postconditions:} Hủy các phiên thử, khôi phục fixture, bộ đếm đăng nhập, SMTP và đồng hồ kiểm thử; lưu kết quả từng biến thể trong PA5.
 
 \subsubsection{TC-F02 -- Tạo bài hợp lệ và xử lý dữ liệu bài đăng}
 \textbf{References:} FR-03, FR-06; UC-05, UC-06 (A1--A4, E2, E4); BR-01, BR-02;
@@ -150,13 +163,18 @@ AC-F02-01--05; PA3 Mục 4.5 và Mục 8 changes 1, 3, 5.
 \textbf{References:} FR-04; UC-03, UC-04; AC-F03-01--06.
 \textbf{Technique/Priority:} EP, BVA / High.
 \textbf{Preconditions/data:} bài mẫu khác nhau về từ khóa, cơ sở, danh mục,
-loại Mất/Nhặt và trạng thái. Tạo các mốc
+loại Mất/Nhặt và trạng thái; có Guest, Student không liên quan, chủ bài và
+Claimant ACCEPTED hợp lệ. Tạo các mốc
 \texttt{incident\_at}: 2026-11-10 00:30 +07, 2026-11-10 23:59:59 +07,
 2026-11-09 23:59:59 +07 và 2026-11-11 00:00 +07; một bài xảy ra
 2026-11-10 nhưng chỉ được tạo ngày 2026-11-12.
 \textbf{Steps:} tìm từ khóa có kết quả; kết hợp cơ sở, danh mục, khoảng ngày
 và loại bài. Lọc từ 2026-11-10 đến 2026-11-10. Thử ngày bắt đầu sau ngày
 kết thúc; thử tiêu chí không có kết quả; xóa bộ lọc.
+Guest và Student mở chi tiết LOST/FOUND từ danh sách và từ link trực tiếp;
+kiểm tra nội dung, nút gửi Claim/báo cáo và trạng thái ẩn liên hệ.
+Chủ bài mở bài của mình; Claimant ACCEPTED đọc contact qua endpoint riêng.
+Thử link tới bài REPORTED/CLOSED và ID không tồn tại.
 \textbf{Expected:} bộ lọc ngày trên \texttt{GET /posts} dùng ngày sự việc
 \texttt{incident\_at}, không dùng ngày tạo bài \texttt{created\_at}. Ngày
 đầu và ngày cuối đều bao gồm theo lịch \texttt{Asia/Ho\_Chi\_Minh}; vì vậy
@@ -168,6 +186,15 @@ trong lọc riêng ngày 10/11. Thời điểm 10/11 00:30 +07 (09/11 17:30 UTC)
 đầu mút kết thúc là exclusive để bao phủ trọn ngày cuối. Ngày bắt đầu sau
 ngày kết thúc bị báo lỗi rõ ràng và không chạy tìm kiếm. REPORTED/CLOSED bị
 ẩn công khai; tiêu chí rỗng cho phép sửa/xóa bộ lọc.
+Chi tiết bài công khai hiển thị đúng tiêu đề, ảnh, loại, danh mục, cơ sở,
+thời gian, mô tả và trạng thái; không trả contact trong DTO công khai.
+Guest muốn gửi Claim/báo cáo phải đăng nhập; chủ bài chỉ có quyền sửa/xóa
+khi ACTIVE. Claimant ACCEPTED đủ điều kiện chỉ đọc contact qua endpoint được
+bảo vệ. Link bài không còn công khai không làm lộ nội dung; ID không tồn tại
+có thông báo phù hợp. Quyền liên hệ được kiểm tra thêm tại TC-NF-04/05.
+
+\textbf{Postconditions:} Lưu bộ lọc và kết quả theo fixture; không thay đổi
+bài hay Claim. Xóa trạng thái lọc và kết thúc phiên thử trước ca tiếp theo.
 
 \subsubsection{TC-F04 -- Gửi Claim với điều kiện hợp lệ và ngoại lệ}
 \textbf{References:} FR-05; UC-07; BR-01, BR-02; AC-F04-01, AC-F04-02,
@@ -175,38 +202,82 @@ AC-F04-06.
 
 \textbf{Technique/Priority:} decision table, EP / High.
 \textbf{Preconditions/data:} bài Nhặt ACTIVE có câu hỏi xác minh; bài Mất
-ACTIVE; bài không ACTIVE; hai tài khoản Student; Claim PENDING đã tồn tại.
+ACTIVE; bài RESOLVED/REPORTED/CLOSED; chủ bài và Student khác đã xác minh,
+Guest, Student chưa xác minh/bị khóa; Claim PENDING và lịch sử REJECTED
+trên các fixture độc lập. Có mô tả nơi nhặt và ảnh bằng chứng giả lập.
 \textbf{Steps:} gửi câu trả lời cho bài Nhặt; thử câu trả lời trống; gửi
 Claim bài Mất với chỉ mô tả, chỉ ảnh, rồi cả hai đều thiếu; thử tự Claim,
-Claim trùng và Claim trên bài không ACTIVE.
+Claim trùng và Claim trên từng trạng thái không ACTIVE. Lặp thao tác bằng
+Guest, tài khoản chưa xác minh và tài khoản bị khóa. Trên bài ACTIVE có
+lịch sử REJECTED nhưng không có PENDING, gửi Claim mới. Mở form rồi Hủy
+trước khi gửi; thử đọc bằng chứng của Claim bằng một Student không liên quan.
 \textbf{Expected:} dữ liệu đủ tạo Claim PENDING; thiếu bằng chứng bắt buộc,
 tự Claim, Claim trùng hoặc bài không ACTIVE bị từ chối. Thông tin liên hệ
-không bị lộ trước khi Claim được chấp nhận.
+không bị lộ trước khi Claim được chấp nhận. Guest/chưa xác minh/bị khóa
+không được gửi Claim. Lịch sử REJECTED không cấm tạo một Claim mới nếu vẫn
+đủ điều kiện; không sửa/xóa lịch sử để gửi lại. Hủy form không tạo Claim;
+không có chức năng rút Claim đã gửi trong phạm vi PA3. Bằng chứng chỉ cho
+chủ bài hoặc chính Claimant hợp lệ, không công khai hay cấp mặc định cho Admin.
+Nếu FR-09 triển khai, một Claim mới chỉ thông báo đúng chủ bài.
+
+\textbf{Postconditions:} Ghi ID và trạng thái của từng biến thể; dọn Claim
+mới và ảnh bằng chứng, khôi phục fixture; không lưu URL ảnh riêng hay token
+trong minh chứng công khai.
 
 \subsubsection{TC-F05 -- Chấp nhận/từ chối Claim và cập nhật trạng thái}
 \textbf{References:} FR-06; UC-08; BR-02, BR-04 (PA3);
 AC-F04-03--06. \textbf{Technique/Priority:} decision table, state transition / High.
 \textbf{Preconditions/data:} chủ bài có bài ACTIVE và hai Claim PENDING;
-Claimant đang hoạt động; thêm một dữ liệu Claimant bị khóa.
-\textbf{Steps:} chủ bài xem bằng chứng; chấp nhận một Claim; thử chấp nhận
-Claim thứ hai sau khi bài giải quyết; trên bài ACTIVE khác, từ chối Claim;
-thử mở liên hệ bằng tài khoản không có quyền.
+Claimant đang hoạt động; có Guest, Student không liên quan và Admin.
+Chuẩn bị bài ACTIVE riêng để từ chối, bài REPORTED còn Claim PENDING và
+fixture Claimant đã bị khóa làm Claim chuyển CANCELLED. Ghi snapshot trước
+mỗi phép thử, dùng token từng actor và ID tài nguyên có thật.
+\textbf{Steps:} chủ bài xem danh sách và bằng chứng Claim. Trước khi quyết
+định, thử ACCEPT/REJECT bằng người không phải chủ, kể cả Admin; thử quyết
+định Claim trên bài REPORTED và Claim đã CANCELLED. Chủ bài hợp lệ chấp nhận
+một Claim; thử quyết định lại và thử chấp nhận Claim thứ hai sau khi bài
+giải quyết. Trên bài ACTIVE khác, từ chối một Claim; kiểm tra các Claim
+khác vẫn PENDING. Gọi cả hai endpoint contact bằng từng bên đủ quyền, Guest,
+Student không liên quan, Claimant bị từ chối và Admin.
 \textbf{Expected:} chấp nhận hợp lệ chuyển Claim sang ACCEPTED, bài sang
 RESOLVED và Claim PENDING còn lại sang REJECTED; từ chối chỉ chuyển Claim
 sang REJECTED, bài vẫn ACTIVE. Chỉ hai bên đủ điều kiện của Claim đã chấp
 nhận mới đọc được thông tin liên hệ; Admin không có quyền mặc định.
+Người không phải chủ bị từ chối quyết định; bài không ACTIVE hoặc Claim
+không PENDING không được đổi trạng thái, không tạo tác động phụ.
+Quyết định lặp nhận 409 theo PA3; từ chối một Claim không đổi các Claim khác.
+Contact không xuất hiện trong response quyết định; các bên đủ quyền đọc qua
+endpoint riêng sau commit. Kiểm tra notification đúng người/sự kiện chỉ nếu FR-09 triển khai.
+
+\textbf{Postconditions:} Lưu trạng thái và phản hồi của từng phép thử,
+khôi phục fixture và phiên. TC-DEV-13/14 kiểm tra thêm rollback và quyết định đồng thời.
 
 \subsubsection{TC-F06 -- Báo cáo trùng và ngưỡng ba người}
 \textbf{References:} FR-07; UC-09; BR-03; PA3 Section 8 change 2.
 \textbf{Technique/Priority:} decision table, BVA / High.
-\textbf{Preconditions/data:} bài ACTIVE công khai và ba tài khoản Student
-khác nhau, mỗi tài khoản có thể gửi báo cáo.
+\textbf{Preconditions/data:} hai bài công khai độc lập ACTIVE và RESOLVED;
+bốn Student đã xác minh, hoạt động và khác chủ bài; thêm ba reporter mới
+chưa từng báo cáo bài để thử chu kỳ sau KEEP; Guest, Student chưa
+xác minh/bị khóa và chủ bài. Mỗi bài chưa có báo cáo; dùng lý do SPAM hợp lệ,
+OTHER có/không có ghi chú và snapshot số reporter PENDING.
 \textbf{Steps:} tài khoản 1 báo cáo; thử báo cáo lại bằng tài khoản 1; tài
 khoản 2 gửi; kiểm tra; tài khoản 3 gửi; kiểm tra danh sách công khai và
-hàng đợi Admin.
+hàng đợi Admin. Lặp trên fixture RESOLVED để kiểm tra previous status.
+Reporter thứ tư gửi báo cáo sau khi bài REPORTED. Trên fixture riêng, thử
+Guest, tài khoản chưa xác minh/bị khóa, chủ bài tự báo cáo và OTHER thiếu
+ghi chú. Admin KEEP một bài, kiểm tra báo cáo đã xử lý không tự kích hoạt
+lại ngưỡng; ba reporter mới khác nhau gửi để kiểm tra chu kỳ tiếp theo.
 \textbf{Expected:} báo cáo trùng không tăng số người; dưới ngưỡng bài vẫn
 ACTIVE; báo cáo thứ ba từ người khác nhau chuyển bài REPORTED, ẩn khỏi tìm
-kiếm và xuất hiện trong hàng đợi.
+kiếm và xuất hiện trong hàng đợi. Previous status giữ đúng ACTIVE hoặc
+RESOLVED; báo cáo thứ tư không tạo mục hàng đợi thứ hai hoặc làm mất previous
+status. Actor không đủ quyền, tự báo cáo và OTHER thiếu ghi chú bị từ chối,
+không tăng số đếm. Sau KEEP, chỉ báo cáo PENDING mới đóng góp vào ngưỡng;
+reporter cũ không thể báo lại cùng bài do ràng buộc Post/User. Ba reporter
+mới lại đưa bài vào REPORTED; không đếm báo cáo đã xử lý.
+
+\textbf{Postconditions:} Lưu số reporter, trạng thái và hàng đợi sau từng
+mốc; khôi phục Post, Report và notification của fixture trước lần chạy tiếp theo.
 
 \subsubsection{TC-F07 -- Admin giữ/gỡ bài và kiểm tra quyền}
 \textbf{References:} FR-02, FR-07; UC-09, UC-10 (main flow, A1, A2, E1--E2); BR-03;
@@ -362,7 +433,7 @@ Không response nào chứa chuỗi cấm hay stack trace. \newline
 Chạy bằng Jest + Supertest hay Postman đều cho cùng kết quả.\\
 \hline
 Post-conditions &
-Dữ liệu không đổi vì chỉ gọi GET. Báo cáo của Jest và Postman được lưu lại làm bằng chứng. TC-NF-05 dùng tiếp dữ liệu này cho R11-–R16.\\
+Dữ liệu không đổi vì chỉ gọi GET. Báo cáo của Jest và Postman được lưu lại làm bằng chứng. TC-NF-05 dùng tiếp dữ liệu này cho R11--R16.\\
 \hline
 \end{longtable}
 
@@ -503,7 +574,7 @@ Test steps &
 1. Chạy bộ Playwright. Với mỗi trình duyệt, kích thước và màn hình: mở trang, chờ tải xong, kiểm tra \texttt{scrollWidth} của trang không lớn hơn \texttt{innerWidth}, rồi chụp ảnh. \newline
 2. So các ảnh 360 px với frame SCR-04m, SCR-05m, SCR-06m trên Figma. \newline
 3. Ở 360 và 1920 px, trên từng trình duyệt, thử bằng tay các thao tác chính: tìm kiếm và chọn bộ lọc (SCR-04), đổi ảnh (SCR-05), bấm đăng khi form còn thiếu để hiện lỗi (SCR-06), mở rồi đóng popup (SCR-08, SCR-10, SCR-09b), chọn một dòng trong hàng đợi (SCR-12). \newline
-4. Ở 360 px, dùng DevTools đo nút chính và icon chuông thông báo. \newline
+4. Ở 360 px, dùng DevTools đo nút chính; đo thêm icon chuông nếu FR-09 được triển khai. \newline
 5. Ghi Đạt hoặc Không đạt cho từng ô vào checklist. Lỗi nào cũng tạo issue, kèm ảnh, tên trình duyệt và độ rộng.\\
 \hline
 Expected result &

@@ -1,18 +1,71 @@
+% !TeX root = ../main.tex
 \section{Member Contribution Assessment}
-[List every member. Contribution (\%) must add up to 100\%. Evidence: links to tasks on the board, commits or pull requests.]
-\begin{longtable}{|p{.08\textwidth}|p{.21\textwidth}|p{.18\textwidth}|p{.18\textwidth}|p{.23\textwidth}|}
+
+Báo cáo PA4 của nhóm T011 cho dự án US-Recovery được tổng hợp từ
+\href{https://github.com/YongQi241/LOSTANDFOUND}{kho mã LOSTANDFOUND}.
+Minh chứng được đối chiếu ngày 05/12/2026 với nhánh main tại
+\href{https://github.com/YongQi241/LOSTANDFOUND/commit/ff862244f41a02c620a8f78fbb24d657a6e976de}{commit ff86224}.
+Nhóm xác nhận chia đều đóng góp, mỗi thành viên 20\%, tổng 100\%.
+Tỷ lệ này là đánh giá được nhóm xác nhận, không tính từ số commit hay số dòng thay đổi.
+
+\begingroup
+\small
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.11}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.16}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.13}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.10}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.50}}|}
 \hline
 \rowcolor{TableBlue}
-\tableheader{ID} & \tableheader{Name} & \tableheader{Role(s)} & \tableheader{Contribution (\%)} & \tableheader{Evidence}\\
+\tableheader{ID} & \tableheader{Name} & \tableheader{Role(s)} & \tableheader{Share (\%)} & \tableheader{Evidence}\\ \hline
+\endfirsthead
 \hline
-<Student1> & & & & \\
-\hline
-<Student2> & & & & \\
-\hline
-<Student3> & & & & \\
-\hline
-<Student4> & & & & \\
-\hline
-<Student5> & & & & \\
-\hline
+\rowcolor{TableBlue}
+\tableheader{ID} & \tableheader{Name} & \tableheader{Role(s)} & \tableheader{Share (\%)} & \tableheader{Evidence}\\ \hline
+\endhead
+24127434 & Đỗ Vĩnh Kỳ & Team Lead / PM & 20 &
+Lập kế hoạch, phân công, khởi tạo nguồn LaTeX và Mục 2.8:
+\href{https://github.com/YongQi241/LOSTANDFOUND/issues/60}{Issue \#60},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/67}{PR \#67}.
+Rà soát và yêu cầu sửa các điểm thiếu nhất quán qua
+\href{https://github.com/YongQi241/LOSTANDFOUND/issues/65}{thảo luận Issue \#65}.
+Tổng hợp Mục 1, 6 và bản nộp theo
+\href{https://github.com/YongQi241/LOSTANDFOUND/issues/66}{Issue \#66};
+issue này còn mở tại thời điểm lấy minh chứng.\\ \hline
+24127374 & Huỳnh Thái Hòa & Business Analyst & 20 &
+Mục 2.1, 3.2 và các ca chức năng; làm rõ miền email, quy tắc ảnh theo loại bài
+và bộ lọc ngày:
+\href{https://github.com/YongQi241/LOSTANDFOUND/issues/61}{Issue \#61},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/70}{PR \#70},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/72}{PR \#72}.
+Bàn giao quy tắc tại \nolinkurl{docs/test/PA4-BA-functional-rules-handoff.md}.\\ \hline
+24127117 & Nguyễn Anh Tá & Designer / Architect & 20 &
+Mục 2.3; danh sách TC-NF-01--11 và sáu đặc tả phi chức năng,
+đối chiếu NFR của PA2 với môi trường và giao diện PA3:
+\href{https://github.com/YongQi241/LOSTANDFOUND/issues/63}{Issue \#63},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/69}{PR \#69},
+\href{https://github.com/YongQi241/LOSTANDFOUND/commit/486eea3}{commit 486eea3}.\\ \hline
+24127357 & Nguyễn Gia & Developer & 20 &
+Mục 2.2, 2.5, 3.1; 18 ca kỹ thuật và năm đặc tả;
+đồng bộ quy tắc ảnh và ngày theo bàn giao BA:
+\href{https://github.com/YongQi241/LOSTANDFOUND/issues/62}{Issue \#62},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/73}{PR \#73},
+\href{https://github.com/YongQi241/LOSTANDFOUND/commit/c8b3a9c}{commit c8b3a9c}.
+PR \#71 đã đóng nhưng không merge; minh chứng tích hợp là PR \#73.\\ \hline
+24127490 & Trần Thiên Phú & Tester & 20 &
+Mục 2.4, 2.6, 2.7, 2.9; tích hợp danh sách ca và ma trận Mục 4--5:
+\href{https://github.com/YongQi241/LOSTANDFOUND/issues/64}{Issue \#64},
+\href{https://github.com/YongQi241/LOSTANDFOUND/issues/65}{Issue \#65},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/68}{PR \#68},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/84}{PR \#84},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/85}{PR \#85}.
+Bản sửa cuối bổ sung UC-12, ẩn/hiện danh mục, đăng nhập, tự hoàn tất và rollback.\\ \hline
+\multicolumn{3}{|r|}{\textbf{Tổng}} & \textbf{100} & Tỷ lệ được nhóm xác nhận.\\ \hline
 \end{longtable}
+\endgroup
+
+Issue/PR là minh chứng phân công và tích hợp tài liệu; việc đóng issue không chứng minh
+phần mềm đã vượt qua kiểm thử. PA4 chỉ lập kế hoạch và thiết kế ca; kết quả thực thi,
+defect, độ bao phủ mã và bằng chứng triển khai thuộc PA5. Bản chụp minh chứng được lưu ở
+\nolinkurl{docs/test/pa4-repository-evidence.json}.

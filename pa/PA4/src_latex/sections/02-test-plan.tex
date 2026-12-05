@@ -37,6 +37,28 @@ Mục 8, thay đổi 5 ghi nhận thiết kế 1--5 ảnh. Theo quyết định 
 bài Nhặt đồ phải có 1--5 ảnh JPG/PNG; bài Mất đồ có thể có 0--5 ảnh. Mỗi
 ảnh tối đa 5 MB. Cập nhật tiêu chí chấp nhận và validation theo quy tắc
 phân biệt loại bài này trước khi chạy acceptance test.
+
+\paragraph{Baseline nghiệm thu dùng cho PA4/PA5.}
+PA2 là nguồn FR/UC/AC; các thay đổi được ghi ở PA3 Mục 8 và bản bàn giao
+\nolinkurl{docs/test/PA4-BA-functional-rules-handoff.md} được ưu tiên khi có
+mô tả cũ khác nhau. Các ca Mục 4 sử dụng các diễn giải sau:
+\begin{itemize}
+  \item AC-F02-01 và AC-F05-02: tạo bài hợp lệ thì lưu ACTIVE, công khai ngay;
+  kiểm duyệt áp dụng sau ngưỡng ba reporter khác nhau, không có bước duyệt trước.
+  \item AC-F02-02/03: LOST chấp nhận 0--5 ảnh, FOUND bắt buộc 1--5 ảnh JPG/PNG,
+  tối đa 5 MB mỗi ảnh; FOUND thiếu ảnh bị chặn, không lưu bài một phần.
+  Đây là quyết định BA cho PA4, giải quyết điểm chưa thống nhất ở PA3 Mục 8.5.
+  \item AC-F03-04: lọc theo \texttt{incident\_at}, lấy đủ cả hai ngày theo
+  \texttt{Asia/Ho\_Chi\_Minh}; khoảng ngày đảo ngược bị từ chối.
+  \item AC-F04-03--06: chỉ chủ bài ACTIVE được quyết định Claim PENDING;
+  chấp nhận một Claim làm bài RESOLVED và các Claim PENDING khác REJECTED.
+  Chỉ các bên đủ quyền của Claim ACCEPTED mới được đọc contact đối phương.
+\end{itemize}
+Đây là baseline dùng để thiết kế và đánh giá kết quả; Developer cần áp dụng
+cùng quy tắc vào validation, truy vấn và ràng buộc CSDL trước khi chạy PA5.
+Tại mốc rà soát 05/12/2026, \nolinkurl{src/} mới có README, chưa có ứng dụng
+frontend/backend hay bộ test ứng dụng thực thi được tích hợp trên main. Công cụ, endpoint, seed và môi trường
+trong báo cáo là kế hoạch dựa trên PA3; không xem chúng là đã triển khai.
 \input{sections/02.2-test-levels}
 
 \subsection{Test Types}
@@ -169,8 +191,12 @@ Ca kiểm thử: TC-NF-01, TC-NF-02.
 \paragraph{NFR-02 -- Security.}
 Phần này có hai nội dung.
 
-Thứ nhất là thông tin liên hệ. Theo ADR-005, chỉ \texttt{GET /posts/:id/contact}
-và \texttt{GET /claims/:id/contact} được phép trả liên hệ. PA2 nêu ba loại tài
+Thứ nhất là thông tin liên hệ. Theo ADR-005, chỉ hai endpoint được phép trả liên hệ:
+\begin{itemize}
+  \item \texttt{GET /posts/:id/contact}
+  \item \texttt{GET /claims/:id/contact}
+\end{itemize}
+PA2 nêu ba loại tài
 khoản cần thử: Khách, Sinh viên khác và Claimant chưa được chấp nhận. Đọc lại
 PA3 Mục 4.3.7, nhóm thấy còn vài trường hợp dễ bị bỏ sót:
 \begin{itemize}

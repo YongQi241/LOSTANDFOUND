@@ -1,0 +1,196 @@
+{
+  "repository": "https://github.com/YongQi241/LOSTANDFOUND",
+  "verified_on": "2026-12-05",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "additional_ai_declarations": {
+    "confirmed_by_user_on": "2026-12-05",
+    "Tran_Thien_Phu": {
+      "tool": "ChatGPT",
+      "purpose": "Help carry out assigned PA4 issues",
+      "verification": "Manually checked again, according to user confirmation"
+    },
+    "Do_Vinh_Ky": {
+      "tool": "Codex",
+      "purpose": "Overall review, collect issue evidence and complete the report",
+      "verification": "Manually checked again, according to user confirmation"
+    }
+  },
+  "baseline_commit": "ff862244f41a02c620a8f78fbb24d657a6e976de",
+  "issues": [
+    {
+      "number": 66,
+      "title": "General review and final completion (PA4: 1 and 6)",
+      "state": "open",
+      "assignees": [
+        "YongQi241"
+      ],
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/issues/66",
+      "body": "<!-- LOSTANDFOUND-PA4-P4-07 -->\n### Assignment\n1, 6 and final submission | Owner: Lead / PM (`YongQi241`)\n\nBlocked by: #60, #64, #65 (for final completion; drafting may start earlier).\n\nSuggested branch: `pa4/final-completion`\n\n### Checklist\n- [ ] Integrate all PA4 sections; verify the template, terminology, requirements, case IDs, tables and cross-references.\n- [ ] 1: Record actual member contributions totaling 100%, backed by issue, commit and PR evidence.\n- [ ] 6: Collect and verify every member's significant AI use (or explicit no-use declaration), including how outputs were verified and changed.\n- [ ] Verify complete Must-have coverage and 15–20 detailed test specifications; do not invent PA5 execution results.\n- [ ] Compile and export the final PDF and source files to pa/PA4/; place supporting test documents in docs/test/.\n- [ ] Prepare final submission and the relevant weekly status report.\n\n### Handoff\nCollect AI logs and evidence early; finalize after all sections are reviewed.\n\n### Done when\n- [ ] Assigned deliverables are committed to separate source files under `pa/PA4/` or `docs/test/` as appropriate.\n- [ ] Cross-checked against PA2/PA3 and the PA4 template.\n- [ ] Evidence is linked (commit, PR, meeting note or review).\n- [ ] Significant AI use and verification are recorded for Section 6.\n"
+    },
+    {
+      "number": 65,
+      "title": "PA4: Sections 4 and 5 Test case integration and traceability",
+      "state": "closed",
+      "assignees": [
+        "Oken283"
+      ],
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/issues/65",
+      "body": "<!-- LOSTANDFOUND-PA4-P4-06 -->\n### Assignment\n4.1, 4.2 and 5 | Owner: Tester (`Oken283`)\n\nBlocked by: #61, #62, #63 (for final completion; drafting may start earlier).\n\nSuggested branch: `pa4/test-cases-traceability`\n\n### Checklist\n- [ ] 4.1: Consolidate the master test case list; use unique IDs, Action + Function + Condition titles, FR/UC references, technique, priority and automation flags.\n- [ ] 4.2: Review and integrate 15–20 detailed specifications (target 18: BA 8, Dev 5, Designer 5). The master list may contain more.\n- [ ] Verify preconditions, test data, steps, expected results and postconditions for each detailed case.\n- [ ] Remove duplicates, fill coverage gaps and map every feasible decision-table rule to a test case.\n- [ ] 5: Build the requirements–test traceability matrix; verify all Must-have FR-01–FR-08 are covered and check NFR coverage.\n- [ ] Check against PA3 requirement changes; leave actual results for PA5.\n\n### Handoff\nDraft the integration structure early; finalize after the three test-design branches are available.\n\n### Done when\n- [ ] Assigned deliverables are committed to separate source files under `pa/PA4/` or `docs/test/` as appropriate.\n- [ ] Cross-checked against PA2/PA3 and the PA4 template.\n- [ ] Evidence is linked (commit, PR, meeting note or review).\n- [ ] Significant AI use and verification are recorded for Section 6.\n"
+    },
+    {
+      "number": 64,
+      "title": "PA4: Sections 2.4, 2.6, 2.7 and 2.9",
+      "state": "closed",
+      "assignees": [
+        "Oken283"
+      ],
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/issues/64",
+      "body": "<!-- LOSTANDFOUND-PA4-P4-05 -->\n### Assignment\n2.4, 2.6, 2.7 and 2.9 | Owner: Tester (`Oken283`)\n\nBlocked by: None (no hard PA4 dependency).\n\nSuggested branch: `pa4/test-plan-strategy`\n\n### Checklist\n- [x] 2.4: Map features/requirements to requirements-based, EP, BVA, decision table, state transition and relevant unit coverage techniques.\n- [x] 2.6: Define entry criteria (deployed build, smoke pass, data ready) and exit criteria (100% Must-have cases executed, >= 90% passed, no open Critical/High defects, unless justified).\n- [ ] 2.7: Define defect severity, priority, GitHub issue reporting, reproduction steps and related case IDs.\n- [ ] 2.9: Document testing risks and mitigations.\n- [ ] Review the existing acceptance-testing document in docs/test/; agree common test-case format, priorities and automation flags.\n\n### Handoff\nShare conventions early. Finalize technique mapping using drafts from BA, Dev and Designer (soft handoffs; no hard dependency).\n\n### Done when\n- [ ] Assigned deliverables are committed to separate source files under `pa/PA4/` or `docs/test/` as appropriate.\n- [ ] Cross-checked against PA2/PA3 and the PA4 template.\n- [ ] Evidence is linked (commit, PR, meeting note or review).\n- [ ] Significant AI use and verification are recorded for Section 6.\n"
+    },
+    {
+      "number": 63,
+      "title": "PA4: Section 2.3 and non-functional test cases",
+      "state": "closed",
+      "assignees": [
+        "anhta-0207"
+      ],
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/issues/63",
+      "body": "<!-- LOSTANDFOUND-PA4-P4-04 -->\n### Assignment\n2.3 and non-functional contributions to 4.1–4.2 | Owner: Designer / Architect (`anhta-0207`)\n\nBlocked by: None (no hard PA4 dependency).\n\nSuggested branch: `pa4/non-functional-testing`\n\n### Checklist\n- [ ] 2.3: Define functional, non-functional and regression testing approaches; reference NFR-01–NFR-05.\n- [ ] NFR-01: Plan k6 search/filter test with 100 virtual users for 5 minutes; P95 <= 2 seconds.\n- [ ] NFR-02: Plan API contact privacy and HTTP-to-HTTPS verification, including unauthorized and unapproved Claim users.\n- [ ] NFR-03: Plan first-time usability test with 5 students; at least 4 finish creating a post within 3 minutes.\n- [ ] NFR-04: Plan Chrome/Firefox/Safari compatibility and responsive checks from 360 to 1920 px.\n- [ ] NFR-05: Plan uptime monitoring every 5 minutes in Weeks 10–11, target >= 99%.\n- [ ] 4.1: Add NFR test entries with priorities and automation feasibility; 4.2: specify about 5 important cases (split into additional list entries as needed).\n\n### Handoff\nCoordinate tools and environment with Dev/Tester; reuse PA2 NFRs and PA3 UI/architecture.\n\n### Done when\n- [ ] Assigned deliverables are committed to separate source files under `pa/PA4/` or `docs/test/` as appropriate.\n- [ ] Cross-checked against PA2/PA3 and the PA4 template.\n- [ ] Evidence is linked (commit, PR, meeting note or review).\n- [ ] Significant AI use and verification are recorded for Section 6.\n"
+    },
+    {
+      "number": 62,
+      "title": "PA4: Sections 2.2, 2.5, 3.1 and technical test cases",
+      "state": "closed",
+      "assignees": [
+        "ngia280206"
+      ],
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/issues/62",
+      "body": "<!-- LOSTANDFOUND-PA4-P4-03 -->\n### Assignment\n2.2, 2.5, 3.1 and technical contributions to 4.1–4.2 | Owner: Developer (`ngia280206`)\n\nBlocked by: None (no hard PA4 dependency).\n\nSuggested branch: `pa4/technical-test-design`\n\n### Checklist\n- [ ] 2.2: Define unit, integration, system and acceptance levels, approaches, tools and responsible roles.\n- [ ] 2.5: Define hardware, OS, browsers/devices, staging database, test accounts and seeded test data.\n- [ ] Align test environment and fixtures with PA3 architecture and database design; use synthetic data.\n- [ ] 3.1: Document valid/invalid equivalence partitions and boundary values for key inputs.\n- [ ] Cover required fields, school email, contact information, image count/size/format, date filters and distinct reporter thresholds.\n- [ ] 4.1: Add validation, API/database, authorization and state-transition test entries.\n- [ ] 4.2: Specify about 5 important technical cases; identify automation feasibility and verify expected database/state behavior.\n\n### Handoff\nStart immediately; obtain BA confirmation of the minimum image count and other unresolved rules before finalizing affected tests (soft dependency on P4-02).\n\n### Done when\n- [ ] Assigned deliverables are committed to separate source files under `pa/PA4/` or `docs/test/` as appropriate.\n- [ ] Cross-checked against PA2/PA3 and the PA4 template.\n- [ ] Evidence is linked (commit, PR, meeting note or review).\n- [ ] Significant AI use and verification are recorded for Section 6.\n"
+    },
+    {
+      "number": 61,
+      "title": "PA4: Sections 2.1, 3.2 and functional test cases",
+      "state": "closed",
+      "assignees": [
+        "Woawynk"
+      ],
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/issues/61",
+      "body": "<!-- LOSTANDFOUND-PA4-P4-02 -->\n### Assignment\n2.1, 3.2 and functional contributions to 4.1–4.2 | Owner: Business Analyst (`Woawynk`)\n\nBlocked by: None (no hard PA4 dependency).\n\nSuggested branch: `pa4/functional-test-design`\n\n### Checklist\n- [ ] 2.1: Define testing objectives, in-scope and out-of-scope features with reasons.\n- [ ] Reconcile PA2 acceptance criteria with PA3 Section 8; confirm the unresolved minimum image count with the team.\n- [ ] 3.2: Build decision tables for school email eligibility, roles, Claim evidence/approval and post moderation.\n- [ ] Map every feasible decision-table rule to at least one test case.\n- [ ] 4.1: Draft functional test entries covering FR-01–FR-08; explicitly scope FR-09–FR-11.\n- [ ] 4.2: Specify about 8 important functional cases covering normal, alternative and exceptional flows; include FR/UC/BR/AC references.\n\n### Handoff\nShare confirmed business rules with Dev and Tester early; do not wait for the full branch to merge.\n\n### Done when\n- [ ] Assigned deliverables are committed to separate source files under `pa/PA4/` or `docs/test/` as appropriate.\n- [ ] Cross-checked against PA2/PA3 and the PA4 template.\n- [ ] Evidence is linked (commit, PR, meeting note or review).\n- [ ] Significant AI use and verification are recorded for Section 6.\n"
+    },
+    {
+      "number": 60,
+      "title": "PA4: Planning, task assignment and Section 2.8",
+      "state": "closed",
+      "assignees": [
+        "YongQi241"
+      ],
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/issues/60",
+      "body": "<!-- LOSTANDFOUND-PA4-P4-01 -->\n### Assignment\n2.8 and PA4 planning | Owner: Lead / PM (`YongQi241`)\n\nBlocked by: None (no hard PA4 dependency).\n\nSuggested branch: `pa4/planning-schedule`\n\n### Checklist\n- [ ] Confirm the PA2 SRS and PA3 requirements baseline; agree the PA4 scope and task ownership.\n- [ ] Agree test case IDs, separate source files, PR targets and review handoffs.\n- [ ] 2.8: Document the testing lifecycle by milestone/trigger, responsible roles, frequency and tools.\n- [ ] Schedule unit tests per implemented module, integration tests per completed interface, system/NFR tests after staging deployment, retesting after fixes and acceptance before submission.\n- [ ] Include Weeks 10–11 availability monitoring from NFR-05; confirm actual course dates rather than inventing dates or continuous effort.\n- [ ] Confirm tools with Dev and Tester; distinguish PA4 test design from PA5 execution.\n\n### Handoff\nShare conventions early; independent drafts can start immediately.\n\n### Done when\n- [ ] Assigned deliverables are committed to separate source files under `pa/PA4/` or `docs/test/` as appropriate.\n- [ ] Cross-checked against PA2/PA3 and the PA4 template.\n- [ ] Evidence is linked (commit, PR, meeting note or review).\n- [ ] Significant AI use and verification are recorded for Section 6.\n"
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 85,
+      "title": "fix some",
+      "author": "Oken283",
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/pull/85",
+      "merged_at": "2026-12-05T01:15:58Z",
+      "merge_commit_sha": "c2a898688f6dd7e48aa8592f16eb94c6f48e7a4f"
+    },
+    {
+      "number": 84,
+      "title": "docs(pa4): complete section 04, 05",
+      "author": "Oken283",
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/pull/84",
+      "merged_at": "2026-12-03T08:06:45Z",
+      "merge_commit_sha": "9e5399a4468e16f092efa1b1de49f18ba6cbcbe7"
+    },
+    {
+      "number": 73,
+      "title": "Pa4/technical test design",
+      "author": "ngia280206",
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/pull/73",
+      "merged_at": "2026-12-02T07:42:15Z",
+      "merge_commit_sha": "6bba5a4589afb7ad199a00dc66f0af21574d3157"
+    },
+    {
+      "number": 72,
+      "title": "docs(pa4): clarify inclusive local date filtering",
+      "author": "Woawynk",
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/pull/72",
+      "merged_at": "2026-12-01T11:28:21Z",
+      "merge_commit_sha": "b28ac8f65f3a7adddf31e9dc544bd64c056cebf0"
+    },
+    {
+      "number": 71,
+      "title": "Pa4/technical test design",
+      "author": "ngia280206",
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/pull/71",
+      "merged_at": null,
+      "merge_commit_sha": "0975b93062b0156291aa4f4ccecbbc5ec22d845a"
+    },
+    {
+      "number": 70,
+      "title": "Pa4/functional test design",
+      "author": "Woawynk",
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/pull/70",
+      "merged_at": "2026-12-01T10:01:22Z",
+      "merge_commit_sha": "b120ee90ec3811b6ad1ffae8ef2477a5001268dd"
+    },
+    {
+      "number": 69,
+      "title": "docs(pa4): add test types and non-functional test cases",
+      "author": "anhta-0207",
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/pull/69",
+      "merged_at": "2026-11-30T13:26:53Z",
+      "merge_commit_sha": "1fb9adb0e8a65e304c94492a9c0ecde75675a70e"
+    },
+    {
+      "number": 68,
+      "title": "docs (pa04): complete section 2.4, 2.6, 2.7, 2.9",
+      "author": "Oken283",
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/pull/68",
+      "merged_at": "2026-11-29T01:17:02Z",
+      "merge_commit_sha": "db1e01f3f7fb2f421d3b5f4a008ff347f1fb07c4"
+    },
+    {
+      "number": 67,
+      "title": "doc/Create and update PA4 latex, section 2.8",
+      "author": "YongQi241",
+      "url": "https://github.com/YongQi241/LOSTANDFOUND/pull/67",
+      "merged_at": "2026-11-26T14:46:30Z",
+      "merge_commit_sha": "3826535b8c302863d0fb48bcd987badea47c527f"
+    }
+  ],
+  "contribution_percentages": {
+    "basis": "User explicitly confirmed equal PA4 contributions in this session on 2026-12-05; not calculated from commit counts.",
+    "members": [
+      {
+        "id": "24127434",
+        "name": "Đỗ Vĩnh Kỳ",
+        "percent": 20
+      },
+      {
+        "id": "24127374",
+        "name": "Huỳnh Thái Hòa",
+        "percent": 20
+      },
+      {
+        "id": "24127117",
+        "name": "Nguyễn Anh Tá",
+        "percent": 20
+      },
+      {
+        "id": "24127357",
+        "name": "Nguyễn Gia",
+        "percent": 20
+      },
+      {
+        "id": "24127490",
+        "name": "Trần Thiên Phú",
+        "percent": 20
+      }
+    ]
+  },
+  "execution_results": "Not recorded in PA4; actual results belong to PA5."
+}
