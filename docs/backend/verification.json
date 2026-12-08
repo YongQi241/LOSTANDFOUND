@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-09",
+  "command": "npm run build; npm run lint:report; npm run test:unit; npm run test:integration (PostgreSQL 16)",
+  "versions": {
+    "node": "v24.18.1",
+    "eslint": "10.16.0",
+    "jest": "30.5.2"
+  },
+  "lint": {
+    "files": 39,
+    "errors": 0,
+    "warnings": 0
+  },
+  "unit": {
+    "total": 153,
+    "passed": 153,
+    "failed": 0
+  },
+  "integration": {
+    "total": 26,
+    "passed": 26,
+    "skipped": 0,
+    "failed": 0
+  },
+  "businessCoverage": {
+    "statements": {
+      "total": 505,
+      "covered": 505,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 247,
+      "covered": 245,
+      "skipped": 0,
+      "pct": 99.19
+    },
+    "functions": {
+      "total": 82,
+      "covered": 81,
+      "skipped": 0,
+      "pct": 98.78
+    },
+    "lines": {
+      "total": 505,
+      "covered": 505,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

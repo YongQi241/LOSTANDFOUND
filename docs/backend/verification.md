@@ -1,0 +1,59 @@
+# Backend verification — issue #76
+
+Local verification date: 2026-12-09 (Asia/Ho_Chi_Minh).
+Exact metrics/tool versions: [verification.json](verification.json).
+
+| Check | Actual result |
+| --- | --- |
+| Build (`npm run build`) | Passed, executable `dist/server.js` |
+| ESLint (`npm run lint:report`) | 39 files; 0 errors, 0 warnings |
+| Business-layer unit tests | 153 passed / 153; 4 suites |
+| Statement coverage (Jest/V8, services only) | 505/505, 100% |
+| Branch coverage (Jest/V8, services only) | 245/247, 99.19% |
+| PostgreSQL 16 SQL/API/concurrency tests | 26 passed / 26; no skips |
+| PGlite fallback before final Auth adjustment | 21 passed; 4 parallel-session tests intentionally skipped |
+| Full dependency audit after patched overrides | 0 vulnerabilities |
+| Supabase migrations 001–005 | Applied successfully |
+| Restricted DB runtime pools | API/Auth/catalogue connected; elevated/private-contact/audit-write checks passed |
+| Development catalogue | 5 categories, 1 synthetic campus, 2 initial BA example school domains |
+| Storage setup | `post-images` and `claim-evidence`, private, JPG/PNG, max 5 MiB |
+| Built API with live Supabase DB | `/health`, `/ready`, `/categories`, `/campuses` returned 200 |
+
+## Evidence
+
+- Local raw results (ignored): `artifacts/eslint.json`, `artifacts/unit-results.json`,
+  `artifacts/integration-results.json`, `coverage/unit/` (HTML/LCOV/summary).
+- Report screenshots: `pa/PA5/src_latex/assets/evidence/backend-eslint.png` and
+  `backend-coverage.png` capture the actual local JSON/HTML reports.
+- Workflow: [backend-ci.yml](../../.github/workflows/backend-ci.yml). A successful
+  PR run/artifact link will be recorded here after the remote execution finishes.
+
+## Important fixes and test scope
+
+- PA3's all-post minimum image rule was replaced by BA's LOST 0 / FOUND 1 rule.
+  BA's accepted-Claim contact rule also removes the older owner-only early bypass.
+- Changed campus/category selections are validated; gallery replacement remains
+  transactional and old-object cleanup survives a process crash through task records.
+- Failed login counters commit even when the HTTP operation returns an error.
+  Five failures lock login for 15 minutes; expiry and success reset the count.
+- Logout/ban checks current DB state despite valid older JWTs. A provider email
+  change cannot silently retain a different registered school identity.
+  A trusted Auth trigger synchronizes confirmation/email changes into DB eligibility,
+  so other parties cannot read stale accepted-claim contacts after that change.
+- Registration commits an unverified profile before email delivery; SMTP failure
+  retains it for resend. School decisions likewise survive SMTP failure.
+- Real PostgreSQL tests confirm one ACCEPT under races, one duplicate PENDING,
+  one moderation threshold event and safe ban/acceptance races.
+- The initial local run needed explicit async setup timeouts. Privilege probes
+  were corrected to use catalog OIDs because API users cannot resolve the private
+  schema. The isolated database remains protected from test resets by its name guard.
+- Patched transitive glob/minimatch overrides remove dev-tool audit findings;
+  the final build, lint, unit and PostgreSQL suites were rerun.
+
+Auth, Storage and mail have controlled adapters in isolated API tests. Live
+credentials/connections and runtime privileges were checked separately. No real
+signup confirmation email, inbox receipt, SMTP delivery, browser workflow,
+frontend integration or acceptance completion is claimed. Those require the
+remaining SMTP/dashboard configuration and assigned team execution. FR-09 remains
+off pending group selection. API/fixtures are ready in [api.md](api.md); AI usage
+and verification are recorded in [ai-usage.md](ai-usage.md).

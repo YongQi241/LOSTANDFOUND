@@ -1,0 +1,30 @@
+Jest executes business-layer unit tests with dependency-injected repositories and
+provider adapters. Coverage is restricted to \texttt{src/backend/services/},
+including input validation, Auth/session policy, posts, Claims, contact orchestration,
+moderation, catalogue, media, retries and optional notifications. Generated code,
+HTTP transport and provider SDK internals are not included in this denominator.
+The enforced minimum is 85\% statements and 75\% branches.
+
+The final count and percentages below are generated from actual Jest/V8 reports,
+not estimates. Full counts and coverage denominators are retained in
+\texttt{docs/backend/verification.json}; CI includes the machine-readable test
+results, LCOV and HTML report in \texttt{backend-verification}.
+\input{sections/backend-test-metrics.tex}
+
+Tests cover image count/format/size, exact approved domains, 5-failure/15-minute
+login locking, registration retention on SMTP failure, session revocation,
+write ownership, incident-date bounds, proof/contact authorization and sanitized
+retry failures. Separate SQL/API integration tests apply actual migrations and
+permission groups. Real PostgreSQL tests also exercise concurrent acceptance,
+duplicate pending Claims, three reporters and account-ban races (TC-DEV-14/15).
+
+\begin{center}
+\includegraphics[width=\linewidth]{assets/evidence/backend-coverage.png}
+\end{center}
+\noindent\textit{Actual Jest HTML coverage report for the business-logic layer.}
+
+High unit coverage does not establish real inbox delivery, provider outage behavior,
+browser correctness or acceptance completion. Auth/Storage/mail are controlled
+adapters in isolated tests; live Supabase connections/privileges and catalogue reads
+are checked separately. Real SMTP and inbox-based confirmation remain environment
+validation items while credentials/dashboard settings are incomplete.

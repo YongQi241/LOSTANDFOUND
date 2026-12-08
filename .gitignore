@@ -160,3 +160,7 @@ vite.config.ts.timestamp-*
 *.synctex
 docs/Checklist.md
 docs/pa4-quyet-dinh-anh-bai-dang.md
+
+# Generated backend verification; CI publishes these as artifacts.
+artifacts/*.json
+artifacts/*.html

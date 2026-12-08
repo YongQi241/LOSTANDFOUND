@@ -1,0 +1,14 @@
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/pa5/backend-implementation/.github/workflows/backend-ci.yml}{.github/workflows/backend-ci.yml}
+defines the \texttt{Backend CI} workflow for pull requests to main and pushes
+to main/\texttt{pa5/**}. It installs the locked dependencies on Node.js 24,
+builds the executable API with esbuild, runs ESLint with zero warnings,
+runs Jest business-layer unit tests with enforced statement/branch thresholds,
+and runs SQL/API/concurrency tests against an isolated PostgreSQL 16 service.
+It does not require Supabase secrets or access the project's live database.
+
+The final step uploads \texttt{backend-verification} even when an earlier check
+fails: ESLint JSON, Jest unit/integration JSON and HTML/LCOV coverage. The PostgreSQL
+fixture refuses database names other than \texttt{lostandfound\_test}. The job has
+read-only repository permissions and a 15-minute timeout. A successful PR run and
+artifact link are recorded in \texttt{docs/backend/verification.md}; a configured
+workflow alone is not counted as a successful execution.

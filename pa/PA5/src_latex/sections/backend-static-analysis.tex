@@ -1,0 +1,21 @@
+ESLint checks backend, scripts and tests with the shared flat configuration
+\texttt{eslint.config.js}; recommended rules, unused-variable checking,
+strict equality and prohibition of \texttt{var} are enabled. The command
+\texttt{npm run lint:report} fails on any warning and produces
+\texttt{artifacts/eslint.json}. The latest verified run has zero errors
+and zero warnings. CI uploads the complete JSON as part of the
+\texttt{backend-verification} artifact.
+
+No source-level ESLint finding was outstanding in that run. Verification fixes
+included the initial missing-test-directory invocation, explicit test hook timeouts,
+schema-OID privilege introspection for isolated runtime users, and assertions for
+SMTP failure/email identity changes. These are recorded as implementation/test
+corrections, not invented lint findings. Dependency review also replaced vulnerable
+test-tool transitive glob/minimatch versions; the final npm audit reports zero
+vulnerabilities. Actual counts/tool versions are preserved in
+\texttt{docs/backend/verification.json}.
+
+\begin{center}
+\includegraphics[width=.90\linewidth]{assets/evidence/backend-eslint.png}
+\end{center}
+\noindent\textit{Actual local ESLint JSON result rendered for inspection.}
