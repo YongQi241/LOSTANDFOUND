@@ -25,8 +25,17 @@ Exact metrics/tool versions: [verification.json](verification.json).
   `artifacts/integration-results.json`, `coverage/unit/` (HTML/LCOV/summary).
 - Report screenshots: `pa/PA5/src_latex/assets/evidence/backend-eslint.png` and
   `backend-coverage.png` capture the actual local JSON/HTML reports.
-- Workflow: [backend-ci.yml](../../.github/workflows/backend-ci.yml). A successful
-  PR run/artifact link will be recorded here after the remote execution finishes.
+- Workflow: [backend-ci.yml](../../.github/workflows/backend-ci.yml).
+- [Draft PR #87](https://github.com/YongQi241/LOSTANDFOUND/pull/87), implementation
+  commit `20d25cd9385f04c52dab6b140365156d3276408d`.
+- [Successful pull_request run 48124312393](https://github.com/YongQi241/LOSTANDFOUND/actions/runs/48124312393)
+  executed build, lint, unit coverage and PostgreSQL tests, and uploaded
+  `backend-verification`. This is an actual PR run, not the separate push event.
+- [Verification artifact](https://github.com/YongQi241/LOSTANDFOUND/actions/runs/48124312393/artifacts/16195344134)
+  was downloaded and checked: 153 unit tests, 26 PostgreSQL tests, zero lint
+  errors, 100% statements and 99.19% branches. [ci-run.json](ci-run.json)
+  preserves actual run/job/step metadata. `backend-ci.png` in the report captures
+  a rendering of that metadata and downloaded results.
 
 ## Important fixes and test scope
 

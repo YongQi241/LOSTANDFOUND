@@ -12,3 +12,15 @@ fixture refuses database names other than \texttt{lostandfound\_test}. The job h
 read-only repository permissions and a 15-minute timeout. A successful PR run and
 artifact link are recorded in \texttt{docs/backend/verification.md}; a configured
 workflow alone is not counted as a successful execution.
+
+\textbf{Executed PR evidence.}
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR \#87}, commit
+\texttt{20d25cd}, completed
+\href{https://github.com/YongQi241/LOSTANDFOUND/actions/runs/48124312393}{pull\_request run 48124312393}
+with conclusion \textbf{success}. Build, lint, unit coverage, PostgreSQL integration
+and artifact upload all passed. The separate push-event run is not used as a
+substitute for this PR execution.
+\begin{center}
+\includegraphics[width=.90\linewidth]{assets/evidence/backend-ci.png}
+\end{center}
+\noindent\textit{Actual GitHub Actions PR-run metadata rendered for inspection.}

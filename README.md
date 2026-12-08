@@ -108,6 +108,9 @@ $env:TEST_DATABASE_URL='postgres://postgres:local-pa5-test-only@127.0.0.1:55432/
 npm.cmd run test:integration -- --json --outputFile=artifacts/integration-results.json
 ```
 
+If the named test container already exists, use `docker start lostandfound-pa5-test`
+instead of creating it again.
+
 **Tests reset only the dedicated database named `lostandfound_test`.** Never point
 them at the Supabase development/project database. Fixtures contain synthetic users,
 known roles and tiny generated images. Their UUIDs/passwordless identities exist
