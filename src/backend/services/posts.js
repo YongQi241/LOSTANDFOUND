@@ -1,0 +1,75 @@
+import { randomUUID } from 'node:crypto';
+import { actorRequired, id, pageInput, searchInput, validatePost } from './validation.js';
+import { ensure, missing } from '../shared/errors.js';
+import { postDto } from '../repositories/repository.js';
+
+export class PostService {
+  constructor(db, media) { Object.assign(this, { db, media }); }
+  list(raw) { const input = searchInput(raw); return this.db.transaction('api', r => r.listPosts(input), { readOnly: true }); }
+  mine(actor, raw) {
+    const page = pageInput.strict().parse(raw);
+    return this.db.transaction('api', async r => { actorRequired(await r.actor(actor.user_id)); return r.mine(actor.user_id, page); }, { readOnly: true });
+  }
+  async read(actor, postId, managed = false) {
+    id.parse(postId);
+    const result = await this.db.transaction('api', async r => {
+      let post;
+      if (managed) {
+        actorRequired(await r.actor(actor.user_id));
+        post = missing(await r.post(postId));
+        ensure(post.owner_id === actor.user_id, 403, 'OWNER_REQUIRED');
+      } else post = missing(await r.publicPost(postId));
+      return { ...postDto(post), images: await r.images(postId) };
+    }, { readOnly: true });
+    result.images = await Promise.all(result.images.map(async image => ({
+      image_id: image.image_id, position: image.position, mime_type: image.mime_type,
+      ...await this.media.signedUrl('post-images', image.object_key),
+    })));
+    return result;
+  }
+  async create(actor, raw, files = []) {
+    const input = validatePost(raw, files);
+    const images = await this.media.upload('post-images', actor.user_id, files);
+    try {
+      return await this.db.transaction('api', async r => {
+        actorRequired(await r.actor(actor.user_id, true));
+        const postId = randomUUID();
+        await r.insertPost(postId, actor.user_id, input);
+        await r.replaceImages(postId, images);
+        return postDto(await r.post(postId));
+      });
+    } catch (error) { await this.media.cleanup('post-images', images); throw error; }
+  }
+  async update(actor, postId, raw, files = []) {
+    id.parse(postId);
+    const input = validatePost(raw, files);
+    const images = await this.media.upload('post-images', actor.user_id, files);
+    let oldImages;
+    let result;
+    try {
+      result = await this.db.transaction('api', async r => {
+        actorRequired(await r.actor(actor.user_id, true));
+        const post = missing(await r.post(postId, true));
+        ensure(post.owner_id === actor.user_id, 403, 'OWNER_REQUIRED');
+        ensure(post.status === 'ACTIVE', 409, 'POST_NOT_ACTIVE');
+        ensure(post.post_type === input.post_type, 422, 'POST_TYPE_IMMUTABLE');
+        oldImages = await r.images(postId);
+        await r.updatePost(postId, actor.user_id, input);
+        await r.replaceImages(postId, images);
+        // Record old-object cleanup in the same commit, so a crash cannot lose it.
+        for (const image of oldImages) await r.cleanupTask('post-images', image.object_key);
+        return postDto(await r.post(postId));
+      });
+    } catch (error) { await this.media.cleanup('post-images', images); throw error; }
+    return result;
+  }
+  async finish(actor, postId, action) {
+    id.parse(postId);
+    ensure(['RESOLVE', 'DELETE'].includes(action), 422, 'INVALID_ACTION');
+    return this.db.transaction('api', async r => {
+      actorRequired(await r.actor(actor.user_id));
+      await r.finishPost(actor.user_id, postId, action);
+      return postDto(await r.post(postId));
+    });
+  }
+}

@@ -1,0 +1,196 @@
+import { beforeAll, afterAll, describe, test, expect } from '@jest/globals';
+import request from 'supertest';
+import sharp from 'sharp';
+import { fixture } from '../helpers/database.js';
+import { lostInput } from '../helpers/unit.js';
+
+let f, png;
+beforeAll(async () => {
+  f = await fixture();
+  png = await sharp({ create: { width: 3, height: 3, channels: 3, background: '#fff' } }).png().toBuffer();
+}, 90000);
+afterAll(async () => { if (f) await f.close(); }, 30000);
+const as = (method, path, user = 'owner') => request(f.app)[method](path).auth(f.token(user), { type: 'bearer' });
+async function post(type = 'LOST') {
+  let req = as('post', '/posts').field('payload', JSON.stringify({ ...lostInput(), post_type: type,
+    ...(type === 'FOUND' ? { verification_question: 'Describe the lining' } : {}) }));
+  if (type === 'FOUND') req = req.attach('images', png, 'item.png');
+  const response = await req;
+  expect(response.status).toBe(201);
+  return response.body.data.post_id;
+}
+async function claim(postId, user = 'claimant', payload = { claim_message: 'Found at library' }) {
+  const response = await as('post', '/posts/' + postId + '/claims', user).send(payload);
+  expect(response.status).toBe(201);
+  return response.body.data.claim_id;
+}
+describe('Real SQL + Express API with deterministic Auth/Storage doubles', () => {
+  test('health and DB readiness', async () => {
+    expect((await request(f.app).get('/health')).status).toBe(200);
+    expect((await request(f.app).get('/ready')).status).toBe(200);
+  });
+  test('TC-DEV-04 LOST zero images commits; FOUND zero images does not save', async () => {
+    const id = await post(); expect((await request(f.app).get('/posts/' + id)).status).toBe(200);
+    const before = (await f.query('SELECT count(*)::int AS n FROM app.posts')).rows[0].n;
+    expect((await as('post', '/posts').send({ ...lostInput(), post_type: 'FOUND', verification_question: 'Question' })).status).toBe(422);
+    expect((await f.query('SELECT count(*)::int AS n FROM app.posts')).rows[0].n).toBe(before);
+  });
+  test('FOUND one PNG succeeds and raw object keys stay private', async () => {
+    const id = await post('FOUND'); const result = await request(f.app).get('/posts/' + id);
+    expect(result.body.data.images).toHaveLength(1);
+    expect(result.body.data.images[0]).not.toHaveProperty('object_key');
+  });
+  test('TC-DEV-05 forged MIME rejected and uploads not persisted', async () => {
+    const before = f.storageObjects.size;
+    const response = await as('post', '/posts').field('payload', JSON.stringify({ ...lostInput(), post_type: 'FOUND', verification_question: 'Question' })).attach('images', Buffer.from('fake jpeg'), { filename: 'fake.jpg', contentType: 'image/jpeg' });
+    expect(response.status).toBe(422); expect(f.storageObjects.size).toBe(before);
+  });
+  test('actual file size above 5 MiB rejected by transport', async () => {
+    const response = await as('post', '/posts').field('payload', JSON.stringify(lostInput())).attach('images', Buffer.alloc(5242881), 'large.png');
+    expect(response.status).toBe(413);
+  });
+  test('unverified/banned/no identity cannot publish and actor injection is rejected', async () => {
+    expect((await request(f.app).post('/posts').send(lostInput())).status).toBe(401);
+    for (const user of ['unverified', 'banned']) expect((await as('post', '/posts', user).send(lostInput())).status).toBe(403);
+    expect((await as('post', '/posts').send({ ...lostInput(), owner_id: f.ids.admin })).status).toBe(422);
+  });
+  test('TC-DEV-07 incident date whole ICT day, independent of creation time', async () => {
+    const start = await post();
+    const atEnd = await as('post', '/posts').send({ ...lostInput(), incident_at: '2026-11-10T23:59:59.999+07:00' });
+    const nextDay = await as('post', '/posts').send({ ...lostInput(), incident_at: '2026-11-11T00:00:00+07:00' });
+    const result = await request(f.app).get('/posts').query({ start_date: '2026-11-10', end_date: '2026-11-10' });
+    const ids = result.body.data.map(p => p.post_id);
+    expect(ids).toContain(start); expect(ids).toContain(atEnd.body.data.post_id); expect(ids).not.toContain(nextDay.body.data.post_id);
+    expect((await request(f.app).get('/posts').query({ start_date: '2026-11-11', end_date: '2026-11-10' })).status).toBe(422);
+  });
+  test('search composes keyword, campus, category and type filters', async () => {
+    const id = await post();
+    const result = await request(f.app).get('/posts').query({ q: 'Wallet', post_type: 'LOST', campus_id: lostInput().campus_id, category_id: lostInput().category_id });
+    expect(result.body.data.map(p => p.post_id)).toContain(id);
+    expect((await request(f.app).get('/posts').query({ q: "' OR 1=1 --" })).status).toBe(200);
+  });
+  test('TC-DEV-09 only owner can modify ACTIVE post; type cannot change', async () => {
+    const id = await post();
+    expect((await as('put', '/posts/' + id, 'claimant').send(lostInput())).status).toBe(403);
+    expect((await as('put', '/posts/' + id).send({ ...lostInput(), title: 'Updated wallet' })).status).toBe(200);
+    expect((await as('post', '/posts/' + id + '/resolve')).status).toBe(200);
+    expect((await as('put', '/posts/' + id).send(lostInput())).status).toBe(409);
+    expect((await as('delete', '/posts/' + id)).status).toBe(409);
+  });
+  test('TC-DEV-13 acceptance resolves post, rejects others, protects contacts for accepted parties only', async () => {
+    const id = await post();
+    for (const user of ['owner', 'claimant', 'admin']) expect((await as('get', '/posts/' + id + '/contact', user)).status).toBe(403);
+    const a = await claim(id), b = await claim(id, 'second');
+    expect((await as('post', '/claims/' + a + '/decision', 'admin').send({ action: 'ACCEPT' })).status).toBe(403);
+    expect((await as('post', '/claims/' + a + '/decision').send({ action: 'ACCEPT' })).status).toBe(200);
+    const rows = (await f.query('SELECT claim_id,status FROM app.claims WHERE post_id=$1', [id])).rows;
+    expect(rows.find(c => c.claim_id === a).status).toBe('ACCEPTED'); expect(rows.find(c => c.claim_id === b).status).toBe('REJECTED');
+    expect((await request(f.app).get('/posts/' + id)).body.data.status).toBe('RESOLVED');
+    for (const user of ['owner', 'claimant']) {
+      const contact = await as('get', '/posts/' + id + '/contact', user);
+      expect(contact.status).toBe(200); expect(contact.headers['cache-control']).toBe('no-store');
+    }
+    for (const user of ['second', 'admin']) expect((await as('get', '/posts/' + id + '/contact', user)).status).toBe(403);
+    expect((await as('get', '/claims/' + a + '/contact')).body.data.contact_value).toBe('claimant@student.hcmus.edu.vn');
+    expect((await as('post', '/claims/' + a + '/decision').send({ action: 'ACCEPT' })).status).toBe(409);
+  });
+  test('Claim answer/evidence, self-claim, duplicate pending constraints', async () => {
+    const found = await post('FOUND');
+    expect((await as('post', '/posts/' + found + '/claims', 'claimant').send({})).status).toBe(422);
+    expect((await as('post', '/posts/' + found + '/claims').send({ security_answer: 'Self' })).status).toBe(422);
+    await claim(found, 'claimant', { security_answer: 'Blue' });
+    expect((await as('post', '/posts/' + found + '/claims', 'claimant').send({ security_answer: 'Blue' })).status).toBe(409);
+    expect((await as('put', '/posts/' + found).field('payload', JSON.stringify({ ...lostInput(), post_type: 'FOUND', verification_question: 'Changed question' })).attach('images', png, 'image.png')).status).toBe(422);
+  });
+  test('TC-DEV-15 three distinct reporters hide post; duplicate does not increment; KEEP restores ACTIVE', async () => {
+    const id = await post();
+    for (const user of ['reporter1', 'reporter2']) expect((await as('post', '/posts/' + id + '/reports', user).send({ reason: 'SPAM' })).status).toBe(201);
+    expect((await as('post', '/posts/' + id + '/reports', 'reporter1').send({ reason: 'SPAM' })).status).toBe(409);
+    expect((await request(f.app).get('/posts/' + id)).status).toBe(200);
+    expect((await as('post', '/posts/' + id + '/reports', 'reporter3').send({ reason: 'SPAM' })).status).toBe(201);
+    expect((await request(f.app).get('/posts/' + id)).status).toBe(404);
+    expect((await as('get', '/admin/moderation', 'claimant')).status).toBe(403);
+    const review = await as('post', '/admin/moderation/' + id + '/decision', 'admin').send({ action: 'KEEP' });
+    expect(review.status).toBe(200); expect((await request(f.app).get('/posts/' + id)).body.data.status).toBe('ACTIVE');
+    expect((await f.query("SELECT count(*)::int AS n FROM app.reports WHERE post_id=$1 AND status='PENDING'", [id])).rows[0].n).toBe(0);
+  });
+  test('REMOVE requires reason, cancels pending claims and keeps audit', async () => {
+    const id = await post(), c = await claim(id);
+    for (const user of ['reporter1', 'reporter2', 'reporter3']) await as('post', '/posts/' + id + '/reports', user).send({ reason: 'FALSE_INFO' });
+    expect((await as('post', '/admin/moderation/' + id + '/decision', 'admin').send({ action: 'REMOVE' })).status).toBe(422);
+    expect((await as('post', '/admin/moderation/' + id + '/decision', 'admin').send({ action: 'REMOVE', reason: 'Synthetic removal' })).status).toBe(200);
+    expect((await f.query('SELECT status FROM app.claims WHERE claim_id=$1', [c])).rows[0].status).toBe('CANCELLED');
+    expect((await as('get', '/me/posts/' + id)).body.data.status).toBe('CLOSED');
+    expect((await request(f.app).get('/posts/' + id)).status).toBe(404);
+  });
+  test('self-resolve does not unlock contact; owner delete cancels claims', async () => {
+    const id = await post(); await claim(id);
+    expect((await as('post', '/posts/' + id + '/resolve')).status).toBe(200);
+    expect((await as('get', '/posts/' + id + '/contact')).status).toBe(403);
+    const deleted = await post(), c = await claim(deleted);
+    expect((await as('delete', '/posts/' + deleted)).status).toBe(200);
+    expect((await f.query('SELECT status FROM app.claims WHERE claim_id=$1', [c])).rows[0].status).toBe('CANCELLED');
+  });
+  test('contact and evidence absent from public/ordinary claim DTOs', async () => {
+    const id = await post(); await claim(id);
+    for (const response of [await request(f.app).get('/posts'), await request(f.app).get('/posts/' + id), await as('get', '/posts/' + id + '/claims')]) {
+      expect(JSON.stringify(response.body)).not.toMatch(/contact_value|university_email|phone_number|proof_object_key|private_identifier|storage_location|0901234567/);
+    }
+  });
+  test('evidence private to owner/claimant, no admin bypass', async () => {
+    const id = await post();
+    const result = await as('post', '/posts/' + id + '/claims', 'claimant').field('payload', '{}').attach('evidence', png, 'proof.png');
+    expect(result.status).toBe(201); const claimId = result.body.data.claim_id;
+    expect((await as('get', '/claims/' + claimId + '/evidence')).status).toBe(200);
+    expect((await as('get', '/claims/' + claimId + '/evidence', 'claimant')).status).toBe(200);
+    expect((await as('get', '/claims/' + claimId + '/evidence', 'admin')).status).toBe(403);
+  });
+  test('category administration hides choices while preserving old posts', async () => {
+    const created = await as('post', '/admin/categories', 'admin').send({ name: 'Synthetic case' });
+    expect(created.status).toBe(201);
+    const id = created.body.data.category_id;
+    expect((await as('put', '/admin/categories/' + id, 'admin').send({ name: 'Synthetic case', is_active: false })).status).toBe(200);
+    expect((await request(f.app).get('/categories')).body.data.map(c => c.category_id)).not.toContain(id);
+    expect((await as('post', '/posts').send({ ...lostInput(), category_id: id })).status).toBe(422);
+    expect((await as('post', '/admin/categories', 'admin').send({ name: 'synthetic CASE' })).status).toBe(409);
+  });
+  test('school request approval enables exact domain; failed email preserves decision and retry', async () => {
+    const input = { university_name: 'Synthetic School', email_domain: 'synthetic.edu.vn', contact_name: 'Synthetic Rep', contact_email: 'rep@example.com', campuses: [{ name: 'Main', address: 'Synthetic address' }] };
+    const pending = await request(f.app).post('/school-requests').send(input); expect(pending.status).toBe(201);
+    expect((await request(f.app).post('/school-requests').send(input)).status).toBe(409);
+    expect((await as('post', '/admin/school-requests/' + pending.body.data.request_id + '/decision', 'admin').send({ action: 'APPROVE', code: 'SYNTHETIC' })).body.data.email_status).toBe('FAILED');
+    expect((await request(f.app).get('/school-domains')).body.data.map(d => d.domain)).toContain('synthetic.edu.vn');
+    expect((await request(f.app).post('/school-requests').send(input)).status).toBe(409);
+    expect((await as('get', '/admin/integration-tasks', 'admin')).body.data.some(t => t.kind === 'SCHOOL_DECISION_EMAIL' && t.status === 'FAILED')).toBe(true);
+  });
+  test('runtime permissions block private contacts, audit mutation and browser roles', async () => {
+    await expect(f.db.transaction('api', r => r.rows('SELECT * FROM private.post_details'))).rejects.toHaveProperty('code', '42501');
+    await expect(f.db.transaction('auth', r => r.rows('SELECT phone_number FROM private.user_contacts'))).rejects.toHaveProperty('code', '42501');
+    await expect(f.db.transaction('catalog', r => r.rows('SELECT * FROM private.user_contacts'))).rejects.toHaveProperty('code', '42501');
+    await expect(f.db.transaction('api', r => r.rows("UPDATE app.moderation_actions SET reason='tamper'"))).rejects.toHaveProperty('code', '42501');
+    await f.exec('SET ROLE anon');
+    try { await expect(f.query('SELECT * FROM app.public_posts')).rejects.toHaveProperty('code', '42501'); }
+    finally { await f.exec('RESET ROLE'); }
+  });
+  test('ban takes effect for existing token and cancels claims; admins cannot be banned', async () => {
+    const id = await post(); const c = await claim(id, 'second');
+    expect((await as('post', '/admin/users/' + f.ids.second + '/ban', 'admin').send({ reason: 'Synthetic abuse' })).status).toBe(200);
+    expect((await as('get', '/auth/me', 'second')).status).toBe(403);
+    expect((await f.query('SELECT status FROM app.claims WHERE claim_id=$1', [c])).rows[0].status).toBe('CANCELLED');
+    expect((await as('post', '/admin/users/' + f.ids.admin + '/ban', 'admin').send({ reason: 'Not allowed' })).status).toBe(403);
+  });
+  test('trusted Auth email/confirmation changes immediately invalidate the DB school-identity replica', async () => {
+    await f.query('UPDATE auth.users SET email=$2,email_confirmed_at=now() WHERE id=$1', [f.ids.reporter1, 'personal@example.com']);
+    expect((await f.query('SELECT is_verified FROM app.users WHERE user_id=$1', [f.ids.reporter1])).rows[0].is_verified).toBe(false);
+    expect((await f.query('SELECT app.user_can_interact($1) AS eligible', [f.ids.reporter1])).rows[0].eligible).toBe(false);
+    await f.query('UPDATE auth.users SET email=$2,email_confirmed_at=now() WHERE id=$1', [f.ids.reporter1, 'reporter1@student.hcmus.edu.vn']);
+    expect((await f.query('SELECT is_verified FROM app.users WHERE user_id=$1', [f.ids.reporter1])).rows[0].is_verified).toBe(true);
+    await f.query('UPDATE auth.users SET email_confirmed_at=NULL WHERE id=$1', [f.ids.reporter1]);
+    expect((await f.query('SELECT is_verified FROM app.users WHERE user_id=$1', [f.ids.reporter1])).rows[0].is_verified).toBe(false);
+  });
+  test('invalid JSON/UUID errors are safe', async () => {
+    const invalid = await request(f.app).post('/auth/login').type('json').send('{invalid');
+    expect(invalid.status).toBe(400); expect(JSON.stringify(invalid.body)).not.toMatch(/stack|postgres|password/);
+    expect((await request(f.app).get('/posts/not-a-uuid')).status).toBe(422);
+  });
+});

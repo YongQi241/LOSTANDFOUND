@@ -1,0 +1,51 @@
+\noindent\textbf{Backend baseline and repository.}
+The Developer inspected commit \texttt{174e789} on
+the backend implementation branch on 9 December 2026. At that point
+\texttt{src/} contained only a placeholder; there was no executable API,
+root package manifest or application CI. The PA3 SQL directory was a design
+reference, not a deployed backend. The baseline is recorded in
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/pa5/backend-implementation/docs/backend/baseline.md}{docs/backend/baseline.md}.
+Implementation and review are tracked in
+\href{https://github.com/YongQi241/LOSTANDFOUND/issues/76}{issue \#76}.
+
+The backend is one Express 5 application using JavaScript modules on Node.js 24.
+The following source paths are relative to \texttt{src/backend/}.
+\begin{longtable}{|p{.27\linewidth}|p{.30\linewidth}|p{.34\linewidth}|}
+\hline\rowcolor{TableBlue}
+\tableheader{Source} & \tableheader{Responsibility} & \tableheader{PA3 mapping} \\ \hline\endhead
+\texttt{http/} & Routes, transport controllers, upload/authentication middleware & CMP-10; routes dispatch to functional modules. \\ \hline
+\texttt{services/auth.js} & Registration, confirmation, login lock, session checks & CMP-01, UC-01/02. \\ \hline
+\texttt{services/posts.js} & Post lifecycle, image orchestration, search/date filters & CMP-02/03, UC-03--06. \\ \hline
+\texttt{services/claims.js} and \texttt{contact.js} & Claims/evidence and protected contact reads & CMP-04/05, UC-07/08, BR-02. \\ \hline
+\texttt{services/moderation.js} and \texttt{catalog.js} & Reports, moderation, categories and school requests & CMP-06/07, UC-09--13. \\ \hline
+\texttt{repositories/} & Parameterized SQL, shared transactions and independent permission pools & CMP-11; PA3 schema/routines. \\ \hline
+\texttt{adapters/} and \texttt{services/integrations.js} & Supabase Auth/Storage, SMTP and explicit retries & CMP-12 external-service boundary. \\ \hline
+\texttt{services/notifications.js} & Recipient inbox, unread count and mark-read endpoints & CMP-08, FR-09 selected and enabled by default; CMP-09 OCR excluded. \\ \hline
+\end{longtable}
+
+\textbf{Database and rules.}
+\texttt{db/migrations/} freezes the PA3 schema/routines, then applies BA corrections:
+LOST permits 0--5 images, FOUND requires 1--5; contact opens only for both eligible
+parties after an accepted Claim. Acceptance resolves the post and rejects other
+pending claims atomically. Three distinct pending reporters hide a post; moderation
+records an append-only audit. Contact checks/read share a read-only REPEATABLE READ
+snapshot. API/Auth/catalogue use separate restricted PostgreSQL identities; startup
+rejects elevated identities. Supabase dev migrations, catalogue seed, private buckets
+and restricted connection checks were executed successfully.
+
+\textbf{Build, configuration and handoff.}
+The root \texttt{README.md} documents Node/npm, environment variables, verified TLS,
+migration/provision/seed commands, Supabase Auth settings, build/run and retry/recovery.
+Secrets remain in the ignored \texttt{.env}. The stable route/payload/error contract
+and synthetic fixture instructions are in \texttt{docs/backend/api.md}, available
+for Designer/Tester integration before UI completion. The frontend folder structure
+and browser/acceptance evidence remain with their assigned owners; no frontend
+completion or teammate review is inferred from backend tests.
+
+\textbf{Documented implementation choices.}
+\texttt{docs/backend/decisions.md} records BA precedence over older PA3 contact/image
+rules, private image buckets with 60-second signed URLs, Auth provider verification,
+the bounded account-locking exception for Auth calls, full PUT gallery replacement
+and consolidated decision endpoints. Scope includes FR-01--08 and the selected
+FR-09 notifications; OCR/AI matching is excluded. No release tag or deployed
+frontend is claimed here.
