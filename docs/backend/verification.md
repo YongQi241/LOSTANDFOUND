@@ -26,14 +26,14 @@ Exact metrics/tool versions: [verification.json](verification.json).
 - Report screenshots: `pa/PA5/src_latex/assets/evidence/backend-eslint.png` and
   `backend-coverage.png` capture the actual local JSON/HTML reports.
 - Workflow: [backend-ci.yml](../../.github/workflows/backend-ci.yml).
-- [Draft PR #87](https://github.com/YongQi241/LOSTANDFOUND/pull/87), implementation
-  commit `20d25cd9385f04c52dab6b140365156d3276408d`.
-- [Successful pull_request run 48124312393](https://github.com/YongQi241/LOSTANDFOUND/actions/runs/48124312393)
+- [Draft PR #87](https://github.com/YongQi241/LOSTANDFOUND/pull/87), FR-09 implementation
+  commit `8c2f9e847a1cefdee7c31a31a2b84b018d0fbbd5`.
+- [Successful pull_request run 48205861023](https://github.com/YongQi241/LOSTANDFOUND/actions/runs/48205861023)
   executed build, lint, unit coverage and PostgreSQL tests, and uploaded
   `backend-verification`. This is an actual PR run, not the separate push event.
-- [Verification artifact](https://github.com/YongQi241/LOSTANDFOUND/actions/runs/48124312393/artifacts/16195344134)
-  was downloaded and checked: 153 unit tests, 26 PostgreSQL tests, zero lint
-  errors, 100% statements and 99.19% branches. [ci-run.json](ci-run.json)
+- [Verification artifact](https://github.com/YongQi241/LOSTANDFOUND/actions/runs/48205861023/artifacts/16239610078)
+  was downloaded and checked: 161 unit tests, 38 PostgreSQL tests, zero lint
+  errors, 100% statements and 99.2% branches. [ci-run.json](ci-run.json)
   preserves actual run/job/step metadata. `backend-ci.png` in the report captures
   a rendering of that metadata and downloaded results.
 
@@ -45,8 +45,10 @@ The new PostgreSQL suite covers empty/authenticated inboxes, role/recipient isol
 Claim received/accepted/rejected/cancelled events, three-reporter/KEEP/REMOVE events,
 pagination, duplicate suppression and rollback when a notification insert fails.
 No migration is needed because the notification table/indexes/routines already exist.
-The original artifact linked above describes the initial backend snapshot; current
-local totals are in the table and `verification.json`.
+[FR-09 pull_request run 48205861023](https://github.com/YongQi241/LOSTANDFOUND/actions/runs/48205861023)
+passed for commit `8c2f9e8`: 161 unit tests, 38 PostgreSQL tests, zero lint errors,
+100% statements and 99.2% branches. Its downloaded artifact was checked and
+`ci-run.json`/the report's CI screenshot now describe this FR-09 run.
 
 - PA3's all-post minimum image rule was replaced by BA's LOST 0 / FOUND 1 rule.
   BA's accepted-Claim contact rule also removes the older owner-only early bypass.
