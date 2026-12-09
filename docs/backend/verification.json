@@ -7,43 +7,43 @@
     "jest": "30.5.2"
   },
   "lint": {
-    "files": 39,
+    "files": 41,
     "errors": 0,
     "warnings": 0
   },
   "unit": {
-    "total": 153,
-    "passed": 153,
+    "total": 161,
+    "passed": 161,
     "failed": 0
   },
   "integration": {
-    "total": 26,
-    "passed": 26,
+    "total": 38,
+    "passed": 38,
     "skipped": 0,
     "failed": 0
   },
   "businessCoverage": {
     "statements": {
-      "total": 505,
-      "covered": 505,
+      "total": 511,
+      "covered": 511,
       "skipped": 0,
       "pct": 100
     },
     "branches": {
-      "total": 247,
-      "covered": 245,
+      "total": 250,
+      "covered": 248,
       "skipped": 0,
-      "pct": 99.19
+      "pct": 99.2
     },
     "functions": {
-      "total": 82,
-      "covered": 81,
+      "total": 84,
+      "covered": 83,
       "skipped": 0,
-      "pct": 98.78
+      "pct": 98.8
     },
     "lines": {
-      "total": 505,
-      "covered": 505,
+      "total": 511,
+      "covered": 511,
       "skipped": 0,
       "pct": 100
     }

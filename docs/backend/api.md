@@ -59,7 +59,9 @@ Designer/Tester and is not marked done by this backend implementation.
 | `POST /admin/school-requests/:id/decision` | Admin | `{action:"APPROVE",code}` or `{action:"REJECT",reason}` → result/email status/task ID |
 | `GET /admin/integration-tasks` | Admin | Due/failed cleanup, ban and school-mail tasks; sanitized errors |
 | `POST /admin/integration-tasks/:id/retry` | Admin | Explicit retry; lease + one-minute failure backoff |
-| `GET /notifications`, `PATCH /notifications/:id/read` | Current recipient | Optional FR-09, available only with `ENABLE_NOTIFICATIONS=true` |
+| `GET /notifications` | Current recipient | FR-09 inbox, newest first, `page`/`limit`; enabled by default |
+| `GET /notifications/unread-count` | Current recipient | `{unread_count}` across the recipient's entire inbox |
+| `PATCH /notifications/:id/read` | Current recipient | `{notification_id,read_at}`; repeated reads preserve the original timestamp |
 
 ## Post input and images
 
@@ -145,5 +147,47 @@ Tests **do not** seed confirmed accounts in your live Supabase project.
 Designer: implement forms/error states against the stable routes above; choose
 frontend folder structure independently. Tester: use the same payloads, boundary
 values and account roles, then run real-inbox Auth, real Storage, browser and
-acceptance checks. Frontend/acceptance evidence and FR-09 selection remain team
-handoff items, not assumed completed here.
+acceptance checks. Frontend/acceptance evidence remains a team handoff item.
+FR-09 has been selected by the Developer/user and is enabled by default; see
+[FR-09 scope decision](fr09-decision.md).
+
+## FR-09 notifications (selected)
+
+The API returns only the authenticated recipient's notifications. A caller cannot
+select another recipient, and Admin has no inbox/read bypass. Unauthorized or
+missing notification IDs return 404 when marking read. Private responses use
+`Cache-Control: no-store`. Lists support the standard `page`/`limit`; unread count
+covers all pages. Marking a notification read does not delete it.
+
+```json
+{
+  "data": [{
+    "notification_id": "20000000-0000-4000-8000-000000000001",
+    "post_id": "20000000-0000-4000-8000-000000000002",
+    "claim_id": "20000000-0000-4000-8000-000000000003",
+    "event_type": "CLAIM_RECEIVED",
+    "message_code": "CLAIM_RECEIVED",
+    "read_at": null,
+    "created_at": "2026-12-09T00:00:00Z"
+  }]
+}
+```
+
+| Trigger | Recipient | Message code |
+| --- | --- | --- |
+| New pending Claim | Post owner | `CLAIM_RECEIVED` |
+| ACCEPT | Accepted claimant | `CLAIM_ACCEPTED` |
+| REJECT or auto-reject after another acceptance/self-resolve | Affected claimant | `CLAIM_REJECTED` |
+| Pending Claim cancelled by post deletion/removal or claimant ban | Affected claimant | `CLAIM_CANCELLED` |
+| Third distinct pending reporter | Post owner | `POST_REPORTED` |
+| Admin KEEP / REMOVE | Post owner | `POST_KEPT` / `POST_REMOVED` |
+
+Use `message_code` for localized text and `post_id`/`claim_id` for navigation;
+no phone/email, answers, proof keys or arbitrary message body are included.
+Owners can use `/me/posts/:id` for hidden/closed history. Notifications and the
+business mutation commit together; rejected/rolled-back operations produce no
+extra event. UI can fetch the list/count and mark read when opening an item;
+WebSockets/push/email notifications are not part of this implementation.
+Banned users receive 403 from protected APIs; stored `ACCOUNT_BANNED` audit events
+do not bypass that account restriction. `ENABLE_NOTIFICATIONS=false` remains
+an explicit operational rollback switch, not a pending scope decision.

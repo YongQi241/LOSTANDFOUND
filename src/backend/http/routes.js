@@ -4,7 +4,7 @@ import { rateLimit } from 'express-rate-limit';
 import { ensure } from '../shared/errors.js';
 import { respond, input, sessionDto, privateResponse } from './controllers.js';
 
-export function routes(services, { rateLimits = true, notifications = false } = {}) {
+export function routes(services, { rateLimits = true, notifications = true } = {}) {
   const router = Router();
   const { auth, posts, claims, contact, moderation, catalog, integrations } = services;
   const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5242880, files: 5, fieldSize: 65536, fields: 1, parts: 6 } });
@@ -65,6 +65,7 @@ export function routes(services, { rateLimits = true, notifications = false } = 
   router.post('/admin/integration-tasks/:id/retry', authenticated, respond(req => integrations.retry(req.actor, req.params.id)));
   if (notifications) {
     router.get('/notifications', authenticated, respond(req => services.notifications.list(req.actor, req.query)));
+    router.get('/notifications/unread-count', authenticated, respond(req => services.notifications.unreadCount(req.actor)));
     router.patch('/notifications/:id/read', authenticated, respond(req => services.notifications.read(req.actor, req.params.id)));
   }
   return router;

@@ -17,3 +17,8 @@ runtime schema introspection and isolated test setup.
 
 This record is ready for the owner of PA5 Section 7 to incorporate; that shared
 section and other members' assigned deliverables are not overwritten here.
+
+FR-09 follow-up: after explicit user scope confirmation, Codex enabled the feature,
+added unread-count access, recipient/transactional event tests and updated backend
+contracts/assigned report sections. Verification uses build, ESLint, unit coverage,
+isolated PostgreSQL API tests and PR CI; frontend work remains with its owner.

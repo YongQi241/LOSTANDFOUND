@@ -147,4 +147,5 @@ export class Repository {
   async notifications(actor, page) { return this.rows(`SELECT notification_id,post_id,claim_id,event_type,message_code,read_at,created_at
     FROM app.notifications WHERE recipient_id=$1 ORDER BY created_at DESC,notification_id DESC LIMIT $2 OFFSET $3`, [actor, page.limit, (page.page - 1) * page.limit]); }
   async readNotification(actor, id) { return this.one('UPDATE app.notifications SET read_at=coalesce(read_at,clock_timestamp()) WHERE recipient_id=$1 AND notification_id=$2 RETURNING notification_id,read_at', [actor, id]); }
+  async unreadNotifications(actor) { return this.one('SELECT count(*)::int AS unread_count FROM app.notifications WHERE recipient_id=$1 AND read_at IS NULL', [actor]); }
 }

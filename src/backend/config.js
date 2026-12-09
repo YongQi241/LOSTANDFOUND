@@ -11,7 +11,7 @@ export function loadConfig(env = process.env) {
   return {
     ...required, port: Number(env.PORT || 3000),
     origin: env.CORS_ORIGIN || 'http://localhost:5173',
-    notifications: env.ENABLE_NOTIFICATIONS === 'true',
+    notifications: z.enum(['true', 'false']).default('true').parse(env.ENABLE_NOTIFICATIONS) === 'true',
     redirectUrl: env.AUTH_REDIRECT_URL,
   };
 }

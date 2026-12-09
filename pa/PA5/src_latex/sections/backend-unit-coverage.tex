@@ -1,7 +1,7 @@
 Jest executes business-layer unit tests with dependency-injected repositories and
 provider adapters. Coverage is restricted to \texttt{src/backend/services/},
 including input validation, Auth/session policy, posts, Claims, contact orchestration,
-moderation, catalogue, media, retries and optional notifications. Generated code,
+moderation, catalogue, media, retries and selected FR-09 notifications. Generated code,
 HTTP transport and provider SDK internals are not included in this denominator.
 The enforced minimum is 85\% statements and 75\% branches.
 
@@ -10,6 +10,10 @@ not estimates. Full counts and coverage denominators are retained in
 \texttt{docs/backend/verification.json}; CI includes the machine-readable test
 results, LCOV and HTML report in \texttt{backend-verification}.
 \input{sections/backend-test-metrics.tex}
+
+The selected FR-09 suite checks recipient-only inbox/read access, unread counts,
+stable pagination, Claim and moderation event recipients, duplicate suppression
+and rollback of the Claim when its notification write fails.
 
 Tests cover image count/format/size, exact approved domains, 5-failure/15-minute
 login locking, registration retention on SMTP failure, session revocation,

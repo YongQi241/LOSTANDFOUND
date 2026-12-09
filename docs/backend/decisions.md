@@ -7,7 +7,7 @@ Owner: Developer (`ngia280206`), issue #76; 2026-12-09.
    translate HTTP, services validate/orchestrate, repositories use parameterized
    SQL and shared transactions, adapters isolate external providers. This maps
    CMP-01 Auth, CMP-02 Posts, CMP-03 Search, CMP-04 Claims, CMP-05 Contact,
-   CMP-06 Moderation, CMP-07 Catalogue and optional CMP-08 Notifications.
+   CMP-06 Moderation, CMP-07 Catalogue and selected CMP-08 Notifications (FR-09).
    CMP-09 OCR is excluded. HTTP middleware, data access and external adapters
    map to shared CMP-10, CMP-11 and CMP-12; retry orchestration supports CMP-12.
 2. **Frozen design:** migrations 001/002 are copies of PA3 schema/rules; PA3 files
@@ -55,9 +55,13 @@ Owner: Developer (`ngia280206`), issue #76; 2026-12-09.
    preserves the approved/rejected result and permits explicit retry. Ban commits
    local revocation and queues provider ban; middleware enforces it immediately.
    No unban operation is added. Tasks use leases and at-least-once delivery.
-9. **Optional scope:** FR-09 endpoints are implemented behind
-   `ENABLE_NOTIFICATIONS=false` until group selection. Internal transactional
-   events are retained as required by PA3. FR-10/11 are outside scope.
+9. **Selected scope:** the Developer/user confirmed FR-09 for PA5 on 2026-12-09.
+   Notifications are enabled by default (`ENABLE_NOTIFICATIONS=true`), including
+   recipient-scoped inbox, unread count and idempotent mark-read endpoints.
+   Claim/post events commit atomically with their business transitions. The
+   explicit `false` override is retained for operational rollback. This replaces
+   the initial pending-selection decision; [scope record](fr09-decision.md).
+   FR-10/11 remain outside scope.
 10. **Evidence limits:** isolated SQL/API tests use real PostgreSQL/migrations
     with controlled Auth/Storage/mail adapters. Live read-only checks separately
     verify supplied Supabase credentials and runtime privilege boundaries. These

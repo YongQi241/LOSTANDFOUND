@@ -26,7 +26,7 @@ Remaining team/environment follow-up:
 
 - [ ] Configure missing application SMTP and Supabase Auth SMTP/24-hour confirmation/redirect settings; verify a real team inbox.
 - [ ] Designer/Tester review the published contract and execute frontend/system/acceptance work.
-- [ ] Group decides whether to enable conditional FR-09; it remains disabled by default.
+- [x] Developer/user selected FR-09 on 2026-12-09; backend notifications are enabled by default. [Decision and API scope](fr09-decision.md).
 
 These follow-ups are explicitly distinguished from the isolated tests and live
 database/Storage setup already completed. No teammate approval, SMTP delivery or

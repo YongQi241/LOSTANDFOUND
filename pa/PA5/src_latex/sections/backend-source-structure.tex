@@ -20,7 +20,7 @@ The following source paths are relative to \texttt{src/backend/}.
 \texttt{services/moderation.js} and \texttt{catalog.js} & Reports, moderation, categories and school requests & CMP-06/07, UC-09--13. \\ \hline
 \texttt{repositories/} & Parameterized SQL, shared transactions and independent permission pools & CMP-11; PA3 schema/routines. \\ \hline
 \texttt{adapters/} and \texttt{services/integrations.js} & Supabase Auth/Storage, SMTP and explicit retries & CMP-12 external-service boundary. \\ \hline
-\texttt{services/notifications.js} & Recipient-scoped optional endpoints & CMP-08, disabled pending FR-09 selection; CMP-09 OCR excluded. \\ \hline
+\texttt{services/notifications.js} & Recipient inbox, unread count and mark-read endpoints & CMP-08, FR-09 selected and enabled by default; CMP-09 OCR excluded. \\ \hline
 \end{longtable}
 
 \textbf{Database and rules.}
@@ -46,5 +46,6 @@ completion or teammate review is inferred from backend tests.
 \texttt{docs/backend/decisions.md} records BA precedence over older PA3 contact/image
 rules, private image buckets with 60-second signed URLs, Auth provider verification,
 the bounded account-locking exception for Auth calls, full PUT gallery replacement
-and consolidated decision endpoints. Mandatory scope is FR-01--08; FR-09 is gated,
-OCR/AI matching is excluded. No release tag or deployed frontend is claimed here.
+and consolidated decision endpoints. Scope includes FR-01--08 and the selected
+FR-09 notifications; OCR/AI matching is excluded. No release tag or deployed
+frontend is claimed here.

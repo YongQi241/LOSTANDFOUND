@@ -56,7 +56,7 @@ Localhost PostgreSQL test connections use no TLS. Never disable certificate veri
 | `PGSSLROOTCERT` | CA path for verified PostgreSQL TLS |
 | `AUTH_REDIRECT_URL` | API verification callback; configure the same URL in Auth |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Brevo SMTP for school-decision emails; independent of Supabase Auth SMTP |
-| `ENABLE_NOTIFICATIONS` | `false` by default; FR-09 awaits group selection |
+| `ENABLE_NOTIFICATIONS` | `true` by default; FR-09 selected for PA5; explicit `false` disables the endpoints operationally |
 
 ## Supabase Auth and administrator setup
 

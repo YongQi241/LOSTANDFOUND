@@ -188,8 +188,7 @@ describe('Real SQL + Express API with deterministic Auth/Storage doubles', () =>
     await f.query('UPDATE auth.users SET email_confirmed_at=NULL WHERE id=$1', [f.ids.reporter1]);
     expect((await f.query('SELECT is_verified FROM app.users WHERE user_id=$1', [f.ids.reporter1])).rows[0].is_verified).toBe(false);
   });
-  test('FR09 disabled pending group selection; invalid JSON/UUID errors are safe', async () => {
-    expect((await request(f.app).get('/notifications')).status).toBe(404);
+  test('invalid JSON/UUID errors are safe', async () => {
     const invalid = await request(f.app).post('/auth/login').type('json').send('{invalid');
     expect(invalid.status).toBe(400); expect(JSON.stringify(invalid.body)).not.toMatch(/stack|postgres|password/);
     expect((await request(f.app).get('/posts/not-a-uuid')).status).toBe(422);

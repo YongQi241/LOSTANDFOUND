@@ -7,6 +7,12 @@ export class NotificationService {
     const page = pageInput.strict().parse(raw);
     return this.db.transaction('api', async r => { actorRequired(await r.actor(actor.user_id)); return r.notifications(actor.user_id, page); }, { readOnly: true });
   }
+  unreadCount(actor) {
+    return this.db.transaction('api', async r => {
+      actorRequired(await r.actor(actor.user_id));
+      return r.unreadNotifications(actor.user_id);
+    }, { readOnly: true });
+  }
   read(actor, notificationId) {
     id.parse(notificationId);
     return this.db.transaction('api', async r => { actorRequired(await r.actor(actor.user_id)); return missing(await r.readNotification(actor.user_id, notificationId)); });

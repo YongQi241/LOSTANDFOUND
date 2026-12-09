@@ -6,11 +6,11 @@ Exact metrics/tool versions: [verification.json](verification.json).
 | Check | Actual result |
 | --- | --- |
 | Build (`npm run build`) | Passed, executable `dist/server.js` |
-| ESLint (`npm run lint:report`) | 39 files; 0 errors, 0 warnings |
-| Business-layer unit tests | 153 passed / 153; 4 suites |
-| Statement coverage (Jest/V8, services only) | 505/505, 100% |
-| Branch coverage (Jest/V8, services only) | 245/247, 99.19% |
-| PostgreSQL 16 SQL/API/concurrency tests | 26 passed / 26; no skips |
+| ESLint (`npm run lint:report`) | 41 files; 0 errors, 0 warnings |
+| Business-layer unit tests | 161 passed / 161; 5 suites |
+| Statement coverage (Jest/V8, services only) | 511/511, 100% |
+| Branch coverage (Jest/V8, services only) | 248/250, 99.2% |
+| PostgreSQL 16 SQL/API/concurrency tests | 38 passed / 38; no skips |
 | PGlite fallback before final Auth adjustment | 21 passed; 4 parallel-session tests intentionally skipped |
 | Full dependency audit after patched overrides | 0 vulnerabilities |
 | Supabase migrations 001–005 | Applied successfully |
@@ -39,6 +39,15 @@ Exact metrics/tool versions: [verification.json](verification.json).
 
 ## Important fixes and test scope
 
+FR-09 follow-up (selected on 2026-12-09): notifications are now enabled by default
+and expose the inbox, total unread count and recipient-only idempotent mark-read.
+The new PostgreSQL suite covers empty/authenticated inboxes, role/recipient isolation,
+Claim received/accepted/rejected/cancelled events, three-reporter/KEEP/REMOVE events,
+pagination, duplicate suppression and rollback when a notification insert fails.
+No migration is needed because the notification table/indexes/routines already exist.
+The original artifact linked above describes the initial backend snapshot; current
+local totals are in the table and `verification.json`.
+
 - PA3's all-post minimum image rule was replaced by BA's LOST 0 / FOUND 1 rule.
   BA's accepted-Claim contact rule also removes the older owner-only early bypass.
 - Changed campus/category selections are validated; gallery replacement remains
@@ -63,6 +72,6 @@ Auth, Storage and mail have controlled adapters in isolated API tests. Live
 credentials/connections and runtime privileges were checked separately. No real
 signup confirmation email, inbox receipt, SMTP delivery, browser workflow,
 frontend integration or acceptance completion is claimed. Those require the
-remaining SMTP/dashboard configuration and assigned team execution. FR-09 remains
-off pending group selection. API/fixtures are ready in [api.md](api.md); AI usage
+remaining SMTP/dashboard configuration and assigned team execution. FR-09 was
+subsequently selected and enabled; its follow-up is recorded in [fr09-decision.md](fr09-decision.md). API/fixtures are ready in [api.md](api.md); AI usage
 and verification are recorded in [ai-usage.md](ai-usage.md).
