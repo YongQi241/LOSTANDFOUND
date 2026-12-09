@@ -32,7 +32,7 @@ export class ClaimService {
     }, { readOnly: true });
   }
   mine(actor, raw) {
-    const page = pageInput.strict().parse(raw);
+    const page = pageInput.extend({ post_id: id.optional() }).strict().parse(raw);
     return this.db.transaction('api', async r => { actorRequired(await r.actor(actor.user_id)); return r.myClaims(actor.user_id, page); }, { readOnly: true });
   }
   async decide(actor, claimId, raw) {

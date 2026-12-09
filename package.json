@@ -11,6 +11,10 @@
     "minimatch": "11.0.11"
   },
   "scripts": {
+    "dev:frontend": "npm --prefix src/frontend run dev",
+    "build:frontend": "npm --prefix src/frontend run build",
+    "lint:frontend": "npm --prefix src/frontend run lint",
+    "test:frontend": "npm --prefix src/frontend test",
     "dev": "node --watch src/backend/server.js",
     "start": "node dist/server.js",
     "build": "node scripts/build.js",

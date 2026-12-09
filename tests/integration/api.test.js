@@ -102,6 +102,17 @@ describe('Real SQL + Express API with deterministic Auth/Storage doubles', () =>
     expect((await as('post', '/posts/' + found + '/claims', 'claimant').send({ security_answer: 'Blue' })).status).toBe(409);
     expect((await as('put', '/posts/' + found).field('payload', JSON.stringify({ ...lostInput(), post_type: 'FOUND', verification_question: 'Changed question' })).attach('images', png, 'image.png')).status).toBe(422);
   });
+  test('frontend Claim filters remain scoped to current claimant; owner review includes safe profile labels', async () => {
+    const ownPost = await post(), otherPost = await post();
+    const ownClaim = await claim(ownPost, 'claimant'); await claim(otherPost, 'second');
+    const result = await as('get', '/me/claims', 'claimant').query({ post_id: ownPost });
+    expect(result.status).toBe(200); expect(result.body.data.map(c => c.claim_id)).toEqual([ownClaim]);
+    expect((await as('get', '/me/claims', 'claimant').query({ post_id: otherPost })).body.data).toEqual([]);
+    expect((await as('get', '/me/claims', 'claimant').query({ claimant_id: f.ids.second })).status).toBe(422);
+    const review = await as('get', '/posts/' + ownPost + '/claims');
+    expect(review.body.data[0]).toMatchObject({ claimant_name: 'Synthetic claimant', claimant_status: 'ACTIVE', claimant_verified: true });
+    expect(JSON.stringify(review.body)).not.toMatch(/university_email|phone_number|contact_value/);
+  });
   test('TC-DEV-15 three distinct reporters hide post; duplicate does not increment; KEEP restores ACTIVE', async () => {
     const id = await post();
     for (const user of ['reporter1', 'reporter2']) expect((await as('post', '/posts/' + id + '/reports', user).send({ reason: 'SPAM' })).status).toBe(201);
@@ -122,6 +133,14 @@ describe('Real SQL + Express API with deterministic Auth/Storage doubles', () =>
     expect((await f.query('SELECT status FROM app.claims WHERE claim_id=$1', [c])).rows[0].status).toBe('CANCELLED');
     expect((await as('get', '/me/posts/' + id)).body.data.status).toBe('CLOSED');
     expect((await request(f.app).get('/posts/' + id)).status).toBe(404);
+  });
+  test('admin case exposes safe owner identity for ban UI without contact details', async () => {
+    const id = await post();
+    for (const user of ['reporter1', 'reporter2', 'reporter3']) await as('post', '/posts/' + id + '/reports', user).send({ reason: 'SPAM' });
+    const result = await as('get', '/admin/moderation/' + id, 'admin');
+    expect(result.status).toBe(200); expect(result.body.data.owner).toEqual({ user_id: f.ids.owner, full_name: 'Synthetic owner' });
+    expect(JSON.stringify(result.body)).not.toMatch(/university_email|phone_number|contact_value|0901234567/);
+    expect((await as('get', '/admin/moderation/' + id, 'claimant')).status).toBe(403);
   });
   test('self-resolve does not unlock contact; owner delete cancels claims', async () => {
     const id = await post(); await claim(id);

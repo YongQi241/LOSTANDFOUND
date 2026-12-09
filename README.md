@@ -1,10 +1,25 @@
 # LOSTANDFOUND
 
-Express REST API for university lost-and-found workflows (PA5, issue #76).
+University lost-and-found application: Express REST API (issue #76) and
+React/Vite frontend (issue #77).
 The frontend calls this API; it does not access PostgreSQL or Supabase Auth
 directly. [API contract and fixtures](docs/backend/api.md) ·
 [Implementation baseline](docs/backend/baseline.md) ·
 [Design decisions and limits](docs/backend/decisions.md).
+
+## Frontend
+
+The existing PA3 screens are implemented in `src/frontend/`. Notifications UI
+is omitted for this task as requested. [Setup and architecture](docs/frontend/README.md) ·
+[Issue #77 checklist](docs/frontend/checklist.md) ·
+[Design comparison](docs/frontend/design-conformance.md) ·
+[Browser evidence](docs/frontend/verification.md).
+
+After the backend environment is configured, install frontend dependencies with
+`npm --prefix src/frontend ci`. Run `npm run dev` and `npm run dev:frontend` in
+separate terminals, then open **http://127.0.0.1:5173**. Vite proxies `/api` to
+the backend; the existing root `.env` stays backend-only. Build the frontend
+with `npm run build:frontend`; the root `npm run build` builds the API.
 
 ## Prerequisites
 

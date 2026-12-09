@@ -1,0 +1,41 @@
+name: Frontend CI
+on:
+  push:
+    branches: [main, 'pa5/**']
+  pull_request:
+    branches: [main, 'pa5/**']
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            src/frontend/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: src/frontend
+      - run: npm run build
+        working-directory: src/frontend
+      - run: npm run lint
+        working-directory: src/frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: src/frontend
+      - run: npm test
+        working-directory: src/frontend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-verification
+          path: |
+            src/frontend/playwright-report/
+            src/frontend/test-results/
+            docs/frontend/evidence/
+          if-no-files-found: error

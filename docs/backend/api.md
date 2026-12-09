@@ -41,14 +41,14 @@ Designer/Tester and is not marked done by this backend implementation.
 | `DELETE /posts/:id` | Owner; ACTIVE only | Soft-close; cancel pending claims |
 | `GET /me/posts`, `GET /me/posts/:id` | Owner | Own history including REPORTED/CLOSED; no contact |
 | `POST /posts/:id/claims` | Verified active non-owner | Claim input and optional evidence → PENDING |
-| `GET /posts/:id/claims` | Owner | Claim review list including answer/message; no contact/proof keys |
-| `GET /me/claims` | Verified active user | Own claims |
+| `GET /posts/:id/claims` | Owner | Claim review list including answer/message and safe claimant name/status/verification; no email/contact/proof keys |
+| `GET /me/claims` | Verified active user | Own claims; optional `post_id` UUID filter, still scoped to current claimant |
 | `POST /claims/:id/decision` | Owner; ACTIVE post/PENDING claim | `{action:"ACCEPT"\|"REJECT",reason?}` |
 | `GET /claims/:id/evidence` | Owner or that claimant | 60-second signed evidence URL, or 404 if none |
 | `GET /posts/:id/contact` | Eligible owner/accepted claimant only | `{contact_kind,contact_value}` after accepted Claim; no Admin bypass |
 | `GET /claims/:id/contact` | Eligible post owner only | Accepted claimant's verified school email |
 | `POST /posts/:id/reports` | Verified active non-owner | `{reason,detail_message?}` → report ID; one report per user/post |
-| `GET /admin/moderation`, `GET /admin/moderation/:id` | Admin | REPORTED queue/case with report reasons; no contacts/evidence |
+| `GET /admin/moderation`, `GET /admin/moderation/:id` | Admin | REPORTED queue/case with report reasons; case includes owner `{user_id,full_name}` for explicit ban confirmation; no email/contacts/evidence |
 | `POST /admin/moderation/:id/decision` | Admin | `{action:"KEEP"\|"REMOVE",reason?}`; REMOVE requires reason |
 | `POST /admin/users/:id/ban` | Admin | `{reason}`; cannot ban an Admin; revokes local sessions immediately |
 | `GET /categories`, `GET /universities`, `GET /campuses`, `GET /school-domains` | Guest | Active categories/campuses and approved universities/exact domains |

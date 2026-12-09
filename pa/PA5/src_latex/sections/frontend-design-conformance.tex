@@ -1,0 +1,36 @@
+\noindent The actual frontend was compared with PA3 Section 6, its screen
+inventory and the tracked \texttt{SCR-*.png} frames. It retains the search-first
+homepage, teal \texttt{\#0F5C6E}, Be Vietnam Pro, three-part post form,
+Claim/report dialogs, protected contact and admin sidebar/table hierarchy.
+The comparison does not claim pixel-identical reproduction or Designer approval.
+
+\begin{longtable}{|p{.20\linewidth}|p{.35\linewidth}|p{.34\linewidth}|}
+\hline\rowcolor{TableBlue}
+\tableheader{PA3 element} & \tableheader{Actual implementation / reason} & \tableheader{Impact} \\ \hline\endhead
+SCR-11 and bell & Notifications UI omitted by the user's explicit task instruction. Backend FR-09 retained. & No inbox or unread badge; users inspect post/Claim history. Deliberate scope exception. \\ \hline
+SCR-06 image input & FOUND requires 1--5 images; LOST allows 0--5, following the BA-confirmed rule instead of PA3's general optional-image wording. & Conditional form validation; image-free LOST uses a placeholder. \\ \hline
+SCR-05/09c contact & An eligible party explicitly clicks to fetch contact, minimizing unnecessary private reads. & One extra click; the API rechecks eligibility. Self-resolution opens no contact. \\ \hline
+SCR-06 editing & Private inputs must be re-entered; retained gallery images are refreshed and re-uploaded for the existing full PUT contract. & Avoids private-value exposure; adds input effort and upload bandwidth. \\ \hline
+SCR-04 filters & Native select/date controls replace fully custom pickers. & Reuses browser/keyboard behavior; OS appearance varies. Vietnam-calendar date semantics retained. \\ \hline
+Navigation/history & Adds \texttt{/my-claims}, expandable mobile navigation and explicit 20-item pages. & Revisitable history without notifications; fits a 360 px viewport. \\ \hline
+SCR-07 and proof & Own-post rows link to review without inline pending counts; proof loads on demand. & No inaccurate aggregate inferred from pagination; one click to inspect private evidence. \\ \hline
+SCR-12--15 admin & Queue details below tables; category dialogs; school approval asks for the API-required school code. & Different composition, same decision actions, reason requirements and role restrictions. \\ \hline
+Screenshot content & Synthetic identities and small generated images replace design stock photos. & Reproducible isolated evidence; no real private data or final visual-acceptance claim. \\ \hline
+\end{longtable}
+
+\textbf{Traceable screens and evidence.}
+SCR-01--03 map to registration, verification and login; SCR-04--06 to search,
+detail and create/edit; SCR-07--10 to own posts, Claim review/submission and
+reporting; SCR-12--15 to moderation, categories and school requests.
+The detailed mapping, reasons and impacts are in
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/pa5/frontend-implementation/docs/frontend/design-conformance.md}{docs/frontend/design-conformance.md}.
+
+Representative screenshots include the homepage at 360/768/1366/1920 px,
+the 360 px post form and 1366 px admin queue, under
+\texttt{docs/frontend/evidence/}. Browser scenarios exercise API-connected
+flows, overflow checks across key guest/student/admin routes, field labels,
+validation focus, modal focus trapping, Escape and return focus. Automated
+axe checks report against WCAG A/AA tags on selected rendered states;
+they do not establish full accessibility conformance. Reproduction commands,
+executed results and limitations are in
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/pa5/frontend-implementation/docs/frontend/verification.md}{docs/frontend/verification.md}.
