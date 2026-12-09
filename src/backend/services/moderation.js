@@ -19,7 +19,8 @@ export class ModerationService {
       actorRequired(await r.actor(actor.user_id), true);
       const post = missing(await r.post(postId));
       ensure(post.status === 'REPORTED', 409, 'POST_NOT_REPORTED');
-      return { ...postDto(post), reports: await r.reports(postId) };
+      const owner = missing(await r.actor(post.owner_id));
+      return { ...postDto(post), owner: { user_id: owner.user_id, full_name: owner.full_name }, reports: await r.reports(postId) };
     }, { readOnly: true });
   }
   review(actor, postId, raw) {

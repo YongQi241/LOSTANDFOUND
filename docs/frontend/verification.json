@@ -1,0 +1,253 @@
+{
+  "date": "2026-12-09",
+  "issue": 77,
+  "baseline": "ead678f",
+  "branch": "pa5/frontend-implementation",
+  "scope": "PA3-based frontend; notifications UI omitted by user instruction",
+  "versions": {
+    "node": "v24.18.1",
+    "react": "19.3.1",
+    "vite": "8.4.2",
+    "playwright": "1.65.2",
+    "axe": "4.14.1"
+  },
+  "build": {
+    "typescript": "passed",
+    "vite": "passed",
+    "lazyRoutes": true
+  },
+  "lint": {
+    "frontend": "passed without warnings",
+    "backend": "passed without warnings"
+  },
+  "browser": {
+    "startTime": "2026-12-09T02:47:29.638Z",
+    "duration": 85100.16900000001,
+    "expected": 31,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "viewports": [
+      360,
+      768,
+      1366,
+      1920
+    ],
+    "database": "fresh PGlite with real migrations/repositories",
+    "externalProviders": "controlled test-only Auth/Storage/mail adapters",
+    "scenarios": [
+      {
+        "title": "guest search, composed filters and empty state use the Express API",
+        "passed": true,
+        "durationMs": 2531
+      },
+      {
+        "title": "date range validates before applying and filters incident dates",
+        "passed": true,
+        "durationMs": 1002
+      },
+      {
+        "title": "loading and network-error states are visible and recoverable",
+        "passed": true,
+        "durationMs": 2316
+      },
+      {
+        "title": "guest protected navigation returns to requested screen after real API login",
+        "passed": true,
+        "durationMs": 1814
+      },
+      {
+        "title": "client-side login validation focuses invalid field; credential error is meaningful",
+        "passed": true,
+        "durationMs": 1630
+      },
+      {
+        "title": "registration, resend and verification screens use API and describe next steps",
+        "passed": true,
+        "durationMs": 2396
+      },
+      {
+        "title": "LOST zero-image publication, validation and management are integrated",
+        "passed": true,
+        "durationMs": 1753
+      },
+      {
+        "title": "FOUND requires an image and question, accepts real PNG multipart",
+        "passed": true,
+        "durationMs": 1882
+      },
+      {
+        "title": "owner self-resolves without contact and deletes to history with success feedback",
+        "passed": true,
+        "durationMs": 2001
+      },
+      {
+        "title": "expired access token refreshes through API without losing the protected screen",
+        "passed": true,
+        "durationMs": 1718
+      },
+      {
+        "title": "moderation KEEP restores the public post",
+        "passed": true,
+        "durationMs": 1793
+      },
+      {
+        "title": "admin ban requires reason and invalidates the owner session at the API boundary",
+        "passed": true,
+        "durationMs": 2841
+      },
+      {
+        "title": "Claim modal traps focus, Escape restores trigger; sending blocks duplicates",
+        "passed": true,
+        "durationMs": 2006
+      },
+      {
+        "title": "owner accepts Claim and sees protected contact after confirmation",
+        "passed": true,
+        "durationMs": 2021
+      },
+      {
+        "title": "missing signed image shows a fallback after one bounded refresh",
+        "passed": true,
+        "durationMs": 1567
+      },
+      {
+        "title": "school rejection keeps committed decision visible when result email fails",
+        "passed": true,
+        "durationMs": 1365
+      },
+      {
+        "title": "owner rejects Claim with optional reason and post remains open",
+        "passed": true,
+        "durationMs": 2063
+      },
+      {
+        "title": "student cannot enter admin and contact never appears before acceptance",
+        "passed": true,
+        "durationMs": 1439
+      },
+      {
+        "title": "report OTHER validates details and reports through API",
+        "passed": true,
+        "durationMs": 1695
+      },
+      {
+        "title": "admin reviews a real reported case, validates removal reason and removes post",
+        "passed": true,
+        "durationMs": 1840
+      },
+      {
+        "title": "admin creates, edits and hides category; duplicate returns a clear error",
+        "passed": true,
+        "durationMs": 1898
+      },
+      {
+        "title": "public school request and admin approval connect end to end",
+        "passed": true,
+        "durationMs": 2368
+      },
+      {
+        "title": "key guest, student and admin screens fit 360px",
+        "passed": true,
+        "durationMs": 6846
+      },
+      {
+        "title": "PA3 home responsive 360px, no notification UI, accessible and screenshot",
+        "passed": true,
+        "durationMs": 1492
+      },
+      {
+        "title": "key guest, student and admin screens fit 768px",
+        "passed": true,
+        "durationMs": 6830
+      },
+      {
+        "title": "PA3 home responsive 768px, no notification UI, accessible and screenshot",
+        "passed": true,
+        "durationMs": 1532
+      },
+      {
+        "title": "key guest, student and admin screens fit 1366px",
+        "passed": true,
+        "durationMs": 6668
+      },
+      {
+        "title": "PA3 home responsive 1366px, no notification UI, accessible and screenshot",
+        "passed": true,
+        "durationMs": 1517
+      },
+      {
+        "title": "key guest, student and admin screens fit 1920px",
+        "passed": true,
+        "durationMs": 6692
+      },
+      {
+        "title": "PA3 home responsive 1920px, no notification UI, accessible and screenshot",
+        "passed": true,
+        "durationMs": 1566
+      },
+      {
+        "title": "mobile post form and desktop admin retain labels, focus and no horizontal overflow",
+        "passed": true,
+        "durationMs": 2843
+      }
+    ]
+  },
+  "backendRegression": {
+    "unit": {
+      "passed": 161,
+      "failed": 0
+    },
+    "postgresIntegration": {
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0
+    },
+    "businessCoverage": {
+      "lines": {
+        "total": 512,
+        "covered": 512,
+        "skipped": 0,
+        "pct": 100
+      },
+      "statements": {
+        "total": 512,
+        "covered": 512,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 84,
+        "covered": 83,
+        "skipped": 0,
+        "pct": 98.8
+      },
+      "branches": {
+        "total": 250,
+        "covered": 248,
+        "skipped": 0,
+        "pct": 99.2
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": "Unknown"
+      }
+    }
+  },
+  "report": {
+    "builder": "XeLaTeX, two passes",
+    "pages": 15,
+    "contributions": [
+      "2.1 frontend structure/build/config",
+      "2.5 design comparison"
+    ],
+    "visualReview": "new report pages and representative browser screenshots inspected"
+  },
+  "limits": [
+    "Chromium automation; no full WCAG certification or physical-device/screen-reader sign-off",
+    "Real provider email delivery and independent Designer/Tester acceptance remain external",
+    "No deployment or human PR review claimed"
+  ]
+}

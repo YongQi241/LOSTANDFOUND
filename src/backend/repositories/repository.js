@@ -86,9 +86,10 @@ export class Repository {
     return this.one(`SELECT ${claimFields},c.proof_object_key,p.owner_id,p.status AS post_status FROM app.claims c
       JOIN app.posts p USING(post_id) WHERE c.claim_id=$1`, [id]);
   }
-  async listClaims(post) { return this.rows(`SELECT ${claimFields} FROM app.claims c WHERE c.post_id=$1 ORDER BY c.submitted_at DESC`, [post]); }
+  async listClaims(post) { return this.rows(`SELECT ${claimFields},u.full_name AS claimant_name,u.status AS claimant_status,u.is_verified AS claimant_verified
+    FROM app.claims c JOIN app.users u ON u.user_id=c.claimant_id WHERE c.post_id=$1 ORDER BY c.submitted_at DESC`, [post]); }
   async myClaims(actor, page) { return this.rows(`SELECT ${claimFields} FROM app.claims c WHERE c.claimant_id=$1
-    ORDER BY c.submitted_at DESC,c.claim_id DESC LIMIT $2 OFFSET $3`, [actor, page.limit, (page.page - 1) * page.limit]); }
+    AND ($4::uuid IS NULL OR c.post_id=$4) ORDER BY c.submitted_at DESC,c.claim_id DESC LIMIT $2 OFFSET $3`, [actor, page.limit, (page.page - 1) * page.limit, page.post_id]); }
   async submitClaim(actor, post, input, proof) {
     return (await this.one('SELECT app.submit_claim($1,$2,$3,$4,$5,$6,$7) AS claim_id',
       [actor, post, input.security_answer, input.claim_message, proof?.key, proof?.mime, proof?.size])).claim_id;

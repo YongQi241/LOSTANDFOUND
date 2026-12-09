@@ -164,3 +164,7 @@ docs/pa4-quyet-dinh-anh-bai-dang.md
 # Generated backend verification; CI publishes these as artifacts.
 artifacts/*.json
 artifacts/*.html
+
+# Browser verification artifacts (representative screenshots live in docs/frontend).
+src/frontend/playwright-report/
+src/frontend/test-results/

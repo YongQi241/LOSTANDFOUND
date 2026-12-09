@@ -1,0 +1,46 @@
+\noindent\textbf{Frontend baseline and structure (issue \#77).}
+At commit \texttt{ead678f} the repository had the Express backend and PA3
+screen assets, but no executable frontend. The implementation adds one
+React/Vite/TypeScript application under \texttt{src/frontend/}, following
+PA3 Section 6. It reuses React Router, TanStack Query, React Hook Form/Zod,
+Radix Dialog, Lucide and self-hosted Be Vietnam Pro. Official sources and
+selection reasons are recorded in
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/pa5/frontend-implementation/docs/frontend/baseline-and-research.md}{the frontend research record}.
+
+\begin{longtable}{|p{.28\linewidth}|p{.63\linewidth}|}
+\hline\rowcolor{TableBlue}
+\tableheader{Frontend path} & \tableheader{Responsibility} \\ \hline\endhead
+\texttt{src/main.tsx} & Router, lazy screen imports and shared auth/query providers. \\ \hline
+\texttt{src/lib/} & Typed Express client, tab-scoped sessions, one refresh retry, route guards and cached catalogue queries. \\ \hline
+\texttt{src/components/} & Responsive navigation, labelled fields/errors, Radix dialogs, confirmations and bounded signed-image refresh. \\ \hline
+\texttt{src/pages/} & Authentication, search/detail, post management, Claim/report, school request and admin workflows. \\ \hline
+\texttt{src/styles.css} & PA3 colours/typography, responsive layout, visible focus and reduced-motion support. \\ \hline
+\texttt{e2e/} & Playwright/axe browser scenarios and an isolated Express/SQL fixture server; never included in the application build. \\ \hline
+\end{longtable}
+
+\textbf{Build and configuration.}
+Use Node.js 24 LTS. From the root, install with
+\texttt{npm ci} and \texttt{npm --prefix src/frontend ci}; run the API with
+\texttt{npm run dev} and the UI in another terminal with
+\texttt{npm run dev:frontend}. Open \texttt{http://127.0.0.1:5173}.
+\texttt{npm run build:frontend} performs TypeScript checking and writes
+static assets to \texttt{src/frontend/dist/}; the root build still builds
+the backend. \texttt{npm run lint:frontend} checks frontend code.
+
+The default public API base is \texttt{/api}; Vite strips that prefix and
+proxies to port 3000 locally. \texttt{VITE\_API\_BASE\_URL} configures a
+deployed API origin at build time; \texttt{DEV\_API\_TARGET} changes only
+the development proxy. Production static hosting requires an SPA fallback
+and either an explicit API origin/CORS configuration or a real reverse proxy.
+No backend environment file or Supabase secret belongs in browser assets.
+Full setup and handoff are in \texttt{docs/frontend/README.md}.
+
+\textbf{Integration and verification boundary.}
+The browser calls Express exclusively. Small additive contract changes provide
+own-Claim filtering, safe claimant labels and safe moderation-owner identity;
+contact permission rules and database grants remain enforced by the backend.
+Browser tests execute real Express services, migrations and SQL with controlled
+test-only Auth/Storage/mail adapters. Production/development has no mock-data mode.
+The frontend CI builds, lints and uploads browser reports/screenshots.
+Real provider email delivery and independent Designer/Tester acceptance are
+not inferred from these tests.
