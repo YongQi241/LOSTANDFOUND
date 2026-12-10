@@ -2,11 +2,45 @@
 
 \subsection{Deployment Environment}
 
-[Where and how the system is deployed (cloud service, free hosting, container); public URL and test accounts for the teaching staff.]
+No production or public deployment URL, release tag or teaching test accounts
+are recorded in the verified PA5 evidence. The application is runnable locally
+using the Node.js 24 and Supabase development setup documented in the
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/README.md}{repository README}.
+Do not treat automated test fixtures as deployed user accounts.
 
 \subsection{Release and User Guide}
 
-[Release version/tag and release notes; short installation and user guide (or link to the README / wiki).]
+\textbf{Version/tag:} Unreleased PA5 preview; no version or Git tag has been
+approved by the group. Coordinate a release version with the Lead/Developer
+before publishing or tagging.
+
+\textbf{User guide:}
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/user-guide.md}{Installation and user guide}.
+The guide covers supported local setup, registration/login, search and post
+management, Claims and Admin workflows, with representative screenshots.
+
+\textbf{Draft release notes -- PA5 preview}
+\begin{itemize}
+  \item \textbf{Implemented:} registration and role-aware access; post
+        creation/management and search; Claim decisions with protected contact;
+        reports and Admin moderation; category and school-request workflows.
+        Backend FR-09 notifications are selected and enabled by default.
+  \item \textbf{Setup:} Node.js 24 LTS, npm and a configured Supabase development
+        project (PostgreSQL, Auth and Storage). Follow the repository README;
+        do not expose or commit environment secrets.
+  \item \textbf{Known limitations:} no verified production deployment or release
+        tag; real Supabase Auth/SMTP inbox delivery and school-decision email
+        delivery need environment verification; the notification UI is omitted;
+        OCR (FR-10) and AI Smart Matching (FR-11) are not implemented. Automated
+        browser evidence does not replace the Tester execution/acceptance tests
+        that have not yet been conducted, physical-device checks or full
+        cross-browser/accessibility acceptance.
+\end{itemize}
+
+The version, tag, deployment URL and release readiness remain pending
+coordination with the Lead/Developer. PA4 test execution/acceptance testing
+has not yet been conducted, as reported by the Tester; it is separate from the
+implementation status matrix above.
 
 \subsection{Working Software Video}
 
