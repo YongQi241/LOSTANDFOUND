@@ -8,22 +8,77 @@
 
 \subsection{Feature Status}
 
-\begin{longtable}{|p{0.22\textwidth}|p{0.22\textwidth}|p{0.22\textwidth}|p{0.22\textwidth}|}
+\small
+\begin{longtable}{|p{0.19\textwidth}|p{0.08\textwidth}|p{0.12\textwidth}|p{0.49\textwidth}|}
 \hline
 \rowcolor{TableBlue}
-\tableheader{Feature / use case} & \tableheader{Priority} & \tableheader{Status (Done / Partial / Not done)} & \tableheader{Notes} \\
+\tableheader{Feature / use case} & \tableheader{Priority} & \tableheader{Status} & \tableheader{Notes and evidence} \\
 \hline
-UC-01 & Must &  &  \\
+UC-01 -- School registration and email verification & Must & Partial &
+Registration, resend and verification workflows are confirmed by the Developer; automated browser scenarios use controlled Auth. Real Supabase email delivery/inbox verification remains an environment check described in the README; no other backend limitation was reported. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}, \href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/frontend/verification.md}{browser evidence}. \\
 \hline
- &  &  &  \\
+UC-02 -- Login / logout and role access & Must & Done &
+Login, logout/session revocation, account lock and role checks have automated backend/browser coverage. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
- &  &  &  \\
+UC-03 -- Search and filter posts & Must & Done &
+Keyword and combined filters, ICT incident-date boundaries, empty/error states and retry are covered. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}, \href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/frontend/verification.md}{browser evidence}. \\
 \hline
- &  &  &  \\
+UC-04 -- View post details & Must & Done &
+Public detail and hidden-contact behavior are exercised; contact is fetched only through protected endpoints after eligibility. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
- &  &  &  \\
+UC-05 -- Create lost/found posts & Must & Done &
+Creation and validation are tested. The PA4 rule is applied: LOST allows 0--5 images; FOUND requires 1--5. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+\hline
+UC-06 -- Manage personal posts & Must & Done &
+Owner edit, delete/close and self-resolution flows are exercised; editing re-enters private fields and replaces the gallery. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+\hline
+UC-07 -- Submit a Claim & Must & Done &
+Claim submission, duplicate prevention, eligibility and evidence flows are tested. In-app notification UI is excluded; see UC-14. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+\hline
+UC-08 -- Review and decide a Claim & Must & Done &
+Owner accept/reject, state transitions and both parties' eligible contact access are exercised; Admin has no contact bypass. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+\hline
+UC-09 -- Report an abusive post & Must & Done &
+Report validation and the three-distinct-reporter threshold are covered by browser and PostgreSQL tests. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+\hline
+UC-10 -- Moderate posts and ban accounts & Must & Done &
+Admin KEEP/REMOVE, required reasons, account ban and existing-session invalidation are exercised. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+\hline
+UC-11 -- Manage item categories & Must & Done &
+Admin create/edit/hide and duplicate-name validation are browser-tested. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}, \href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/frontend/verification.md}{browser evidence}. \\
+\hline
+UC-12 -- Submit a school request & Must & Done &
+Public school submission and validation are browser-tested. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}, \href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/frontend/verification.md}{browser evidence}. \\
+\hline
+UC-13 -- Review a school request & Must & Partial &
+Admin approval/rejection and the failed-email outcome are covered by implementation evidence; real SMTP delivery/inbox receipt remains an environment check in the README. The Developer confirmed the backend workflow and reported no additional limitation. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+\hline
+UC-14 -- View notifications & Should & Partial &
+Recipient-scoped backend inbox, unread count and mark-read are implemented and tested; the frontend notification screen is intentionally omitted. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+\hline
+UC-15 -- Scan student cards with OCR & Could & Not done &
+OCR is outside PA5 scope and is not implemented. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
 \end{longtable}
+\normalsize
+
+\noindent\textbf{Status basis and remaining scope.}
+As the Business Analyst, the report owner consolidates the PA2/PA3 baseline,
+implementation evidence and the following team confirmations. The Developer
+confirmed that the backend workflows match the implementation
+and reported no backend setup/configuration limitations beyond those in the
+README. The Designer confirmed that omitting the notification UI was agreed
+and that no implemented screen needs a lower status. Accordingly, UC-14 is
+\textit{Partial} as an agreed scope exception: the FR-09 backend is implemented,
+but its user-facing inbox is omitted; this does not lower the status of other
+screens.
+
+The Tester reports that PA4 test execution/acceptance testing has not yet been
+conducted. This is separate from implementation status and from the automated
+build, unit, integration and browser evidence linked above; no manual Tester
+pass/fail result is claimed here. Real provider/inbox delivery and deployment
+remain environment checks identified in the README. FR-11 (AI Smart Matching)
+has no PA2 use case and remains out of scope/not implemented.
 
 \subsection{Coding Standards and Code Review}
 

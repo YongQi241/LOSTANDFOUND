@@ -6,6 +6,8 @@ The frontend calls this API; it does not access PostgreSQL or Supabase Auth
 directly. [API contract and fixtures](docs/backend/api.md) ·
 [Implementation baseline](docs/backend/baseline.md) ·
 [Design decisions and limits](docs/backend/decisions.md).
+[Installation and user guide](docs/user-guide.md) (local PA5 preview; no public
+deployment is claimed).
 
 ## Frontend
 
