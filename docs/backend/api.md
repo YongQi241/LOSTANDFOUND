@@ -128,8 +128,10 @@ when the post was created later. Reversed/invalid dates return 422.
 
 Use the domain without `@`; registration checks an exact approved-domain match.
 Approval requires a unique uppercase `code`, creates the university/domain/campuses
-in one commit, then attempts mail. Failed SMTP yields `email_status:"FAILED"`
+in one commit, then attempts mail. A send failure yields `email_status:"FAILED"`
 and a retry task; the decision remains committed. No representative PII is public.
+The deployed backend can send these emails using Brevo HTTPS when
+`MAIL_TRANSPORT=brevo`. Supabase Auth verification email has its own settings.
 
 ## Test fixtures and coordination
 

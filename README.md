@@ -70,7 +70,9 @@ Localhost PostgreSQL test connections use no TLS. Never disable certificate veri
 | `MIGRATION_DATABASE_URL` | Migration/operator identity; never a runtime fallback |
 | `PGSSLROOTCERT` | CA path for verified PostgreSQL TLS |
 | `AUTH_REDIRECT_URL` | API verification callback; configure the same URL in Auth |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Brevo SMTP for school-decision emails; independent of Supabase Auth SMTP |
+| `MAIL_TRANSPORT` | `brevo` for HTTPS delivery or `smtp` (default) for SMTP delivery of school decisions |
+| `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME` | Brevo transactional API key, verified sender, optional display name (`LostAndFound`) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Settings for the `smtp` transport |
 | `ENABLE_NOTIFICATIONS` | `true` by default; FR-09 selected for PA5; explicit `false` disables the endpoints operationally |
 
 ## Supabase Auth and administrator setup
