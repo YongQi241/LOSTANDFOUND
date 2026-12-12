@@ -30,7 +30,7 @@ khi file này đã được đẩy lên GitHub. Không tự chạy migration tro
 | `CORS_ORIGIN` | URL production Vercel chính xác, không có dấu `/` cuối; cập nhật sau bước 2 |
 | `AUTH_REDIRECT_URL` | `https://<api>.onrender.com/auth/confirm`; cập nhật theo URL thật |
 | `ENABLE_NOTIFICATIONS` | `true`; frontend vẫn không có màn hình thông báo |
-| `SMTP_HOST/PORT/SECURE/USER/PASS/FROM` | Cấu hình Brevo gửi email quyết định trường; xem bước 3 |
+| `MAIL_TRANSPORT`, `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` | Đặt `MAIL_TRANSPORT=brevo`, nhập API key gửi email và địa chỉ sender đã xác minh trong Brevo |
 
 Không đưa `MIGRATION_DATABASE_URL` vào runtime hosting. Không đưa toàn bộ `.env`
 lên Vercel. Trước khi có URL frontend, CORS chỉ là cấu hình tạm, chưa nghiệm thu.
@@ -63,15 +63,16 @@ Sau đó `npm run verify:live` xác minh ba identity hạn chế. Buckets ảnh 
   `<a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}">Confirm email</a>`.
   Callback hiện trả JSON; xác minh xong quay lại frontend đăng nhập. Đây là hành vi
   API hiện có, không phải trang HTML thành công.
-- **Email quyết định trường:** nhập SMTP trên Render riêng; cấu hình SMTP trong
-  Supabase không tự cấu hình Nodemailer của ứng dụng. Dùng cổng/secure đúng nhà
-  cung cấp, ví dụ STARTTLS 587 và `SMTP_SECURE=false`. Phải kiểm tra khả năng gửi
-   trên plan Render thực tế trước khi kết luận Done; không tự đổi plan trả phí.
-   **Giới hạn đã xác minh:** Render Free chặn outbound SMTP 25/465/587, nên
-   adapter SMTP hiện tại không gửi được email quyết định trường trên plan này.
-   Cần bổ sung gửi qua HTTPS API của nhà cung cấp hoặc nhóm chọn plan hỗ trợ
-   SMTP trước khi nghiệm thu UC-13. Email xác minh do Supabase gửi độc lập.
-   Nguồn: https://render.com/docs/free.
+- **Email quyết định trường:** Render Free chặn SMTP 25/465/587. Đặt
+  `MAIL_TRANSPORT=brevo`, `BREVO_API_KEY` (tạo ở Brevo **Settings → SMTP & API →
+  API Keys & MCP**, có quyền gửi transactional email) và `BREVO_SENDER_EMAIL`
+  (địa chỉ đã xác minh trong Brevo) trên Render. Có thể đặt thêm
+  `BREVO_SENDER_NAME`; mặc định là `LostAndFound`. Deploy phiên bản backend có
+  adapter HTTPS, tạo đề nghị test với hộp thư do nhóm kiểm soát, xét duyệt và
+  kiểm tra Brevo Logs cùng hộp thư. Brevo chấp nhận yêu cầu gửi chưa đủ để xác
+  nhận thư đã tới. Email xác minh tài khoản tiếp tục dùng cấu hình Supabase.
+  [Giới hạn Render](https://render.com/docs/free) ·
+  [Brevo Transactional API](https://developers.brevo.com/reference/send-transac-email).
 - Nếu gửi quyết định lỗi, quyết định vẫn lưu; task retry qua API admin hoặc
   `npm run integration:retry`. Retry cần chạy chủ động, chưa có lịch worker.
 - Giữ UC-01/13 Partial cho tới khi nhận được email trong hộp thư thật.

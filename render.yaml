@@ -18,6 +18,12 @@ services:
         value: db/certs/supabase-root-2021.crt
       - key: ENABLE_NOTIFICATIONS
         value: true
+      - key: MAIL_TRANSPORT
+        value: brevo
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_PUBLISHABLE_KEY

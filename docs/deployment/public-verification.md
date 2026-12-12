@@ -17,8 +17,8 @@ hoặc thay đổi dữ liệu:
 | Mở trực tiếp `/login` | Render được ô email/password; SPA deep link hoạt động |
 
 Các kết quả trên xác minh kết nối ban đầu, không thay thế nghiệm thu đầy đủ.
-Chưa kiểm tra Claim/contact, admin, email quyết định trường và tài khoản giảng
-viên trên deployment này.
+Kiểm tra Admin và giới hạn kiểm thử được ghi ở phần bên dưới. Tài khoản
+giảng viên chưa được xác nhận bàn giao.
 Render hiển thị commit `bd11a30adb15cb97d5582c5354fe84409e3a2862` trong ảnh deploy.
 Bundle entry của Vercel trùng từng byte với production build từ commit này khi
 đặt đúng HTTPS API base. Chưa có SHA từ dashboard Vercel hoặc tag đã duyệt.
@@ -63,9 +63,36 @@ mới và chưa xác minh lại đường dẫn trong thư sau khi đổi cấu 
 Bài mang nhãn `[PA5 TEST]` còn hiển thị với trạng thái đã giải quyết theo quy
 tắc hiện tại. Thao tác xóa của chủ bài chỉ áp dụng cho bài đang mở.
 
+## Claim trên deployment public
+
+Hai tài khoản Student riêng biệt đã xác minh đăng nhập thành công. Tạo một bài
+LOST có nhãn `[PA5 TEST]` và nội dung tổng hợp. Người nhặt gửi Claim trên web,
+API trả 201 và Claim ở trạng thái `PENDING`. Trước khi chấp nhận, hai API đọc
+liên hệ đều trả 403. Chủ bài chấp nhận qua hộp thoại trên web, API trả 200.
+Bài chuyển `RESOLVED` và Claim chuyển `ACCEPTED`. Hai bên đọc được đúng liên hệ
+qua API (200), khách chưa đăng nhập bị từ chối (401). Không lưu giá trị liên hệ
+trong bằng chứng. Bài có nhãn kiểm thử vẫn hiển thị ở trạng thái đã giải quyết.
+
+## Admin trên deployment public
+
+- Tài khoản demo đã được người dùng nâng lên Admin. Đăng nhập qua giao diện
+  thành công, `/auth/me` xác nhận `ADMIN`, trang quản trị mở được và API hàng đợi
+  kiểm duyệt trả 200. Tài khoản Student gọi cùng API bị từ chối với 403.
+- Tạo danh mục `[PA5 TEST]` qua API trả 201 và danh mục có trong catalogue
+  công khai. Sau khi Admin ẩn, catalogue công khai không còn mục đó. Danh sách
+  Admin vẫn ghi mục đã ẩn.
+- Gửi đề nghị thêm trường tổng hợp qua API công khai trả 201 (`PENDING`).
+  Admin từ chối thành công và đọc lại được `REJECTED`. API ghi `email_status:
+  FAILED` khi dùng email thử nghiệm `example.com`, nên lần chạy này xác minh
+  quyết định vẫn được lưu khi gửi thư lỗi. Chưa xác minh thư tới hộp thư thật.
+- Đã thêm adapter Brevo HTTPS cho Render Free. Bộ kiểm thử adapter xác nhận
+  yêu cầu gửi và cách xử lý khi Brevo từ chối. Cần cấu hình key/sender trên
+  Render và thử một yêu cầu mới với hộp thư nhóm sau khi deploy.
+- Hàng đợi hiện rỗng. Chưa kiểm tra giữ/gỡ bài được báo cáo trên bản public.
+
 ## Bàn giao
 
-Tester (#80) có thể dùng URL public ở trên để chạy các ca hệ thống. Claim và
-Admin cần tài khoản riêng. Designer (#81) có thể dùng bằng chứng đăng nhập và
+Tester (#80) có thể dùng URL public ở trên để chạy các ca hệ thống. Nhóm cần
+chốt tài khoản demo riêng để bàn giao giảng viên. Designer (#81) có thể dùng bằng chứng đăng nhập và
 quản lý bài để chuẩn bị demo. Khi nhóm xác nhận tài khoản giảng viên và kênh
 bàn giao riêng, ghi lại trạng thái đã bàn giao mà không đưa mật khẩu vào repo.
