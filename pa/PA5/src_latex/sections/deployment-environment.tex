@@ -1,0 +1,36 @@
+The public deployment follows PA3 ADR-004. Vercel serves the React/Vite
+frontend. The browser calls the Express API on Render over HTTPS. Render uses
+Supabase for PostgreSQL, authentication and private image storage.
+
+\begin{itemize}
+  \item Frontend: \href{https://lostandfound-henna-six.vercel.app}{LostAndFound on Vercel}.
+  \item API: \href{https://lostandfound-45jc.onrender.com/health}{Render health endpoint} and
+        \href{https://lostandfound-45jc.onrender.com/ready}{database readiness endpoint}.
+  \item Code under verification: \href{https://github.com/YongQi241/LOSTANDFOUND/commit/bd11a30adb15cb97d5582c5354fe84409e3a2862}{commit \texttt{bd11a30}}.
+        This is the commit shown in the Render deployment evidence. The live Vercel
+        entry bundle matched a local production build of this commit byte for byte.
+        The Vercel deployment SHA and formal release approval remain to be recorded.
+\end{itemize}
+
+\textbf{Deployment procedure.} Vercel builds from \texttt{src/frontend} with
+\texttt{npm run build} and serves \texttt{dist/}. Its public API base points to Render.
+Render installs build dependencies with \texttt{npm ci --include=dev}, then runs
+\texttt{npm run build} and starts the API with \texttt{npm start}. Render allows the
+Vercel origin through CORS. Database credentials and mail settings belong in the
+corresponding hosting dashboards. The migration identity is used separately by
+the operator. See the \href{https://github.com/YongQi241/LOSTANDFOUND/blob/pa5/deployment-environment/docs/deployment/README.md}{deployment guide} for the settings and sequence.
+
+\textbf{Verification.} The public frontend and API returned successful responses.
+Chromium reached the Render catalogue from Vercel. The team verified login,
+post creation with a PNG, public image loading, editing with image retention,
+self-resolution, hiding an active test post and logout. A read-only Supabase
+check matched the five migration checksums, confirmed two private buckets and
+verified the three restricted runtime identities. The live image URL used that
+Supabase project. See the \href{https://github.com/YongQi241/LOSTANDFOUND/blob/pa5/deployment-environment/docs/deployment/public-verification.md}{public verification record}.
+
+\textbf{Teaching-staff access and remaining checks.} The public site supports
+guest browsing. Separate Student and Admin credentials for staff require private
+handoff. The deployment tests used the Developer's verified Student account.
+Public Claim and Admin checks await the relevant accounts. Email reached the
+test inbox, but the first link redirected to localhost. A fresh email check after
+the SMTP and redirect changes was deferred. School-decision email remains pending.
