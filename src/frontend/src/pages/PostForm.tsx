@@ -7,8 +7,8 @@ import { z } from 'zod';
 import { LockKeyhole, Upload, X } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
 import { useCatalogue } from '../lib/queries';
-import type { Claim, Post, PostImage } from '../lib/types';
-import { BackLink, ErrorNotice, Field, Notice, StatePanel, Submit } from '../components/ui';
+import { incidentLabel, type Claim, type Post, type PostEditDetails, type PostImage } from '../lib/types';
+import { BackLink, ErrorNotice, Field, StatePanel, Submit } from '../components/ui';
 
 const schema = z.object({
   post_type: z.enum(['LOST', 'FOUND']), title: z.string().trim().min(1, 'Nhập tiêu đề.').max(200, 'Tiêu đề tối đa 200 ký tự.'),
@@ -31,15 +31,26 @@ export function PostForm() {
   const catalogue = useCatalogue(); const [files, setFiles] = useState<File[]>([]); const [existing, setExisting] = useState<PostImage[]>([]);
   const [imageError, setImageError] = useState(''); const [error, setError] = useState<unknown>(); const loaded = useRef('');
   const post = useQuery({ queryKey: ['managed-post', id], queryFn: () => api<Post>('/me/posts/' + id), enabled: editing, retry: false });
+  const details = useQuery({
+    queryKey: ['post-edit-details', id],
+    queryFn: ({ signal }) => api<PostEditDetails>('/me/posts/' + id + '/edit-details', { signal }),
+    enabled: editing && post.data?.status === 'ACTIVE', gcTime: 0, staleTime: 0, retry: false, refetchOnWindowFocus: false,
+  });
   const claims = useQuery({ queryKey: ['post-claims', id], queryFn: () => api<Claim[]>('/posts/' + id + '/claims'), enabled: editing, retry: false });
   const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { post_type: 'LOST', title: '', category_id: '', campus_id: '', incident_at: '', description: '', location_detail: '', verification_question: '', contact_value: '', reward_amount: '', private_identifier: '', storage_location: '' } });
   const { reset } = form;
   useEffect(() => {
-    if (!post.data || loaded.current === post.data.post_id) return;
+    if (!post.data || !details.data || loaded.current === post.data.post_id) return;
     const p = post.data; loaded.current = p.post_id;
-    reset({ post_type: p.post_type, title: p.title, category_id: p.category_id, campus_id: p.campus_id, incident_at: localDate(p.incident_at), description: p.description || '', location_detail: p.location_detail || '', verification_question: p.verification_question || '', contact_value: '', reward_amount: p.reward_amount == null ? '' : String(p.reward_amount), private_identifier: '', storage_location: '' });
+    reset({
+      post_type: p.post_type, title: p.title, category_id: p.category_id, campus_id: p.campus_id,
+      incident_at: localDate(p.incident_at), description: p.description || '', location_detail: p.location_detail || '',
+      verification_question: p.verification_question || '', reward_amount: p.reward_amount == null ? '' : String(p.reward_amount),
+      contact_value: details.data.contact_value, private_identifier: details.data.private_identifier ?? '',
+      storage_location: details.data.storage_location ?? '',
+    });
     setExisting(p.images || []); setFiles([]);
-  }, [post.data, reset]);
+  }, [post.data, details.data, reset]);
   const type = form.watch('post_type'); const pendingClaims = claims.data?.some(c => c.status === 'PENDING');
   function addImages(selected: File[]) {
     if (existing.length + files.length + selected.length > 5) { setImageError('Chọn tối đa 5 ảnh.'); return; }
@@ -81,10 +92,12 @@ export function PostForm() {
   if (editing && post.isPending || catalogue.loading) return <StatePanel loading title="Đang chuẩn bị form…" />;
   if (post.error || catalogue.error) return <StatePanel title="Chưa mở được form bài đăng" detail={errorMessage(post.error || catalogue.error)} retry={() => { if (editing) void post.refetch(); void catalogue.retry(); }} />;
   if (editing && post.data?.status !== 'ACTIVE') return <StatePanel title="Bài đăng hiện chỉ được xem" detail="Chỉ có thể sửa bài đang mở."><Link className="button secondary" to="/my-posts">Về bài đăng của tôi</Link></StatePanel>;
+  if (editing && details.isPending) return <StatePanel loading title="Đang tải thông tin liên hệ…" />;
+  if (editing && details.error) return <StatePanel title="Chưa tải được thông tin để sửa bài" detail={errorMessage(details.error)} retry={details.refetch} />;
   const errors = form.formState.errors;
   const field = (name: keyof Values) => ({ id: name, 'aria-invalid': Boolean(errors[name]), 'aria-describedby': errors[name] ? name + '-error' : undefined, ...form.register(name) });
   return <section className="container form-page"><BackLink to={editing ? '/my-posts' : '/'} /><div className="page-heading"><h1>{editing ? 'Sửa bài đăng' : 'Đăng bài'}</h1><p>Bài hiển thị ngay sau khi đăng.</p></div>
-    <ErrorNotice error={error} />{editing && <Notice>Thông tin riêng tư được giữ kín. Khi lưu, hãy nhập lại liên hệ và các chi tiết riêng tư bạn muốn giữ.</Notice>}
+    <ErrorNotice error={error} />
     <form noValidate onSubmit={form.handleSubmit(submit)}>
       <fieldset className="segmented" disabled={editing}><legend className="sr-only">Loại bài đăng</legend>{[['LOST', 'Tôi mất đồ'], ['FOUND', 'Tôi nhặt được']].map(([value, label]) => <label key={value} className={type === value ? 'selected' : ''}><input type="radio" value={value} {...form.register('post_type')} />{label}</label>)}</fieldset>
       {Object.keys(errors).length > 0 && <div className="notice error" role="alert">Còn {Object.keys(errors).length} ô cần sửa. Kiểm tra các thông báo bên dưới.</div>}
@@ -92,7 +105,7 @@ export function PostForm() {
         <Field label="Tiêu đề" name="title" error={errors.title?.message}><input {...field('title')} placeholder="Ví dụ: Ví da màu đen" maxLength={200} /></Field>
         <div className="form-columns three"><Field label="Danh mục" name="category_id" error={errors.category_id?.message}><select {...field('category_id')}><option value="">Chọn danh mục</option>{catalogue.categories.map(c => <option key={c.category_id} value={c.category_id}>{c.name}</option>)}</select></Field>
           <Field label="Cơ sở" name="campus_id" error={errors.campus_id?.message}><select {...field('campus_id')}><option value="">Chọn cơ sở</option>{catalogue.campuses.map(c => <option key={c.campus_id} value={c.campus_id}>{c.name}</option>)}</select></Field>
-          <Field label="Thời gian mất/nhặt đồ" name="incident_at" error={errors.incident_at?.message}><input type="datetime-local" {...field('incident_at')} /></Field></div>
+          <Field label={incidentLabel[type]} name="incident_at" error={errors.incident_at?.message}><input type="datetime-local" {...field('incident_at')} /></Field></div>
         <Field label="Vị trí (không bắt buộc)" name="location_detail" error={errors.location_detail?.message}><input {...field('location_detail')} placeholder="Ví dụ: Căng-tin khu B" maxLength={1000} /></Field>
         <Field label="Mô tả (không bắt buộc)" name="description" error={errors.description?.message}><textarea {...field('description')} rows={4} placeholder="Màu sắc, đặc điểm dễ nhận biết" maxLength={10000} /></Field>
         {type === 'LOST' && <Field label="Hậu tạ (không bắt buộc, VNĐ)" name="reward_amount" error={errors.reward_amount?.message}><input type="number" min="0" step="1000" {...field('reward_amount')} /></Field>}

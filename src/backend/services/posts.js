@@ -10,6 +10,13 @@ export class PostService {
     const page = pageInput.strict().parse(raw);
     return this.db.transaction('api', async r => { actorRequired(await r.actor(actor.user_id)); return r.mine(actor.user_id, page); }, { readOnly: true });
   }
+  async editDetails(actor, postId) {
+    id.parse(postId);
+    return this.db.transaction('api', async r => {
+      actorRequired(await r.actor(actor.user_id));
+      return missing(await r.postEditDetails(actor.user_id, postId));
+    }, { readOnly: true });
+  }
   async read(actor, postId, managed = false) {
     id.parse(postId);
     const result = await this.db.transaction('api', async r => {

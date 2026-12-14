@@ -40,6 +40,53 @@ describe('Real SQL + Express API with deterministic Auth/Storage doubles', () =>
     expect(result.body.data.images).toHaveLength(1);
     expect(result.body.data.images[0]).not.toHaveProperty('object_key');
   });
+  test('TC-02 edit details are uncached and restricted to the eligible owner of an ACTIVE post', async () => {
+    const input = { ...lostInput(), private_identifier: 'Blue lining' };
+    const created = await as('post', '/posts').send(input);
+    expect(created.status).toBe(201);
+    const id = created.body.data.post_id;
+    const path = '/me/posts/' + id + '/edit-details';
+    await claim(id);
+    const result = await as('get', path);
+    expect(result.status).toBe(200);
+    expect(result.headers['cache-control']).toBe('no-store');
+    expect(result.body.data).toEqual({
+      contact_kind: 'PHONE', contact_value: input.contact.value, private_identifier: 'Blue lining', storage_location: null,
+    });
+    expect((await request(f.app).get(path)).status).toBe(401);
+    for (const user of ['claimant', 'admin', 'second', 'banned', 'unverified']) {
+      const denied = await as('get', path, user);
+      expect(denied.status).toBe(403);
+      expect(JSON.stringify(denied.body)).not.toMatch(/0901234567|Blue lining/);
+    }
+    const update = { ...input, title: 'Updated', contact: { kind: 'EMAIL', value: 'edit@example.com' } };
+    expect((await as('put', '/posts/' + id).send(update)).status).toBe(200);
+    expect((await as('get', path)).body.data).toMatchObject({ contact_value: 'edit@example.com', private_identifier: 'Blue lining' });
+    for (const route of ['/posts/' + id, '/me/posts/' + id, '/posts/' + id + '/claims']) {
+      const response = await as('get', route);
+      expect(response.status).toBe(200);
+      expect(JSON.stringify(response.body)).not.toMatch(/edit@example.com|Blue lining|contact_value|private_identifier/);
+    }
+    expect((await as('post', '/posts/' + id + '/resolve')).status).toBe(200);
+    expect((await as('get', path)).status).toBe(403);
+  });
+  test('TC-02 FOUND requires an answer, allows one image and only exposes its presence to the review UI', async () => {
+    const id = await post('FOUND');
+    const path = '/posts/' + id + '/claims';
+    const attach = data => as('post', path, 'second').field('payload', JSON.stringify(data)).attach('evidence', png, 'proof.png');
+    expect((await attach({})).status).toBe(422);
+    const first = await claim(id, 'claimant', { security_answer: 'Blue' });
+    const second = await attach({ security_answer: 'Green' });
+    expect(second.status).toBe(201);
+    const review = await as('get', path);
+    expect(review.body.data).toEqual(expect.arrayContaining([
+      expect.objectContaining({ claim_id: first, has_evidence: false }),
+      expect.objectContaining({ claim_id: second.body.data.claim_id, has_evidence: true }),
+    ]));
+    expect(JSON.stringify(review.body)).not.toMatch(/proof_object_key|claim-evidence|storage.invalid/);
+    expect((await as('get', '/claims/' + first + '/evidence')).status).toBe(404);
+    expect((await as('get', '/claims/' + second.body.data.claim_id + '/evidence')).status).toBe(200);
+  });
   test('TC-DEV-05 forged MIME rejected and uploads not persisted', async () => {
     const before = f.storageObjects.size;
     const response = await as('post', '/posts').field('payload', JSON.stringify({ ...lostInput(), post_type: 'FOUND', verification_question: 'Question' })).attach('images', Buffer.from('fake jpeg'), { filename: 'fake.jpg', contentType: 'image/jpeg' });

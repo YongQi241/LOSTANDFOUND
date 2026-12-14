@@ -26,7 +26,7 @@ async function fillPost(page: Page, title: string) {
   await page.getByLabel('Tiêu đề', { exact: true }).fill(title);
   await page.getByLabel('Danh mục', { exact: true }).selectOption('10000000-0000-4000-8000-000000000003');
   await page.getByLabel('Cơ sở', { exact: true }).selectOption('10000000-0000-4000-8000-000000000002');
-  await page.getByLabel('Thời gian mất/nhặt đồ', { exact: true }).fill('2026-11-10T10:30');
+  await page.getByLabel(/^Thời gian (mất|nhặt) đồ$/).fill('2026-11-10T10:30');
   await page.getByLabel('Thông tin liên hệ', { exact: true }).fill('0901234567');
 }
 test('guest search, composed filters and empty state use the Express API', async ({ page }) => {
@@ -82,14 +82,25 @@ test('registration, resend and verification screens use API and describe next st
 test('LOST zero-image publication, validation and management are integrated', async ({ page }) => {
   await login(page, 'owner', '/posts/new'); await page.getByRole('button', { name: 'Đăng bài', exact: true }).click();
   await expect(page.getByText(/Còn .* ô cần sửa/)).toBeVisible(); await fillPost(page, 'Ví mới kiểm thử giao diện');
+  await expect(page.getByLabel('Thời gian mất đồ', { exact: true })).toBeVisible();
+  await page.getByLabel(/Đặc điểm nhận dạng kín/).fill('Lót vải xanh');
   await page.getByRole('button', { name: 'Đăng bài', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Ví mới kiểm thử giao diện', exact: true })).toBeVisible();
   await expect(page.getByRole('status').filter({ hasText: 'Đã đăng bài thành công.' })).toBeVisible();
   await page.getByRole('link', { name: 'Sửa bài', exact: true }).click(); await page.getByLabel('Tiêu đề', { exact: true }).fill('Ví mới đã cập nhật');
-  await page.getByLabel('Thông tin liên hệ', { exact: true }).fill('0901234567'); await page.getByRole('button', { name: 'Lưu thay đổi' }).click();
+  await expect(page.getByLabel('Thông tin liên hệ', { exact: true })).toHaveValue('0901234567');
+  await expect(page.getByLabel(/Đặc điểm nhận dạng kín/)).toHaveValue('Lót vải xanh');
+  await page.getByRole('button', { name: 'Lưu thay đổi' }).click();
   await expect(page.getByRole('heading', { name: 'Ví mới đã cập nhật' })).toBeVisible();
+  await expect(page.getByText('Thời gian mất đồ', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Sửa bài', exact: true }).click();
+  await expect(page.getByLabel('Thông tin liên hệ', { exact: true })).toHaveValue('0901234567');
+  await expect(page.getByLabel(/Đặc điểm nhận dạng kín/)).toHaveValue('Lót vải xanh');
 });
 test('FOUND requires an image and question, accepts real PNG multipart', async ({ page, request }) => {
   await login(page, 'owner', '/posts/new'); await page.getByLabel('Tôi nhặt được', { exact: true }).check(); await fillPost(page, 'Nhặt được thẻ mới');
+  await expect(page.getByLabel('Thời gian nhặt đồ', { exact: true })).toBeVisible();
+  await page.getByLabel('Thông tin liên hệ', { exact: true }).fill('owner@example.com');
+  await page.getByLabel(/Nơi giữ đồ/).fill('Phòng trực');
   await page.getByLabel('Câu hỏi xác minh', { exact: true }).fill('Dây đeo màu gì?');
   await page.getByRole('button', { name: 'Đăng bài', exact: true }).click(); await expect(page.getByText('Bài nhặt được cần ít nhất 1 ảnh.')).toBeVisible();
   await page.getByLabel('Chọn ảnh hoặc kéo thả vào đây', { exact: false }).setInputFiles({ name: 'item.png', mimeType: 'image/png', buffer: await png(request) });
@@ -98,8 +109,11 @@ test('FOUND requires an image and question, accepts real PNG multipart', async (
   await page.getByRole('link', { name: 'Sửa bài', exact: true }).click();
   await expect(page.getByAltText('Ảnh đã lưu 0', { exact: true }).or(page.getByAltText('Ảnh đã lưu 1', { exact: true }))).toBeVisible();
   await page.getByLabel('Tiêu đề', { exact: true }).fill('Thẻ mới giữ ảnh sau sửa');
-  await page.getByLabel('Thông tin liên hệ', { exact: true }).fill('0901234567'); await page.getByRole('button', { name: 'Lưu thay đổi' }).click();
+  await expect(page.getByLabel('Thông tin liên hệ', { exact: true })).toHaveValue('owner@example.com');
+  await expect(page.getByLabel(/Nơi giữ đồ/)).toHaveValue('Phòng trực');
+  await page.getByRole('button', { name: 'Lưu thay đổi' }).click();
   await expect(page.getByRole('heading', { name: 'Thẻ mới giữ ảnh sau sửa', exact: true })).toBeVisible();
+  await expect(page.getByText('Thời gian nhặt đồ', { exact: true })).toBeVisible();
   await expect(page.getByAltText('Thẻ mới giữ ảnh sau sửa', { exact: true })).toBeVisible();
 });
 
@@ -147,6 +161,32 @@ test('Claim modal traps focus, Escape restores trigger; sending blocks duplicate
   await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
   await trigger.click(); await page.getByLabel('Mô tả nơi nhặt được', { exact: true }).fill('Đã nhặt ở thư viện khu B');
   await dialog.getByRole('button', { name: 'Gửi yêu cầu', exact: true }).click(); await expect(page.getByText('Bạn đã gửi yêu cầu cho bài này.')).toBeVisible();
+});
+test('edit details failure blocks saving until a retry restores the owner contact', async ({ page }) => {
+  await page.route('**/api/me/posts/*/edit-details', route => route.fulfill({ status: 503, json: {} }), { times: 1 });
+  await login(page, 'owner', '/posts/' + wallet + '/edit');
+  await expect(page.getByRole('heading', { name: 'Chưa tải được thông tin để sửa bài' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Lưu thay đổi' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Thử lại' }).click();
+  await expect(page.getByLabel('Thông tin liên hệ', { exact: true })).toHaveValue('0901234567');
+});
+test('FOUND Claim allows optional proof alongside a required answer and shows evidence per Claim', async ({ page, request }) => {
+  await login(page, 'reporter1', '/posts/' + card);
+  await page.getByRole('button', { name: 'Đây là đồ của tôi', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel(/Ảnh bằng chứng/).setInputFiles({ name: 'proof.png', mimeType: 'image/png', buffer: await png(request) });
+  await dialog.getByRole('button', { name: 'Gửi yêu cầu', exact: true }).click();
+  await expect(dialog.getByText('Nhập câu trả lời xác minh.')).toBeVisible();
+  await dialog.getByLabel('Dây đeo có màu gì?').fill('Dây đeo màu đỏ');
+  await dialog.getByRole('button', { name: 'Gửi yêu cầu', exact: true }).click();
+  await expect(page.getByText('Bạn đã gửi yêu cầu cho bài này.')).toBeVisible();
+  await login(page, 'owner', '/posts/' + card + '/claims');
+  const withImage = page.getByRole('article').filter({ hasText: 'Dây đeo màu đỏ' });
+  const withoutImage = page.getByRole('article').filter({ hasText: 'Trần Minh' });
+  await expect(withoutImage).toBeVisible();
+  await expect(withoutImage.getByRole('button', { name: 'Xem ảnh bằng chứng' })).toHaveCount(0);
+  await withImage.getByRole('button', { name: 'Xem ảnh bằng chứng' }).click();
+  await expect(dialog.getByRole('img', { name: 'Bằng chứng người gửi cung cấp' })).toBeVisible();
 });
 test('owner accepts Claim and sees protected contact after confirmation', async ({ page }) => {
   await login(page, 'owner', '/posts/' + card + '/claims'); await expect(page.getByRole('heading', { name: 'Trần Minh', exact: true })).toBeVisible();

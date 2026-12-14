@@ -17,9 +17,11 @@ Owner: Developer (`ngia280206`), issue #76; 2026-12-09.
    only on image metadata for full gallery replacement. Other entities use soft
    closure/append-only history. Migration 004 adds task lease fields; 005 synchronizes
    confirmation/email changes from trusted Auth into profile eligibility.
-3. **Contact rule precedence:** older PA3 allows the owner to read their contact
-   early. BA rule 3 requires an accepted Claim. PA5 follows BA for both parties;
-   write-only private input is resubmitted during full post replacement.
+3. **Contact access and editing (#91 TC-02).** BA rule 3 still governs sharing
+   between parties through the two Claim-related contact endpoints. UC-06
+   requires the owner to edit saved values. A separate, uncached read on
+   `/me/posts/:id/edit-details` restricts form values to the eligible owner of
+   an ACTIVE post. Migration 006 checks ownership and status inside the database.
    Contact reads run in one read-only REPEATABLE READ transaction and use fixed
    search-path SECURITY DEFINER routines. Both ordinary post/claim DTOs omit
    contact values, proof keys, private identifiers and storage locations.
@@ -69,7 +71,7 @@ Owner: Developer (`ngia280206`), issue #76; 2026-12-09.
     testing, Designer review or deployment evidence owned by other members.
 11. **HTTP contract choices:** `GET /auth/me` groups the current-user endpoint
     with Auth. Post/category editing uses full `PUT` payloads rather than partial
-    `PATCH`; the post gallery and write-only private input are replaced together.
+    `PATCH`. The post gallery and private input are replaced together.
     Claim/moderation choices share `/decision` endpoints with action enums, rather
     than separate accept/reject/keep/remove routes. `/admin/moderation` names the
     queue and `/ban` names permanent account locking. These explicit differences
