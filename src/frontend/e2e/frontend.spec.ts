@@ -29,6 +29,21 @@ async function fillPost(page: Page, title: string) {
   await page.getByLabel(/^Thời gian (mất|nhặt) đồ$/).fill('2026-11-10T10:30');
   await page.getByLabel('Thông tin liên hệ', { exact: true }).fill('0901234567');
 }
+test('home loads previews with three public API responses and no per-card detail calls', async ({ page }) => {
+  const calls: string[] = [];
+  page.on('response', response => {
+    const path = new URL(response.url()).pathname;
+    if (path.startsWith('/api/') && response.ok()) calls.push(path);
+  });
+  await page.goto('/');
+  await expect(page.locator('.post-card img')).toHaveCount(4);
+  await expect(page.locator('.post-card img').first()).toHaveJSProperty('complete', true);
+  await expect(page.getByLabel('Lọc theo cơ sở').locator('option').nth(1)).toBeAttached();
+  await expect(page.getByLabel('Lọc theo danh mục').locator('option').nth(1)).toBeAttached();
+  expect(calls.sort()).toEqual(['/api/campuses', '/api/categories', '/api/posts']);
+  await page.getByRole('link', { name: /Thẻ sinh viên HCMUS/ }).click();
+  await expect.poll(() => calls.filter(path => path === '/api/posts/' + card).length).toBe(1);
+});
 test('guest search, composed filters and empty state use the Express API', async ({ page }) => {
   await page.goto('/'); await expect(page.getByRole('link', { name: /Ví da màu đen/ })).toBeVisible();
   await page.getByLabel('Tìm đồ thất lạc').fill('Tai nghe'); await page.getByRole('button', { name: 'Tìm', exact: true }).click();
@@ -54,9 +69,12 @@ test('loading and network-error states are visible and recoverable', async ({ pa
   await page.unroute(pattern); await page.getByRole('button', { name: 'Thử lại' }).click(); await expect(page.getByRole('link', { name: /Ví da màu đen/ })).toBeVisible();
 });
 test('guest protected navigation returns to requested screen after real API login', async ({ page }) => {
+  let profileCalls = 0;
+  page.on('request', req => { if (new URL(req.url()).pathname === '/api/auth/me') profileCalls++; });
   await page.goto('/posts/new'); await expect(page).toHaveURL(/\/login\?returnTo=/);
   await page.getByLabel('Email trường', { exact: true }).fill('owner@student.hcmus.edu.vn'); await page.getByLabel('Mật khẩu', { exact: true }).fill('FixturePass123!');
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Đăng bài', exact: true })).toBeVisible();
+  expect(profileCalls).toBe(1);
   await page.reload(); await expect(page.getByRole('heading', { name: 'Đăng bài', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Đăng xuất', exact: true }).click(); await expect(page.getByRole('link', { name: 'Đăng nhập', exact: true })).toBeVisible();
 });
@@ -160,7 +178,13 @@ test('Claim modal traps focus, Escape restores trigger; sending blocks duplicate
   await page.keyboard.press('Shift+Tab'); expect(await page.evaluate(() => Boolean(document.activeElement?.closest('[role=dialog]')))).toBe(true);
   await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
   await trigger.click(); await page.getByLabel('Mô tả nơi nhặt được', { exact: true }).fill('Đã nhặt ở thư viện khu B');
+  const reads: string[] = [];
+  page.on('request', req => {
+    const path = new URL(req.url()).pathname;
+    if (req.method() === 'GET' && path.startsWith('/api/')) reads.push(path);
+  });
   await dialog.getByRole('button', { name: 'Gửi yêu cầu', exact: true }).click(); await expect(page.getByText('Bạn đã gửi yêu cầu cho bài này.')).toBeVisible();
+  expect(reads).toEqual(['/api/me/claims']);
 });
 test('edit details failure blocks saving until a retry restores the owner contact', async ({ page }) => {
   await page.route('**/api/me/posts/*/edit-details', route => route.fulfill({ status: 503, json: {} }), { times: 1 });

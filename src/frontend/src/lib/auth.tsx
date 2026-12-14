@@ -6,17 +6,20 @@ import type { Actor, Session } from './types';
 import { StatePanel } from '../components/ui';
 
 const AuthContext = createContext<{ actor: Actor | null; loading: boolean; error: unknown; retry: () => unknown; login: (input: { email: string; password: string }) => Promise<Actor>; logout: () => Promise<void> }>({ actor: null, loading: false, error: null, retry: () => {}, login: async () => { throw new Error(); }, logout: async () => {} });
+const profileQuery = (token?: string) => ({
+  queryKey: ['profile', token], queryFn: () => api<Actor>('/auth/me'), staleTime: 30000, retry: false,
+});
 export function AuthProvider({ children }: { children: ReactNode }) {
   const session = useSyncExternalStore(subscribeSession, getSession);
   const client = useQueryClient();
-  const profile = useQuery({ queryKey: ['profile', session?.access_token], queryFn: () => api<Actor>('/auth/me'), enabled: Boolean(session), staleTime: 30000, retry: false });
+  const profile = useQuery({ ...profileQuery(session?.access_token), enabled: Boolean(session) });
   useEffect(() => {
     if (profile.error instanceof ApiError && [401, 403, 404].includes(profile.error.status)) { saveSession(null); client.clear(); }
   }, [profile.error, client]);
   async function login(input: { email: string; password: string }) {
     const tokens = await api<Session>('/auth/login', { method: 'POST', body: input, anonymous: true });
     client.clear(); saveSession(tokens);
-    try { const actor = await api<Actor>('/auth/me'); client.setQueryData(['profile', tokens.access_token], actor); return actor; }
+    try { return await client.fetchQuery(profileQuery(tokens.access_token)); }
     catch (error) { saveSession(null); throw error; }
   }
   async function logout() {

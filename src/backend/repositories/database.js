@@ -11,11 +11,14 @@ export class Database {
       process.stderr.write('Database connection interrupted\n');
     });
   }
+  // A single public SELECT already has a consistent snapshot. Use the API pool
+  // directly so it releases the connection as soon as that statement finishes.
+  publicQuery(callback) { return callback(new Repository(this.pools.api)); }
   async transaction(scope, callback, { readOnly = false } = {}) {
     const client = await this.pools[scope].connect();
     try {
-      await client.query(readOnly ? 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY' : 'BEGIN');
-      await client.query("SET LOCAL lock_timeout = '5s'");
+      const begin = readOnly ? 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY' : 'BEGIN';
+      await client.query(begin + "; SET LOCAL lock_timeout = '5s'");
       const result = await callback(new Repository(client));
       await client.query('COMMIT');
       return result;

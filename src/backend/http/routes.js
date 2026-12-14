@@ -28,7 +28,7 @@ export function routes(services, { rateLimits = true, notifications = true } = {
   router.get('/auth/me', authenticated, respond(req => ({ user_id: req.actor.user_id, full_name: req.actor.full_name,
     role: req.actor.role, status: req.actor.status, is_verified: req.actor.is_verified })));
 
-  router.get('/posts', respond(req => posts.list(req.query)));
+  router.get('/posts', privateResponse, respond(req => posts.list(req.query)));
   router.get('/posts/:id', privateResponse, respond(req => posts.read(null, req.params.id)));
   router.post('/posts', authenticated, upload.array('images', 5), respond(req => posts.create(req.actor, input(req), req.files), 201));
   router.put('/posts/:id', authenticated, upload.array('images', 5), respond(req => posts.update(req.actor, req.params.id, input(req), req.files)));

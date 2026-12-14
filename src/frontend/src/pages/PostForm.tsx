@@ -85,7 +85,9 @@ export function PostForm() {
       }
       files.forEach(file => body.append('images', file));
       const saved = await api<Post>(editing ? '/posts/' + id : '/posts', { method: editing ? 'PUT' : 'POST', body });
-      await client.invalidateQueries({ queryKey: ['posts'] }); client.removeQueries({ queryKey: ['post', saved.post_id] }); client.removeQueries({ queryKey: ['managed-post', saved.post_id] });
+      await Promise.all(['posts', 'my-posts', 'admin-categories'].map(group => client.invalidateQueries({ queryKey: [group] })));
+      client.removeQueries({ queryKey: ['post', saved.post_id] });
+      client.removeQueries({ queryKey: ['managed-post', saved.post_id] });
       navigate('/posts/' + saved.post_id, { state: { success: editing ? 'Đã cập nhật bài đăng.' : 'Đã đăng bài thành công.', managed: true } });
     } catch (e) { setError(e); }
   }

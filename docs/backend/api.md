@@ -33,7 +33,7 @@ Designer/Tester and is not marked done by this backend implementation.
 | `POST /auth/resend` | Guest; rate limited | `{email}`; same generic success message for ineligible/absent users |
 | `GET /auth/me` | Verified active user | Own ID/name/role/status/verification; no contact |
 | `POST /auth/logout` | Verified active user | Current token's session only; local revocation is immediate |
-| `GET /posts` | Guest | Search/filter; public projection, no contact |
+| `GET /posts` | Guest | Public search results include `cover_image` with `image_id`, `url` and `expires_at` for the first image (60 seconds), or `null` when absent or unavailable. No contact details. |
 | `GET /posts/:id` | Guest | Public ACTIVE/RESOLVED detail and short-lived image URLs |
 | `POST /posts` | Verified active user | Post payload + optional images → ACTIVE post DTO |
 | `PUT /posts/:id` | Owner; ACTIVE only | Full replacement of content, private input and gallery; type immutable |

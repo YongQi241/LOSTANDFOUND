@@ -32,3 +32,12 @@ test('signed URL delegates with authorized scope', async () => {
   const signedUrl = jest.fn().mockResolvedValue({ url: 'url' });
   await expect(new MediaService(null, { signedUrl }).signedUrl('claim-evidence', 'key')).resolves.toEqual({ url: 'url' });
 });
+test('previews skip empty pages and sign the whole page in one storage call', async () => {
+  const signedUrls = jest.fn().mockResolvedValue(new Map());
+  const media = new MediaService(null, { signedUrls });
+  await media.postImageUrls([{ object_key: null }]);
+  expect(signedUrls).not.toHaveBeenCalled();
+  await media.postImageUrls([{ object_key: 'a' }, { object_key: null }, { object_key: 'b' }]);
+  expect(signedUrls).toHaveBeenCalledTimes(1);
+  expect(signedUrls).toHaveBeenCalledWith('post-images', ['a', 'b']);
+});

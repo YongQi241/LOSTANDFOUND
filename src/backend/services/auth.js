@@ -53,13 +53,12 @@ export class AuthService {
     ensure(typeof token === 'string' && token.length <= 10000, 401, 'TOKEN_REQUIRED');
     const identity = await this.provider.verify(token);
     return this.db.transaction('auth', async r => {
-      const actor = missing(await r.actor(identity.userId));
+      const { email_matches, session_user_id, expires_at, revoked_at, ...actor } = missing(
+        await r.sessionContext(identity.userId, (identity.user.email || '').toLowerCase(), identity.sessionId));
       ensure(actor.status === 'ACTIVE', 403, 'ACCOUNT_BANNED');
       ensure(identity.user.email_confirmed_at, 403, 'EMAIL_NOT_VERIFIED');
-      const registered = await r.userByEmail((identity.user.email || '').toLowerCase());
-      ensure(registered?.user_id === actor.user_id, 403, 'SCHOOL_IDENTITY_CHANGED');
-      const session = await r.session(identity.sessionId);
-      ensure(session && session.user_id === actor.user_id && !session.revoked_at && Date.parse(session.expires_at) > this.clock(), 401, 'INVALID_SESSION');
+      ensure(email_matches, 403, 'SCHOOL_IDENTITY_CHANGED');
+      ensure(session_user_id === actor.user_id && !revoked_at && Date.parse(expires_at) > this.clock(), 401, 'INVALID_SESSION');
       if (!actor.is_verified) await r.verified(actor.user_id, true);
       return { ...actor, is_verified: true, session_id: identity.sessionId };
     });

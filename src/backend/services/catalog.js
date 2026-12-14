@@ -3,7 +3,7 @@ import { ensure, missing } from '../shared/errors.js';
 
 export class CatalogService {
   constructor(db, integrations) { Object.assign(this, { db, integrations }); }
-  list(kind) { return this.db.transaction('api', r => r[kind](), { readOnly: true }); }
+  list(kind) { return this.db.publicQuery(r => r[kind]()); }
   categories(actor) {
     return this.db.transaction('api', async r => { actorRequired(await r.actor(actor.user_id), true); return r.categories(true); }, { readOnly: true });
   }

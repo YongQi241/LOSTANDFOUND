@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { Flag, ImageIcon, LockKeyhole, MapPin } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
-import { useCatalogue } from '../lib/queries';
+import { invalidatePost, useCatalogue } from '../lib/queries';
 import type { Claim, Contact, Post } from '../lib/types';
 import { dateTime, incidentLabel, reportReasons } from '../lib/types';
 import { BackLink, Badges, ErrorNotice, Field, Modal, Notice, StatePanel, Submit } from '../components/ui';
@@ -57,14 +57,14 @@ function ReportDialog({ post, onSuccess }: { post: Post; onSuccess: () => void }
 export function PostDetail({ managed = false }: { managed?: boolean }) {
   const { id } = useParams(); const { actor } = useAuth(); const location = useLocation(); const navigate = useNavigate(); const catalogue = useCatalogue(); const client = useQueryClient();
   const [selected, setSelected] = useState(0); const [notice, setNotice] = useState('');
-  const post = useQuery({ queryKey: [managed ? 'managed-post' : 'post', id], queryFn: ({ signal }) => api<Post>((managed ? '/me/posts/' : '/posts/') + id, { signal }), staleTime: 40000 });
+  const post = useQuery({ queryKey: [managed ? 'managed-post' : 'post', id], queryFn: ({ signal }) => api<Post>((managed ? '/me/posts/' : '/posts/') + id, { signal, anonymous: !managed }), staleTime: 40000 });
   const own = useQuery({ queryKey: ['managed-post', id], queryFn: () => api<Post>('/me/posts/' + id), enabled: Boolean(actor) && !managed, retry: false });
   const isOwner = managed || Boolean(own.data);
   const mine = useQuery({ queryKey: ['my-claims', id], queryFn: () => api<Claim[]>('/me/claims?post_id=' + id), enabled: Boolean(actor) && !isOwner });
   const pending = mine.data?.some(c => c.status === 'PENDING'); const accepted = mine.data?.some(c => c.status === 'ACCEPTED');
   const ownerClaims = useQuery({ queryKey: ['post-claims', id], queryFn: () => api<Claim[]>('/posts/' + id + '/claims'), enabled: Boolean(actor) && isOwner });
   const acceptedClaim = ownerClaims.data?.find(c => c.status === 'ACCEPTED');
-  const changed = () => { void client.invalidateQueries(); };
+  const changed = () => { void invalidatePost(client, id); };
   if (post.isPending) return <StatePanel loading title="Đang mở bài đăng…" />;
   if (post.error || !post.data) return <StatePanel title="Bài đăng không còn tồn tại" detail={errorMessage(post.error)} retry={() => post.refetch()}><Link to="/" className="button secondary">Về trang chủ</Link></StatePanel>;
   const p = post.data; const images = p.images || []; const campus = catalogue.campuses.find(c => c.campus_id === p.campus_id);
@@ -76,7 +76,7 @@ export function PostDetail({ managed = false }: { managed?: boolean }) {
       {p.description && <div className="post-description"><h2>Mô tả</h2><p>{p.description}</p></div>}
       {p.status === 'RESOLVED' && (accepted || acceptedClaim) ? <ContactBox path={isOwner ? '/claims/' + acceptedClaim?.claim_id + '/contact' : '/posts/' + id + '/contact'} label={isOwner ? 'Liên hệ người nhận đồ' : 'Liên hệ chủ bài'} /> : <div className="privacy-note"><LockKeyhole size={22} aria-hidden="true" /><span>Thông tin liên hệ đang ẩn. Hai bên thấy liên hệ khi một yêu cầu nhận đồ được chấp nhận.</span></div>}
       <div className="detail-actions">{actor && isOwner ? <><Link className="button secondary" to={'/posts/' + id + '/claims'}>Xem yêu cầu nhận đồ</Link>{p.status === 'ACTIVE' && <><Link className="button secondary" to={'/posts/' + id + '/edit'}>Sửa bài</Link><ConfirmAction label="Đánh dấu đã giải quyết" title="Đánh dấu đã giải quyết?" description="Các yêu cầu đang chờ sẽ bị từ chối. Thao tác này không mở thông tin liên hệ." action={() => api('/posts/' + id + '/resolve', { method: 'POST' })} onSuccess={changed} /><ConfirmAction label="Xóa bài" title="Xóa bài đăng?" description="Bài sẽ được ẩn và các yêu cầu đang chờ sẽ bị hủy." danger action={() => api('/posts/' + id, { method: 'DELETE' })} onSuccess={() => { changed(); navigate('/my-posts', { replace: true, state: { success: 'Đã xóa bài đăng.' } }); }} /></>}</> : <>
-        {p.status === 'ACTIVE' && (actor ? pending ? <Notice>Bạn đã gửi yêu cầu cho bài này.</Notice> : <ClaimDialog post={p} onSuccess={() => { setNotice('Đã gửi yêu cầu. Chủ bài sẽ xem xét thông tin của bạn.'); changed(); }} /> : <Link className="button primary" to={'/login?returnTo=' + encodeURIComponent('/posts/' + id)}>{p.post_type === 'FOUND' ? 'Đây là đồ của tôi' : 'Tôi đã nhặt được'}</Link>)}
+        {p.status === 'ACTIVE' && (actor ? pending ? <Notice>Bạn đã gửi yêu cầu cho bài này.</Notice> : <ClaimDialog post={p} onSuccess={() => { setNotice('Đã gửi yêu cầu. Chủ bài sẽ xem xét thông tin của bạn.'); void client.invalidateQueries({ queryKey: ['my-claims'] }); }} /> : <Link className="button primary" to={'/login?returnTo=' + encodeURIComponent('/posts/' + id)}>{p.post_type === 'FOUND' ? 'Đây là đồ của tôi' : 'Tôi đã nhặt được'}</Link>)}
         {actor ? <ReportDialog post={p} onSuccess={() => { setNotice('Đã gửi báo cáo. Cảm ơn bạn giúp cộng đồng an toàn hơn.'); changed(); }} /> : <Link className="button secondary" to={'/login?returnTo=' + encodeURIComponent('/posts/' + id)}>Đăng nhập để báo cáo</Link>}
       </>}</div>
     </article></div>
