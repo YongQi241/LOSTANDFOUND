@@ -16,14 +16,16 @@ export function saveSession(session: Session | null) {
   listeners.forEach(listener => listener());
 }
 export const subscribeSession = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
-export class ApiError extends Error {
+// Only show messages written for the interface. Native fetch errors may be in English.
+export class UserFacingError extends Error {}
+export class ApiError extends UserFacingError {
   constructor(public status: number, public code: string, message: string) { super(message); }
 }
 const messages: Record<string, string> = {
-  INVALID_CREDENTIALS: 'Email hoặc mật khẩu không đúng.', EMAIL_NOT_VERIFIED: 'Bạn cần xác minh email trước khi đăng nhập.',
+  INVALID_CREDENTIALS: 'Địa chỉ thư điện tử hoặc mật khẩu không đúng.', EMAIL_NOT_VERIFIED: 'Bạn cần xác minh địa chỉ thư điện tử trước khi đăng nhập.',
   ACCOUNT_BANNED: 'Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.', LOGIN_LOCKED: 'Bạn đã đăng nhập sai nhiều lần. Vui lòng thử lại sau 15 phút.',
   ALREADY_EXISTS: 'Thông tin này đã tồn tại hoặc bạn đã gửi yêu cầu. Vui lòng kiểm tra lại.',
-  SCHOOL_DOMAIN_NOT_APPROVED: 'Chỉ chấp nhận email của các trường đại học tham gia.',
+  SCHOOL_DOMAIN_NOT_APPROVED: 'Vui lòng dùng địa chỉ thư điện tử do trường đại học tham gia hệ thống cấp.',
   DOMAIN_ALREADY_APPROVED: 'Trường này đã có trong hệ thống.', VALIDATION_ERROR: 'Thông tin chưa hợp lệ. Vui lòng kiểm tra các ô nhập.',
   RULE_VIOLATION: 'Thao tác chưa đáp ứng điều kiện. Kiểm tra trạng thái bài, câu hỏi xác minh và dữ liệu nhập.',
   FORBIDDEN: 'Bạn không có quyền thực hiện thao tác này.', OWNER_REQUIRED: 'Chỉ chủ bài mới thực hiện được thao tác này.',
@@ -32,10 +34,10 @@ const messages: Record<string, string> = {
   IMAGE_COUNT: 'Bài nhặt được cần 1–5 ảnh; bài mất đồ cho phép 0–5 ảnh.', IMAGE_FORMAT: 'Chỉ chấp nhận ảnh JPG hoặc PNG.',
   CLAIM_EVIDENCE_REQUIRED: 'Hãy bổ sung câu trả lời, mô tả hoặc ảnh bằng chứng.',
   AUTH_UNAVAILABLE: 'Dịch vụ đăng nhập tạm thời chưa sẵn sàng. Vui lòng thử lại.',
-  AUTH_REGISTRATION_FAILED: 'Chưa thể tạo tài khoản. Vui lòng thử lại sau.', EMAIL_UNAVAILABLE: 'Chưa gửi được email. Vui lòng thử lại sau.',
+  AUTH_REGISTRATION_FAILED: 'Chưa thể tạo tài khoản. Vui lòng thử lại sau.', EMAIL_UNAVAILABLE: 'Chưa gửi được thư xác minh. Vui lòng thử lại sau.',
   INVALID_VERIFICATION_LINK: 'Liên kết xác minh đã hết hạn hoặc không hợp lệ.', REVERSED_DATE_RANGE: 'Từ ngày phải trước hoặc bằng đến ngày.',
   FUTURE_INCIDENT: 'Thời gian mất hoặc nhặt đồ không được ở tương lai.',
-  SCHOOL_IDENTITY_CHANGED: 'Email tài khoản đã thay đổi. Vui lòng liên hệ quản trị viên.',
+  SCHOOL_IDENTITY_CHANGED: 'Địa chỉ thư điện tử của tài khoản đã thay đổi. Vui lòng liên hệ quản trị viên.',
 };
 function failure(status: number, code: string) {
   return new ApiError(status, code, messages[code] || (status === 401 ? 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.' : status === 429 ? 'Bạn thao tác quá nhanh. Vui lòng thử lại sau.' : status >= 500 ? 'Dịch vụ đang bận. Vui lòng thử lại sau.' : 'Chưa thể thực hiện thao tác. Vui lòng thử lại.'));
@@ -71,4 +73,4 @@ export async function api<T>(path: string, options: { method?: string; body?: un
   }
   return payload.data;
 }
-export const errorMessage = (error: unknown) => error instanceof Error ? error.message : 'Đã xảy ra lỗi. Vui lòng thử lại.';
+export const errorMessage = (error: unknown) => error instanceof UserFacingError ? error.message : 'Đã xảy ra lỗi. Vui lòng thử lại.';
