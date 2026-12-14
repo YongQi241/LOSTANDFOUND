@@ -36,6 +36,7 @@ export function routes(services, { rateLimits = true, notifications = true } = {
   router.delete('/posts/:id', authenticated, respond(req => posts.finish(req.actor, req.params.id, 'DELETE')));
   router.get('/me/posts', authenticated, respond(req => posts.mine(req.actor, req.query)));
   router.get('/me/posts/:id', authenticated, respond(req => posts.read(req.actor, req.params.id, true)));
+  router.get('/me/posts/:id/edit-details', authenticated, respond(req => posts.editDetails(req.actor, req.params.id)));
 
   router.post('/posts/:id/claims', authenticated, upload.array('evidence', 1), respond(req => claims.submit(req.actor, req.params.id, input(req), req.files), 201));
   router.get('/posts/:id/claims', authenticated, respond(req => claims.list(req.actor, req.params.id)));

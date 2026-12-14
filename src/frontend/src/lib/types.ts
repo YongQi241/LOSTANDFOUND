@@ -14,9 +14,11 @@ export interface Claim {
   claim_id: string; post_id: string; claimant_id: string; security_answer: string | null;
   claim_message: string | null; status: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED';
   decision_reason: string | null; submitted_at: string; decided_at: string | null;
-  claimant_name?: string; claimant_status?: string; claimant_verified?: boolean;
+  claimant_name?: string; claimant_status?: string; claimant_verified?: boolean; has_evidence?: boolean;
 }
 export interface Contact { contact_kind: 'PHONE' | 'EMAIL'; contact_value: string }
+export interface PostEditDetails extends Contact { private_identifier: string | null; storage_location: string | null }
+export const incidentLabel = { LOST: 'Thời gian mất đồ', FOUND: 'Thời gian nhặt đồ' };
 export interface SchoolRequest {
   request_id: string; university_name: string; email_domain: string; contact_name: string;
   contact_email: string; notes: string | null; status: 'PENDING' | 'APPROVED' | 'REJECTED';
