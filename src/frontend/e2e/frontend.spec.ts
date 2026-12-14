@@ -10,7 +10,7 @@ const reported = '50000000-0000-4000-8000-000000000005';
 test.beforeEach(async ({ request }) => { const reset = await request.post(backend + '/__test/reset'); expect(reset.ok()).toBe(true); });
 async function login(page: Page, user = 'owner', returnTo?: string) {
   await page.goto('/login' + (returnTo ? '?returnTo=' + encodeURIComponent(returnTo) : ''));
-  await page.getByLabel('Email trường', { exact: true }).fill(user + '@student.hcmus.edu.vn');
+  await page.getByLabel('Thư điện tử của trường', { exact: true }).fill(user + '@student.hcmus.edu.vn');
   await page.getByLabel('Mật khẩu', { exact: true }).fill('FixturePass123!');
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Đăng xuất', exact: true })).toBeVisible();
@@ -44,6 +44,25 @@ test('home loads previews with three public API responses and no per-card detail
   await page.getByRole('link', { name: /Thẻ sinh viên HCMUS/ }).click();
   await expect.poll(() => calls.filter(path => path === '/api/posts/' + card).length).toBe(1);
 });
+test('Vietnamese catalogue labels preserve IDs across filters, post details and forms', async ({ page }) => {
+  const id = '10000000-0000-4000-8000-000000000003';
+  const labels = ['Chìa khóa', 'Khác', 'Thẻ sinh viên', 'Thiết bị điện tử', 'Ví tiền'];
+  await page.route('**/api/campuses', route => route.fulfill({ json: { data: [
+    { campus_id: '10000000-0000-4000-8000-000000000002', name: 'Development campus' },
+    { campus_id: 'main', name: 'Cơ sở chính' },
+  ] } }));
+  await page.goto('/');
+  const filter = page.getByLabel('Lọc theo danh mục');
+  await expect(filter.locator('option')).toHaveText(['Danh mục', ...labels]);
+  await expect(page.getByLabel('Lọc theo cơ sở').locator('option')).toHaveText(['Cơ sở', 'Cơ sở chính', 'Cơ sở thử nghiệm']);
+  await filter.selectOption({ label: 'Ví tiền' });
+  await expect(page).toHaveURL(new RegExp('category_id=' + id));
+  await page.getByRole('link', { name: /Ví da màu đen/ }).click();
+  await expect(page.getByText('Ví tiền', { exact: true })).toBeVisible();
+  await expect(page.getByText('Cơ sở thử nghiệm', { exact: true })).toBeVisible();
+  await login(page, 'owner', '/posts/new');
+  await expect(page.getByLabel('Danh mục', { exact: true }).locator('option')).toHaveText(['Chọn danh mục', ...labels]);
+});
 test('guest search, composed filters and empty state use the Express API', async ({ page }) => {
   await page.goto('/'); await expect(page.getByRole('link', { name: /Ví da màu đen/ })).toBeVisible();
   await page.getByLabel('Tìm đồ thất lạc').fill('Tai nghe'); await page.getByRole('button', { name: 'Tìm', exact: true }).click();
@@ -72,7 +91,7 @@ test('guest protected navigation returns to requested screen after real API logi
   let profileCalls = 0;
   page.on('request', req => { if (new URL(req.url()).pathname === '/api/auth/me') profileCalls++; });
   await page.goto('/posts/new'); await expect(page).toHaveURL(/\/login\?returnTo=/);
-  await page.getByLabel('Email trường', { exact: true }).fill('owner@student.hcmus.edu.vn'); await page.getByLabel('Mật khẩu', { exact: true }).fill('FixturePass123!');
+  await page.getByLabel('Thư điện tử của trường', { exact: true }).fill('owner@student.hcmus.edu.vn'); await page.getByLabel('Mật khẩu', { exact: true }).fill('FixturePass123!');
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Đăng bài', exact: true })).toBeVisible();
   expect(profileCalls).toBe(1);
   await page.reload(); await expect(page.getByRole('heading', { name: 'Đăng bài', exact: true })).toBeVisible();
@@ -80,20 +99,20 @@ test('guest protected navigation returns to requested screen after real API logi
 });
 test('client-side login validation focuses invalid field; credential error is meaningful', async ({ page }) => {
   await page.goto('/login'); await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
-  await expect(page.getByLabel('Email trường', { exact: true })).toBeFocused();
-  await expect(page.getByLabel('Email trường', { exact: true })).toHaveAttribute('aria-describedby', /email-error/);
-  await page.getByLabel('Email trường', { exact: true }).fill('owner@student.hcmus.edu.vn'); await page.getByLabel('Mật khẩu', { exact: true }).fill('incorrect');
-  await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click(); await expect(page.getByRole('alert').filter({ hasText: 'Email hoặc mật khẩu không đúng' })).toBeVisible();
+  await expect(page.getByLabel('Thư điện tử của trường', { exact: true })).toBeFocused();
+  await expect(page.getByLabel('Thư điện tử của trường', { exact: true })).toHaveAttribute('aria-describedby', /email-error/);
+  await page.getByLabel('Thư điện tử của trường', { exact: true }).fill('owner@student.hcmus.edu.vn'); await page.getByLabel('Mật khẩu', { exact: true }).fill('incorrect');
+  await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click(); await expect(page.getByRole('alert').filter({ hasText: 'Địa chỉ thư điện tử hoặc mật khẩu không đúng' })).toBeVisible();
   await accessible(page);
 });
 test('registration, resend and verification screens use API and describe next steps', async ({ page }) => {
   await page.goto('/register'); await page.getByLabel('Họ tên', { exact: true }).fill('Sinh viên thử nghiệm');
-  await page.getByLabel('Email trường', { exact: true }).fill('new-student@student.hcmus.edu.vn'); await page.getByLabel('Mật khẩu', { exact: true }).fill('FixturePass123!');
+  await page.getByLabel('Thư điện tử của trường', { exact: true }).fill('new-student@student.hcmus.edu.vn'); await page.getByLabel('Mật khẩu', { exact: true }).fill('FixturePass123!');
   await page.getByLabel('Xác nhận mật khẩu', { exact: true }).fill('wrong'); await page.getByRole('button', { name: 'Đăng ký', exact: true }).click();
   await expect(page.getByText('Mật khẩu xác nhận không khớp.')).toBeVisible();
   await page.getByLabel('Xác nhận mật khẩu', { exact: true }).fill('FixturePass123!'); await page.getByRole('button', { name: 'Đăng ký', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Kiểm tra hộp thư của bạn' })).toBeVisible();
-  await page.getByRole('button', { name: 'Gửi lại email xác minh' }).click(); await expect(page.getByRole('status')).toContainText('email xác minh đã được gửi');
+  await page.getByRole('button', { name: 'Gửi lại thư xác minh' }).click(); await expect(page.getByRole('status')).toContainText('thư xác minh đã được gửi');
   await page.goto('/auth/confirm?token_hash=expired'); await expect(page.getByRole('heading', { name: 'Liên kết chưa hợp lệ' })).toBeVisible();
   await page.goto('/auth/confirm?token_hash=valid-fixture-hash'); await expect(page.getByRole('heading', { name: 'Xác minh thành công' })).toBeVisible();
 });
@@ -198,7 +217,9 @@ test('FOUND Claim allows optional proof alongside a required answer and shows ev
   await login(page, 'reporter1', '/posts/' + card);
   await page.getByRole('button', { name: 'Đây là đồ của tôi', exact: true }).click();
   const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText('Chưa chọn ảnh')).toBeVisible();
   await dialog.getByLabel(/Ảnh bằng chứng/).setInputFiles({ name: 'proof.png', mimeType: 'image/png', buffer: await png(request) });
+  await expect(dialog.getByText('proof.png')).toBeVisible();
   await dialog.getByRole('button', { name: 'Gửi yêu cầu', exact: true }).click();
   await expect(dialog.getByText('Nhập câu trả lời xác minh.')).toBeVisible();
   await dialog.getByLabel('Dây đeo có màu gì?').fill('Dây đeo màu đỏ');
@@ -217,7 +238,7 @@ test('owner accepts Claim and sees protected contact after confirmation', async 
   await page.getByRole('button', { name: 'Chấp nhận', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('không thể hoàn tác');
   await page.getByRole('dialog').getByRole('button', { name: 'Chấp nhận', exact: true }).click(); await expect(page.getByText('Đã chấp nhận', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Xem liên hệ', exact: true }).click(); await expect(page.getByText('Email: claimant@student.hcmus.edu.vn', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Xem liên hệ', exact: true }).click(); await expect(page.getByText('Thư điện tử: claimant@student.hcmus.edu.vn', { exact: true })).toBeVisible();
   await login(page, 'claimant', '/posts/' + card); await page.getByRole('button', { name: 'Xem liên hệ', exact: true }).click();
   await expect(page.getByText('Điện thoại: 0901234567', { exact: true })).toBeVisible();
 });
@@ -243,7 +264,7 @@ test('school rejection keeps committed decision visible when result email fails'
   await page.getByRole('button', { name: 'Từ chối yêu cầu', exact: true }).click();
   await page.getByLabel('Lý do xử lý', { exact: true }).fill('Cần xác nhận tên miền chính thức');
   await page.getByRole('dialog').getByRole('button', { name: 'Từ chối yêu cầu', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('Chưa gửi được email kết quả');
+  await expect(page.getByRole('status')).toContainText('Chưa gửi được thư thông báo kết quả');
   await expect(page.getByRole('row').filter({ hasText: 'Trường chờ bổ sung' })).toContainText('Đã từ chối');
 });
 test('owner rejects Claim with optional reason and post remains open', async ({ page }) => {
@@ -269,6 +290,18 @@ test('admin reviews a real reported case, validates removal reason and removes p
   await page.getByRole('dialog').getByRole('button', { name: 'Gỡ bài', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Không có bài cần xử lý' })).toBeVisible();
   const result = await page.request.get('/api/posts/' + reported); expect(result.status()).toBe(404);
 });
+test('admin sees the Vietnamese category label and hiding it preserves the stored name', async ({ page }) => {
+  await login(page, 'admin', '/admin/categories');
+  const row = page.getByRole('row').filter({ hasText: 'Thiết bị điện tử' });
+  await row.getByRole('button', { name: 'Sửa', exact: true }).click();
+  await expect(page.getByLabel('Tên danh mục', { exact: true })).toHaveValue('Thiết bị điện tử');
+  await page.keyboard.press('Escape');
+  await row.getByRole('button', { name: 'Ẩn', exact: true }).click();
+  const update = page.waitForRequest(req => req.method() === 'PUT' && req.url().includes('/admin/categories/'));
+  await page.getByRole('dialog').getByRole('button', { name: 'Ẩn', exact: true }).click();
+  expect((await update).postDataJSON()).toEqual({ name: 'Electronics', is_active: false });
+  await expect(row).toContainText('Đã ẩn');
+});
 test('admin creates, edits and hides category; duplicate returns a clear error', async ({ page }) => {
   await login(page, 'admin', '/admin/categories'); await page.getByRole('button', { name: 'Thêm danh mục', exact: true }).click(); await page.getByLabel('Tên danh mục', { exact: true }).fill('Đồ dùng học tập');
   await page.getByRole('button', { name: 'Lưu danh mục', exact: true }).click(); const row = page.getByRole('row').filter({ hasText: 'Đồ dùng học tập' }); await expect(row).toBeVisible();
@@ -277,9 +310,9 @@ test('admin creates, edits and hides category; duplicate returns a clear error',
   await page.getByRole('button', { name: 'Thêm danh mục', exact: true }).click(); await page.getByLabel('Tên danh mục', { exact: true }).fill('Dụng cụ học tập'); await page.getByRole('button', { name: 'Lưu danh mục', exact: true }).click(); await expect(page.getByRole('dialog').getByRole('alert')).toBeVisible();
 });
 test('public school request and admin approval connect end to end', async ({ page }) => {
-  await page.goto('/school-request'); await page.getByLabel('Tên trường', { exact: true }).fill('Trường đại học kiểm thử'); await page.getByLabel('Tên miền email sinh viên', { exact: true }).fill('new-school.edu.vn');
+  await page.goto('/school-request'); await page.getByLabel('Tên trường', { exact: true }).fill('Trường đại học kiểm thử'); await page.getByLabel('Tên miền thư điện tử sinh viên', { exact: true }).fill('new-school.edu.vn');
   await page.getByLabel('Tên cơ sở', { exact: true }).fill('Cơ sở chính'); await page.getByLabel('Địa chỉ', { exact: true }).fill('Địa chỉ tổng hợp');
-  await page.getByLabel('Họ tên người liên hệ', { exact: true }).fill('Đại diện kiểm thử'); await page.getByLabel('Email liên hệ', { exact: true }).fill('rep@example.com');
+  await page.getByLabel('Họ tên người liên hệ', { exact: true }).fill('Đại diện kiểm thử'); await page.getByLabel('Thư điện tử liên hệ', { exact: true }).fill('rep@example.com');
   await page.getByRole('button', { name: 'Gửi đề nghị', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Đã gửi đề nghị thêm trường' })).toBeVisible();
   await login(page, 'admin', '/admin/school-requests'); await page.getByRole('button', { name: 'Trường đại học kiểm thử', exact: true }).click(); await page.getByRole('button', { name: 'Duyệt yêu cầu', exact: true }).click();
   await page.getByLabel('Mã trường', { exact: true }).fill('UITEST'); await page.getByRole('button', { name: 'Xác nhận duyệt', exact: true }).click(); await expect(page.getByRole('row').filter({ hasText: 'Trường đại học kiểm thử' })).toContainText('Đã duyệt');
