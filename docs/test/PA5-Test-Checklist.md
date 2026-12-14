@@ -156,38 +156,38 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 
 **Tìm kiếm, lọc và xem chi tiết** · High · PA4 §4.2
 
-- [ ] 01 · Chuẩn bị bài khác nhau về loại, trường, cơ sở, danh mục, trạng thái và ngày sự việc.
-- [ ] 02 · Tìm từ khóa có kết quả → đúng bài mẫu.
-- [ ] 03 · Thêm bộ lọc cơ sở → chỉ còn bài đúng cơ sở.
-- [ ] 04 · Thêm danh mục → kết quả thỏa cả hai điều kiện.
-- [ ] 05 · Thêm loại LOST rồi đổi sang FOUND → đúng loại đã chọn.
-- [ ] 06 · Thêm khoảng ngày → tất cả điều kiện cùng đúng.
+- [x] 01 · Chuẩn bị bài khác nhau về loại, trường, cơ sở, danh mục, trạng thái và ngày sự việc.
+- [x] 02 · Tìm từ khóa có kết quả → đúng bài mẫu.
+- [x] 03 · Thêm bộ lọc cơ sở → chỉ còn bài đúng cơ sở.
+- [x] 04 · Thêm danh mục → kết quả thỏa cả hai điều kiện.
+- [x] 05 · Thêm loại LOST rồi đổi sang FOUND → đúng loại đã chọn.
+- [x] 06 · Thêm khoảng ngày → tất cả điều kiện cùng đúng.
 
 #### Biên ngày theo giờ Việt Nam
 
-- [ ] 07 · Xóa bộ lọc khác và đặt cả hai ngày là 10/11/2026.
-- [ ] 08 · Đối chiếu sự việc 09/11 lúc 23:59:59 → loại.
-- [ ] 09 · Đối chiếu 10/11 lúc 00:30 UTC+7 → có trong kết quả.
-- [ ] 10 · Đối chiếu 10/11 lúc 23:59:59 → có trong kết quả.
-- [ ] 11 · Đối chiếu 11/11 lúc 00:00 → loại.
-- [ ] 12 · Kiểm tra bài xảy ra 10/11 nhưng đăng 12/11 → vẫn hiện.
-- [ ] 13 · Đặt ngày bắt đầu sau ngày kết thúc → báo lỗi, không gửi truy vấn.
-- [ ] 14 · Chọn tiêu chí không khớp → trạng thái rỗng và có thể sửa bộ lọc.
-- [ ] 15 · Xóa bộ lọc → danh sách trở lại bình thường.
+- [x] 07 · Xóa bộ lọc khác và đặt cả hai ngày là 10/11/2026.
+- [x] 08 · Đối chiếu sự việc 09/11 lúc 23:59:59 → loại.
+- [x] 09 · Đối chiếu 10/11 lúc 00:30 UTC+7 → có trong kết quả.
+- [x] 10 · Đối chiếu 10/11 lúc 23:59:59 → có trong kết quả.
+- [x] 11 · Đối chiếu 11/11 lúc 00:00 → loại.
+- [x] 12 · Kiểm tra bài xảy ra 10/11 nhưng đăng 12/11 → vẫn hiện.
+- [x] 13 · Đặt ngày bắt đầu sau ngày kết thúc → báo lỗi, không gửi truy vấn.
+- [x] 14 · Chọn tiêu chí không khớp → trạng thái rỗng và có thể sửa bộ lọc.
+- [x] 15 · Xóa bộ lọc → danh sách trở lại bình thường.
 
 #### Chi tiết
 
-- [ ] 16 · Dùng Guest mở LOST và FOUND từ danh sách → đúng tiêu đề, ảnh, loại, danh mục, cơ sở, thời gian, mô tả và trạng thái.
-- [ ] 17 · Mở link trực tiếp bằng Guest → đúng bài, không lộ liên hệ trong dữ liệu trả về.
-- [ ] 18 · Guest thử gửi Claim → yêu cầu đăng nhập.
-- [ ] 19 · Guest thử báo cáo → yêu cầu đăng nhập.
-- [ ] 20 · Dùng Student khác mở hai loại bài từ danh sách và từ link → nút thao tác đúng quyền, liên hệ ẩn.
-- [ ] 21 · Dùng chủ bài kiểm tra sửa/xóa → chỉ khi ACTIVE.
-- [ ] 22 · Claimant ACCEPTED đủ điều kiện đọc liên hệ qua API riêng → được phép.
-- [ ] 23 · Mở link công khai bài REPORTED → không lộ nội dung.
-- [ ] 24 · Mở link bài CLOSED → không lộ nội dung.
-- [ ] 25 · Mở ID không tồn tại → có thông báo phù hợp.
-- [ ] 26 · Xóa trạng thái lọc và kết thúc phiên.
+- [x] 16 · Dùng Guest mở LOST và FOUND từ danh sách → đúng tiêu đề, ảnh, loại, danh mục, cơ sở, thời gian, mô tả và trạng thái.
+- [x] 17 · Mở link trực tiếp bằng Guest → đúng bài, không lộ liên hệ trong dữ liệu trả về.
+- [x] 18 · Guest thử gửi Claim → yêu cầu đăng nhập.
+- [x] 19 · Guest thử báo cáo → yêu cầu đăng nhập.
+- [x] 20 · Dùng Student khác mở hai loại bài từ danh sách và từ link → nút thao tác đúng quyền, liên hệ ẩn.
+- [x] 21 · Dùng chủ bài kiểm tra sửa/xóa → chỉ khi ACTIVE.
+- [x] 22 · Claimant ACCEPTED đủ điều kiện đọc liên hệ qua API riêng → được phép.
+- [x] 23 · Mở link công khai bài REPORTED → không lộ nội dung.
+- [x] 24 · Mở link bài CLOSED → không lộ nội dung.
+- [x] 25 · Mở ID không tồn tại → có thông báo phù hợp.
+- [x] 26 · Xóa trạng thái lọc và kết thúc phiên.
 
 [↑ Tester](#tester) · [Mục lục](#phân-công-kiểm-thử)
 
@@ -195,30 +195,30 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 
 **Gửi Claim và bảo vệ bằng chứng** · High · PA4 §4.2
 
-- [ ] 01 · Dùng Student đã xác minh khác chủ bài. Dùng bài riêng cho từng biến thể hợp lệ.
-- [ ] 02 · FOUND · Gửi câu trả lời hợp lệ → Claim PENDING.
-- [ ] 03 · FOUND · Bỏ trống câu trả lời → từ chối.
-- [ ] 04 · LOST · Chỉ mô tả nơi nhặt → PENDING.
-- [ ] 05 · LOST · Chỉ đính kèm ảnh → PENDING.
-- [ ] 06 · LOST · Bỏ cả mô tả và ảnh → từ chối.
-- [ ] 07 · Mở form hợp lệ rồi bấm Hủy → không tạo Claim.
-- [ ] 08 · Chủ bài tự Claim → từ chối.
-- [ ] 09 · Gửi trùng khi có PENDING → chỉ còn một Claim đang chờ.
-- [ ] 10 · Gửi lại sau REJECTED trên bài ACTIVE → tạo PENDING mới, giữ lịch sử cũ.
-- [ ] 11 · Gửi Claim cho bài RESOLVED → bị từ chối.
-- [ ] 12 · Gửi Claim cho bài REPORTED → bị từ chối.
-- [ ] 13 · Gửi Claim cho bài CLOSED → bị từ chối.
-- [ ] 14 · Guest thử gửi → không tạo Claim.
+- [x] 01 · Dùng Student đã xác minh khác chủ bài. Dùng bài riêng cho từng biến thể hợp lệ.
+- [x] 02 · FOUND · Gửi câu trả lời hợp lệ → Claim PENDING.
+- [x] 03 · FOUND · Bỏ trống câu trả lời → từ chối.
+- [x] 04 · LOST · Chỉ mô tả nơi nhặt → PENDING.
+- [x] 05 · LOST · Chỉ đính kèm ảnh → PENDING.
+- [x] 06 · LOST · Bỏ cả mô tả và ảnh → từ chối.
+- [x] 07 · Mở form hợp lệ rồi bấm Hủy → không tạo Claim.
+- [x] 08 · Chủ bài tự Claim → từ chối.
+- [x] 09 · Gửi trùng khi có PENDING → chỉ còn một Claim đang chờ.
+- [x] 10 · Gửi lại sau REJECTED trên bài ACTIVE → tạo PENDING mới, giữ lịch sử cũ.
+- [x] 11 · Gửi Claim cho bài RESOLVED → bị từ chối.
+- [x] 12 · Gửi Claim cho bài REPORTED → bị từ chối.
+- [x] 13 · Gửi Claim cho bài CLOSED → bị từ chối.
+- [x] 14 · Guest thử gửi → không tạo Claim.
 - [ ] 15 · Student chưa xác minh thử gửi → bị chặn.
 - [ ] 16 · Student bị khóa thử gửi → bị chặn.
-- [ ] 17 · Kiểm tra khi Claim còn PENDING → chưa mở liên hệ đối phương.
-- [ ] 18 · Mở bằng chứng với chủ bài → xem được.
-- [ ] 19 · Mở bằng chứng với chính người gửi → xem được.
-- [ ] 20 · Mở bằng chứng bằng Student khác → bị chặn.
-- [ ] 21 · Kiểm tra Guest → không lộ bằng chứng.
-- [ ] 22 · Kiểm tra Admin không liên quan → không tự có quyền xem.
-- [ ] 23 · Nếu bật FR-09, kiểm tra chỉ chủ bài nhận thông báo Claim mới.
-- [ ] 24 · Dọn Claim và ảnh thử sau khi lưu bằng chứng đã che dữ liệu.
+- [x] 17 · Kiểm tra khi Claim còn PENDING → chưa mở liên hệ đối phương.
+- [x] 18 · Mở bằng chứng với chủ bài → xem được.
+- [x] 19 · Mở bằng chứng với chính người gửi → xem được.
+- [x] 20 · Mở bằng chứng bằng Student khác → bị chặn.
+- [x] 21 · Kiểm tra Guest → không lộ bằng chứng.
+- [x] 22 · Kiểm tra Admin không liên quan → không tự có quyền xem.
+- [x] 23 · Nếu bật FR-09, kiểm tra chỉ chủ bài nhận thông báo Claim mới.
+- [x] 24 · Dọn Claim và ảnh thử sau khi lưu bằng chứng đã che dữ liệu.
 
 [↑ Tester](#tester) · [Mục lục](#phân-công-kiểm-thử)
 
@@ -226,35 +226,35 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 
 **Chấp nhận và từ chối Claim** · High · PA4 §4.2
 
-- [ ] 01 · Chuẩn bị hai bài ACTIVE độc lập, mỗi bài có hai Claim PENDING từ B và C. Ghi trạng thái trước khi quyết định.
-- [ ] 02 · Chủ bài mở danh sách Claim → thấy đúng bằng chứng của mỗi Claim.
-- [ ] 03 · Student không phải chủ thử Accept → bị từ chối.
-- [ ] 04 · Student không phải chủ thử Reject → bị từ chối.
-- [ ] 05 · Admin không phải chủ thử Accept → bị từ chối.
-- [ ] 06 · Admin không phải chủ thử Reject → bị từ chối.
-- [ ] 07 · Chủ bài thử quyết định trên bài REPORTED riêng → dữ liệu giữ nguyên.
-- [ ] 08 · Thử quyết định Claim CANCELLED của tài khoản đã bị khóa → dữ liệu giữ nguyên.
+- [x] 01 · Chuẩn bị hai bài ACTIVE độc lập, mỗi bài có hai Claim PENDING từ B và C. Ghi trạng thái trước khi quyết định.
+- [x] 02 · Chủ bài mở danh sách Claim → thấy đúng bằng chứng của mỗi Claim.
+- [x] 03 · Student không phải chủ thử Accept → bị từ chối.
+- [x] 04 · Student không phải chủ thử Reject → bị từ chối.
+- [x] 05 · Admin không phải chủ thử Accept → bị từ chối.
+- [x] 06 · Admin không phải chủ thử Reject → bị từ chối.
+- [x] 07 · Chủ bài thử quyết định trên bài REPORTED riêng → dữ liệu giữ nguyên.
+- [x] 08 · Thử quyết định Claim CANCELLED của tài khoản đã bị khóa → dữ liệu giữ nguyên.
 
 #### AT-03 · Accept
 
-- [ ] 09 · Chủ bài chấp nhận B trên bài thứ nhất → B ACCEPTED.
-- [ ] 10 · Đọc lại bài → RESOLVED.
-- [ ] 11 · Đọc lại Claim C → REJECTED.
-- [ ] 12 · Kiểm tra phản hồi quyết định → không chứa liên hệ.
-- [ ] 13 · B đọc liên hệ chủ bài qua API riêng → thành công.
-- [ ] 14 · Chủ bài đọc liên hệ B qua API riêng → thành công.
-- [ ] 15 · Lặp quyết định B → 409, không tạo tác động mới.
-- [ ] 16 · Thử chấp nhận C → bị từ chối, không đổi trạng thái.
+- [x] 09 · Chủ bài chấp nhận B trên bài thứ nhất → B ACCEPTED.
+- [x] 10 · Đọc lại bài → RESOLVED.
+- [x] 11 · Đọc lại Claim C → REJECTED.
+- [x] 12 · Kiểm tra phản hồi quyết định → không chứa liên hệ.
+- [x] 13 · B đọc liên hệ chủ bài qua API riêng → thành công.
+- [x] 14 · Chủ bài đọc liên hệ B qua API riêng → thành công.
+- [x] 15 · Lặp quyết định B → 409, không tạo tác động mới.
+- [x] 16 · Thử chấp nhận C → bị từ chối, không đổi trạng thái.
 
 #### AT-04 · Reject
 
-- [ ] 17 · Chủ bài từ chối B trên bài thứ hai → B REJECTED.
-- [ ] 18 · Đọc bài thứ hai → vẫn ACTIVE.
-- [ ] 19 · Đọc Claim C → vẫn PENDING.
-- [ ] 20 · Thử xem liên hệ đối phương khi bị từ chối → không được phép.
-- [ ] 21 · Kiểm tra cả hai API liên hệ bằng Guest, Student ngoài cuộc và Admin theo TC-NF-04.
+- [x] 17 · Chủ bài từ chối B trên bài thứ hai → B REJECTED.
+- [x] 18 · Đọc bài thứ hai → vẫn ACTIVE.
+- [x] 19 · Đọc Claim C → vẫn PENDING.
+- [x] 20 · Thử xem liên hệ đối phương khi bị từ chối → không được phép.
+- [x] 21 · Kiểm tra cả hai API liên hệ bằng Guest, Student ngoài cuộc và Admin theo TC-NF-04.
 - [ ] 22 · Nếu bật FR-09, đối chiếu đúng người nhận, đúng quyết định, không trùng.
-- [ ] 23 · Khôi phục hai bài và phiên thử.
+- [x] 23 · Khôi phục hai bài và phiên thử.
 
 [↑ Tester](#tester) · [Mục lục](#phân-công-kiểm-thử)
 
@@ -308,29 +308,29 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 
 **Admin kiểm duyệt và khóa tài khoản** · High · PA4 §4.2
 
-- [ ] 01 · Chuẩn bị ba bài REPORTED độc lập P-A trước ACTIVE, P-R trước RESOLVED có ACCEPTED và P-X có PENDING.
-- [ ] 02 · Student mở Dashboard → từ chối.
-- [ ] 03 · Student thử kiểm duyệt qua API → không đổi dữ liệu.
-- [ ] 04 · Admin đăng nhập và mở hàng đợi → thấy đúng báo cáo.
-- [ ] 05 · KEEP P-A → trở lại ACTIVE và hiện công khai nếu chủ hợp lệ.
-- [ ] 06 · Kiểm tra P-A ra khỏi hàng đợi, báo cáo đã xử lý.
-- [ ] 07 · KEEP P-R → trở lại RESOLVED, không chuyển ACTIVE.
-- [ ] 08 · Kiểm tra P-R ra khỏi hàng đợi, báo cáo đã xử lý và bài hiển thị nếu chủ hợp lệ.
-- [ ] 09 · Thử sửa P-R → bị từ chối.
-- [ ] 10 · Thử gửi Claim mới cho P-R → bị từ chối.
-- [ ] 11 · Đối chiếu liên hệ P-R → chỉ hai bên ACCEPTED đủ điều kiện được xem liên hệ đối phương.
-- [ ] 12 · REMOVE P-X với lý do trống → bị chặn.
-- [ ] 13 · REMOVE P-X kèm lý do → bài đóng và ẩn.
-- [ ] 14 · Đọc Claim P-X → CANCELLED.
-- [ ] 15 · Đối chiếu nhật ký quản trị → đúng bài và lý do.
+- [x] 01 · Chuẩn bị ba bài REPORTED độc lập P-A trước ACTIVE, P-R trước RESOLVED có ACCEPTED và P-X có PENDING.
+- [x] 02 · Student mở Dashboard → từ chối.
+- [x] 03 · Student thử kiểm duyệt qua API → không đổi dữ liệu.
+- [x] 04 · Admin đăng nhập và mở hàng đợi → thấy đúng báo cáo.
+- [x] 05 · KEEP P-A → trở lại ACTIVE và hiện công khai nếu chủ hợp lệ.
+- [x] 06 · Kiểm tra P-A ra khỏi hàng đợi, báo cáo đã xử lý.
+- [x] 07 · KEEP P-R → trở lại RESOLVED, không chuyển ACTIVE.
+- [x] 08 · Kiểm tra P-R ra khỏi hàng đợi, báo cáo đã xử lý và bài hiển thị nếu chủ hợp lệ.
+- [x] 09 · Thử sửa P-R → bị từ chối.
+- [x] 10 · Thử gửi Claim mới cho P-R → bị từ chối.
+- [x] 11 · Đối chiếu liên hệ P-R → chỉ hai bên ACCEPTED đủ điều kiện được xem liên hệ đối phương.
+- [x] 12 · REMOVE P-X với lý do trống → bị chặn.
+- [x] 13 · REMOVE P-X kèm lý do → bài đóng và ẩn.
+- [x] 14 · Đọc Claim P-X → CANCELLED.
+- [x] 15 · Đối chiếu nhật ký quản trị → đúng bài và lý do.
 - [ ] 16 · Thử khóa Student thiếu lý do → bị từ chối.
 - [ ] 17 · Thử khóa Admin khác → bị từ chối.
 - [ ] 18 · Khóa Student thử có lý do hợp lệ → thao tác được ghi nhận.
-- [ ] 19 · Thử phiên cũ → không truy cập được chức năng bảo vệ.
-- [ ] 20 · Tìm bài đang mở của người bị khóa → bài bị ẩn.
-- [ ] 21 · Đọc Claim PENDING do người đó gửi → CANCELLED.
+- [x] 19 · Thử phiên cũ → không truy cập được chức năng bảo vệ.
+- [x] 20 · Tìm bài đang mở của người bị khóa → bài bị ẩn.
+- [x] 21 · Đọc Claim PENDING do người đó gửi → CANCELLED.
 - [ ] 22 · Nếu bật FR-09, đối chiếu người nhận và sự kiện.
-- [ ] 23 · Khôi phục tài khoản và dữ liệu kiểm thử.
+- [x] 23 · Khôi phục tài khoản và dữ liệu kiểm thử.
 
 [↑ Tester](#tester) · [Mục lục](#phân-công-kiểm-thử)
 
@@ -340,52 +340,52 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 
 #### Danh mục
 
-- [ ] 01 · Admin tạo danh mục hợp lệ → thấy trong form đăng bài và bộ lọc.
-- [ ] 02 · Đổi tên danh mục → tên mới được lưu.
-- [ ] 03 · Thử tên trống → từ chối.
-- [ ] 04 · Thử tên trùng → từ chối.
-- [ ] 05 · Ghi ID và tên danh mục của bài cũ, sau đó ẩn danh mục.
-- [ ] 06 · Student mở form tạo bài → danh mục ẩn không còn xuất hiện.
-- [ ] 07 · Thử tạo bài qua API với ID danh mục ẩn → bị từ chối.
-- [ ] 08 · Mở bài cũ → vẫn đúng ID, tên danh mục và dữ liệu.
-- [ ] 09 · Admin hiện lại danh mục → chọn được trên form.
-- [ ] 10 · Student tạo bài bằng danh mục vừa hiện → thành công.
-- [ ] 11 · Lọc theo danh mục → tìm thấy bài.
+- [x] 01 · Admin tạo danh mục hợp lệ → thấy trong form đăng bài và bộ lọc.
+- [x] 02 · Đổi tên danh mục → tên mới được lưu.
+- [x] 03 · Thử tên trống → từ chối.
+- [x] 04 · Thử tên trùng → từ chối.
+- [x] 05 · Ghi ID và tên danh mục của bài cũ, sau đó ẩn danh mục.
+- [x] 06 · Student mở form tạo bài → danh mục ẩn không còn xuất hiện.
+- [x] 07 · Thử tạo bài qua API với ID danh mục ẩn → bị từ chối.
+- [x] 08 · Mở bài cũ → vẫn đúng ID, tên danh mục và dữ liệu.
+- [x] 09 · Admin hiện lại danh mục → chọn được trên form.
+- [x] 10 · Student tạo bài bằng danh mục vừa hiện → thành công.
+- [x] 11 · Lọc theo danh mục → tìm thấy bài.
 
 #### UC-12 · Gửi từ trình duyệt chưa đăng nhập
 
-- [ ] 12 · Mở Đề nghị thêm trường ở chân trang. Chuẩn bị hai trường mới A và B với miền .edu.vn riêng.
-- [ ] 13 · Nhập tên trường A, miền, cơ sở, tên và email liên hệ hợp lệ. Gửi → nhận mã A, PENDING.
-- [ ] 14 · Gửi yêu cầu B độc lập → nhận mã B khác, PENDING.
-- [ ] 15 · Đối chiếu hai mã trong hàng đợi Admin → đủ hai yêu cầu, không dùng yêu cầu tạo sẵn.
-- [ ] 16 · Thử đăng ký với miền chưa duyệt → bị chặn.
-- [ ] 17 · Chỉ bỏ trống tên trường → báo lỗi, không lưu.
-- [ ] 18 · Chỉ bỏ trống miền email sinh viên → báo lỗi, không lưu.
-- [ ] 19 · Chỉ bỏ trống danh sách cơ sở → báo lỗi, không lưu.
-- [ ] 20 · Chỉ bỏ trống tên người liên hệ → báo lỗi, không lưu.
-- [ ] 21 · Chỉ bỏ trống email liên hệ → báo lỗi, không lưu.
-- [ ] 22 · Dùng miền example.com → từ chối.
-- [ ] 23 · Dùng trường đã tồn tại → từ chối.
-- [ ] 24 · Dùng miền đã có yêu cầu PENDING → từ chối.
-- [ ] 25 · Gửi lại nguyên yêu cầu A → không tạo trùng.
-- [ ] 26 · Điền form hợp lệ rồi Hủy → không lưu.
-- [ ] 27 · Kiểm tra số yêu cầu sau các lần thử lỗi → không phát sinh bản ghi sai.
+- [x] 12 · Mở Đề nghị thêm trường ở chân trang. Chuẩn bị hai trường mới A và B với miền .edu.vn riêng.
+- [x] 13 · Nhập tên trường A, miền, cơ sở, tên và email liên hệ hợp lệ. Gửi → nhận mã A, PENDING.
+- [x] 14 · Gửi yêu cầu B độc lập → nhận mã B khác, PENDING.
+- [x] 15 · Đối chiếu hai mã trong hàng đợi Admin → đủ hai yêu cầu, không dùng yêu cầu tạo sẵn.
+- [x] 16 · Thử đăng ký với miền chưa duyệt → bị chặn.
+- [x] 17 · Chỉ bỏ trống tên trường → báo lỗi, không lưu.
+- [x] 18 · Chỉ bỏ trống miền email sinh viên → báo lỗi, không lưu.
+- [x] 19 · Chỉ bỏ trống danh sách cơ sở → báo lỗi, không lưu.
+- [x] 20 · Chỉ bỏ trống tên người liên hệ → báo lỗi, không lưu.
+- [x] 21 · Chỉ bỏ trống email liên hệ → báo lỗi, không lưu.
+- [x] 22 · Dùng miền example.com → từ chối.
+- [x] 23 · Dùng trường đã tồn tại → từ chối.
+- [x] 24 · Dùng miền đã có yêu cầu PENDING → từ chối.
+- [x] 25 · Gửi lại nguyên yêu cầu A → không tạo trùng.
+- [x] 26 · Điền form hợp lệ rồi Hủy → không lưu.
+- [x] 27 · Kiểm tra số yêu cầu sau các lần thử lỗi → không phát sinh bản ghi sai.
 
 #### UC-13 · Quyết định của Admin
 
-- [ ] 28 · Duyệt A → trạng thái được duyệt, có trường, miền và cơ sở tương ứng.
-- [ ] 29 · Thử đăng ký bằng miền A → được phép.
-- [ ] 30 · Kiểm tra thư kết quả của A trong hộp thư thử.
-- [ ] 31 · Từ chối B thiếu lý do → vẫn PENDING.
-- [ ] 32 · Từ chối B kèm lý do → REJECTED, không thêm trường hoặc miền.
-- [ ] 33 · Thử đăng ký bằng miền B → bị từ chối.
-- [ ] 34 · Kiểm tra thư của B → có lý do từ chối.
-- [ ] 35 · Trên dữ liệu riêng, duyệt yêu cầu có miền vừa được duyệt ở yêu cầu khác → không thêm trùng.
+- [x] 28 · Duyệt A → trạng thái được duyệt, có trường, miền và cơ sở tương ứng.
+- [x] 29 · Thử đăng ký bằng miền A → được phép.
+- [x] 30 · Kiểm tra thư kết quả của A trong hộp thư thử.
+- [x] 31 · Từ chối B thiếu lý do → vẫn PENDING.
+- [x] 32 · Từ chối B kèm lý do → REJECTED, không thêm trường hoặc miền.
+- [x] 33 · Thử đăng ký bằng miền B → bị từ chối.
+- [x] 34 · Kiểm tra thư của B → có lý do từ chối.
+- [x] 35 · Trên dữ liệu riêng, duyệt yêu cầu có miền vừa được duyệt ở yêu cầu khác → không thêm trùng.
 - [ ] 36 · Cùng Developer mô phỏng lỗi gửi thư ở local → quyết định vẫn được lưu.
 - [ ] 37 · Khôi phục dịch vụ và gửi lại → xác nhận thư đến, không lặp quyết định.
 - [ ] 38 · Kiểm tra hàng đợi trống → có thông báo phù hợp.
-- [ ] 39 · Student thử quản lý danh mục qua UI và API → bị chặn.
-- [ ] 40 · Student thử xét duyệt trường qua UI và API → bị chặn.
+- [x] 39 · Student thử quản lý danh mục qua UI và API → bị chặn.
+- [x] 40 · Student thử xét duyệt trường qua UI và API → bị chặn.
 - [ ] 41 · Dọn trường và danh mục thử theo quy trình của nhóm. Email UC-13 độc lập FR-09.
 
 [↑ Tester](#tester) · [Mục lục](#phân-công-kiểm-thử)
