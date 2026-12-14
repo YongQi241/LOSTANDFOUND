@@ -9,7 +9,7 @@ export class ClaimService {
   constructor(db, media) { Object.assign(this, { db, media }); }
   async submit(actor, postId, raw, files = []) {
     id.parse(postId);
-    const post = await this.db.transaction('api', r => r.publicPost(postId), { readOnly: true });
+    const post = await this.db.publicQuery(r => r.publicPost(postId));
     missing(post);
     ensure(post.status === 'ACTIVE', 409, 'POST_NOT_ACTIVE');
     const input = validateClaim(post.post_type, raw, files);

@@ -27,6 +27,7 @@ const fixturePng = await sharp({ create: { width: 16, height: 16, channels: 3, b
 const objects = new Map(), identities = new Map(), tokens = new Map(), refreshTokens = new Map();
 let serial = Promise.resolve();
 const db = {
+  publicQuery(callback) { return this.transaction('api', callback, { readOnly: true }); },
   transaction(scope, callback, { readOnly = false } = {}) {
     const operation = async () => {
       try {
@@ -76,6 +77,7 @@ const storage = {
   async upload(bucket, key, bytes) { objects.set(bucket + '/' + key, bytes); },
   async remove(bucket, key) { objects.delete(bucket + '/' + key); },
   async signedUrl(bucket, key) { return { url: 'http://127.0.0.1:3101/__test/image?key=' + encodeURIComponent(bucket + '/' + key), expires_at: new Date(Date.now() + 60000).toISOString() }; },
+  async signedUrls(bucket, keys) { return new Map(await Promise.all(keys.map(async key => [key, await this.signedUrl(bucket, key)]))); },
 };
 const services = compose({}, { db, provider, storage, mail: { async schoolDecision() {} } });
 async function initialize() {

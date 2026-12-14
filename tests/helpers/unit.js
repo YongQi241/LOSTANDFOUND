@@ -15,7 +15,7 @@ export function harness(methods = {}) {
     if (!(key in target)) target[key] = jest.fn().mockResolvedValue(undefined);
     return target[key];
   } });
-  const db = { transaction: jest.fn(async (_scope, fn) => fn(r)) };
+  const db = { publicQuery: jest.fn(fn => fn(r)), transaction: jest.fn(async (_scope, fn) => fn(r)) };
   return { r, db };
 }
 export function tokenSession(userId = ids.user, sessionId = ids.session) {

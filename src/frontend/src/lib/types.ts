@@ -2,8 +2,8 @@ export interface Session { access_token: string; refresh_token: string; expires_
 export interface Actor { user_id: string; full_name: string; role: 'STUDENT' | 'ADMIN'; status: 'ACTIVE' | 'BANNED'; is_verified: boolean }
 export interface Category { category_id: string; name: string; is_active: boolean; post_count: number }
 export interface Campus { campus_id: string; university_id: string; name: string; address: string }
-export interface School { university_id: string; code: string; name: string }
 export interface PostImage { image_id: string; position: number; mime_type: string; url: string; expires_at: string }
+export interface ListedPost extends Post { cover_image: Pick<PostImage, 'image_id' | 'url' | 'expires_at'> | null }
 export interface Post {
   post_id: string; post_type: 'LOST' | 'FOUND'; title: string; description: string | null;
   location_detail: string | null; incident_at: string; campus_id: string; category_id: string;

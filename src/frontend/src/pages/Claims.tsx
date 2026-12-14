@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { api, errorMessage } from '../lib/api';
+import { invalidatePost } from '../lib/queries';
 import type { Claim, Post } from '../lib/types';
 import { claimStatus, dateTime } from '../lib/types';
 import { BackLink, ErrorNotice, Field, Modal, Notice, StatePanel, Submit } from '../components/ui';
@@ -27,7 +28,7 @@ export function Claims() {
   const { id } = useParams(); const client = useQueryClient(); const [notice, setNotice] = useState('');
   const post = useQuery({ queryKey: ['managed-post', id], queryFn: () => api<Post>('/me/posts/' + id), retry: false });
   const claims = useQuery({ queryKey: ['post-claims', id], queryFn: () => api<Claim[]>('/posts/' + id + '/claims'), retry: false });
-  const done = () => { setNotice('Đã xử lý yêu cầu.'); void client.invalidateQueries(); };
+  const done = () => { setNotice('Đã xử lý yêu cầu.'); void invalidatePost(client, id); };
   if (post.isPending || claims.isPending) return <StatePanel loading title="Đang tải yêu cầu nhận đồ…" />;
   if (post.error || claims.error || !post.data) return <StatePanel title="Không thể xem danh sách yêu cầu" detail={errorMessage(post.error || claims.error)} />;
   return <section className="container content-page narrow"><BackLink to="/my-posts">Bài đăng của tôi</BackLink><div className="page-heading"><h1>Yêu cầu nhận đồ</h1><p>{post.data.title}</p></div>{notice && <Notice>{notice}</Notice>}

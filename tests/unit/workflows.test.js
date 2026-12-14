@@ -12,8 +12,9 @@ const admin = { ...actor, role: 'ADMIN' };
 const record = { claim_id: ids.claim, post_id: ids.post, owner_id: ids.user, claimant_id: ids.other, status: 'PENDING', proof_object_key: 'private-proof', contact_value: 'must-not-leak' };
 function context(methods = {}) {
   const f = harness({ actor: jest.fn().mockResolvedValue(actor), post: jest.fn().mockResolvedValue(post), publicPost: jest.fn().mockResolvedValue(post),
-    images: jest.fn().mockResolvedValue([]), claim: jest.fn().mockResolvedValue(record), ...methods });
+    listPosts: jest.fn().mockResolvedValue([]), images: jest.fn().mockResolvedValue([]), claim: jest.fn().mockResolvedValue(record), ...methods });
   const media = { upload: jest.fn().mockResolvedValue([]), cleanup: jest.fn().mockResolvedValue(), signedUrl: jest.fn().mockResolvedValue({ url: 'signed-url' }) };
+  media.postImageUrls = jest.fn().mockResolvedValue(new Map([['hidden', { url: 'signed-url' }]]));
   return { ...f, media, posts: new PostService(f.db, media), claims: new ClaimService(f.db, media) };
 }
 describe('Post and Claim orchestration', () => {
@@ -23,10 +24,22 @@ describe('Post and Claim orchestration', () => {
   });
   test('mine scoped to current actor', async () => { const f = context(); await f.posts.mine(actor, {}); expect(f.r.mine).toHaveBeenCalledWith(ids.user, { page: 1, limit: 20 }); });
   test('public details never return object keys or private contact', async () => {
-    const f = context({ publicPost: async () => ({ ...post, contact_value: 'private' }), images: async () => [{ image_id: ids.claim, position: 1, mime_type: 'image/png', object_key: 'hidden' }] });
+    const f = context({ publicPostWithImages: async () => ({ ...post, contact_value: 'private',
+      images: [{ image_id: ids.claim, position: 1, mime_type: 'image/png', object_key: 'hidden' }] }) });
     const output = await f.posts.read(null, ids.post);
     expect(JSON.stringify(output)).not.toMatch(/hidden|contact_value|object_key|owner_id/);
     expect(output.images[0].url).toBe('signed-url');
+  });
+  test('list maps previews by key, tolerates unavailable storage and omits private fields', async () => {
+    const rows = [{ ...post, image_id: ids.claim, object_key: 'missing' },
+      { ...post, post_id: ids.other, image_id: ids.user, object_key: 'hidden', contact_value: 'private' }];
+    const f = context({ listPosts: async () => rows });
+    const list = await f.posts.list({});
+    expect(list.map(item => item.cover_image)).toEqual([null, { image_id: ids.user, url: 'signed-url' }]);
+    expect(JSON.stringify(list)).not.toMatch(/hidden|missing|object_key|owner_id|contact_value/);
+    expect(f.media.postImageUrls).toHaveBeenCalledTimes(1);
+    f.media.postImageUrls.mockRejectedValueOnce({ code: 'STORAGE_UNAVAILABLE' });
+    expect((await f.posts.list({})).map(item => item.cover_image)).toEqual([null, null]);
   });
   test('owner can read managed history', async () => { const f = context(); await expect(f.posts.read(actor, ids.post, true)).resolves.toMatchObject({ post_id: ids.post }); });
   test('other user cannot read managed history', async () => { const f = context({ post: async () => ({ ...post, owner_id: ids.other }) }); await expect(f.posts.read(actor, ids.post, true)).rejects.toMatchObject({ status: 403 }); });

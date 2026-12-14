@@ -4,16 +4,17 @@ import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { ImageIcon, MapPin, Search, SlidersHorizontal } from 'lucide-react';
 import { api, errorMessage } from '../lib/api';
 import { useCatalogue } from '../lib/queries';
-import type { Post } from '../lib/types';
+import type { ListedPost } from '../lib/types';
 import { dateTime } from '../lib/types';
 import { Badges, Pagination, StatePanel } from '../components/ui';
 import { SignedImage } from '../components/SignedImage';
 
-export function PostCard({ post, campus, returnTo = '/' }: { post: Post; campus: string; returnTo?: string }) {
-  const detail = useQuery({ queryKey: ['post', post.post_id], queryFn: ({ signal }) => api<Post>('/posts/' + post.post_id, { signal }), staleTime: 40000 });
-  const image = detail.data?.images?.[0];
+function PostCard({ post, campus, returnTo, refresh }: {
+  post: ListedPost; campus: string; returnTo: string; refresh: () => Promise<unknown>;
+}) {
+  const image = post.cover_image;
   return <article className="post-card"><Link to={'/posts/' + post.post_id} state={{ returnTo }} className="card-link">
-    <div className="card-photo">{image ? <SignedImage key={image.image_id} src={image.url} alt={post.title} lazy retry={() => detail.refetch()} /> : <ImageIcon size={44} strokeWidth={1} aria-hidden="true" />}</div>
+    <div className="card-photo">{image ? <SignedImage key={image.image_id} src={image.url} alt={post.title} lazy retry={refresh} /> : <ImageIcon size={44} strokeWidth={1} aria-hidden="true" />}</div>
     <div className="card-body"><Badges post={post} /><h2>{post.title}</h2><p><MapPin size={15} aria-hidden="true" />{campus || 'Cơ sở trường'}</p><time dateTime={post.incident_at}>{dateTime(post.incident_at)}</time></div>
   </Link></article>;
 }
@@ -22,7 +23,10 @@ export function Home() {
   const [rangeError, setRangeError] = useState(''); const catalogue = useCatalogue();
   const page = Math.max(1, Number(params.get('page') || 1) || 1);
   const queryString = params.toString();
-  const posts = useQuery({ queryKey: ['posts', queryString], queryFn: ({ signal }) => api<Post[]>('/posts?' + queryString, { signal }), placeholderData: keepPreviousData });
+  const posts = useQuery({ queryKey: ['posts', queryString], queryFn: ({ signal }) => api<ListedPost[]>('/posts?' + queryString, { signal, anonymous: true }), placeholderData: keepPreviousData });
+  // Expired images on the same page can share a single in-flight refresh.
+  const refresh = () => posts.refetch({ cancelRefetch: false });
+  const campusNames = new Map(catalogue.campuses.map(c => [c.campus_id, c.name]));
   const update = (key: string, value: string) => { const next = new URLSearchParams(params); if (value) next.set(key, value); else next.delete(key); next.delete('page'); setParams(next); };
   const clear = () => { setRangeError(''); setParams({}); };
   return <div className="home-page"><section className="hero container"><p className="eyebrow">KẾT NỐI CỘNG ĐỒNG ĐẠI HỌC</p><h1>Bạn đang tìm gì?</h1><p className="hero-copy">Đồ thất lạc ở các trường trong khu vực, cập nhật mỗi ngày.</p>
@@ -37,7 +41,7 @@ export function Home() {
       <button className="link-button clear-filters" onClick={clear}>Xóa bộ lọc</button></div>
       <div aria-live="polite">{catalogue.error && <p role="alert" className="field-error">Chưa tải được bộ lọc. <button className="link-button" onClick={() => { void catalogue.retry(); }}>Thử lại bộ lọc</button></p>}</div><div className="results-heading"><h2>{params.size ? 'Kết quả tìm kiếm' : 'Bài đăng mới nhất'}</h2><span aria-live="polite">{posts.isFetching ? 'Đang cập nhật…' : posts.data ? `${posts.data.length} bài trên trang này` : ''}</span></div>
       {posts.isPending ? <StatePanel loading title="Đang tìm đồ…" /> : posts.error ? <StatePanel title="Chưa tải được bài đăng" detail={errorMessage(posts.error)} retry={() => posts.refetch()} /> : !posts.data?.length ? <StatePanel title="Chưa có bài nào khớp" detail="Thử bỏ bớt bộ lọc hoặc dùng từ khóa ngắn hơn."><button className="button primary" onClick={clear}>Xóa bộ lọc</button></StatePanel> : <>
-        <div className="post-grid" aria-busy={posts.isFetching}>{posts.data.map(post => <PostCard key={post.post_id} post={post} campus={catalogue.campuses.find(c => c.campus_id === post.campus_id)?.name || ''} returnTo={'/?' + params.toString()} />)}</div>
+        <div className="post-grid" aria-busy={posts.isFetching}>{posts.data.map(post => <PostCard key={post.post_id} post={post} campus={campusNames.get(post.campus_id) || ''} returnTo={'/?' + queryString} refresh={refresh} />)}</div>
         <Pagination page={page} hasNext={posts.data.length === 20} setPage={value => { const next = new URLSearchParams(params); next.set('page', String(value)); setParams(next); }} />
       </>}
     </section>

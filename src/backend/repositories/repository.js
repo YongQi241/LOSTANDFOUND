@@ -31,6 +31,15 @@ export class Repository {
     await this.rows('UPDATE app.users SET failed_login_count=$2,login_locked_until=$3 WHERE user_id=$1', [id, count, until]);
   }
   async session(id) { return this.one('SELECT session_id,user_id,expires_at,revoked_at FROM app.sessions WHERE session_id=$1', [id]); }
+  async sessionContext(userId, email, sessionId) {
+    // Keep missing identities/sessions distinguishable without reading the email into JS.
+    return this.one(`SELECT u.user_id,u.full_name,u.role,u.status,u.is_verified,
+        c.university_email=$2 AS email_matches,
+        s.user_id AS session_user_id,s.expires_at,s.revoked_at
+      FROM app.users u LEFT JOIN private.user_contacts c ON c.user_id=u.user_id
+      LEFT JOIN app.sessions s ON s.session_id=$3 AND s.user_id=u.user_id
+      WHERE u.user_id=$1`, [userId, email, sessionId]);
+  }
   async saveSession(sessionId, userId, expiresAt) {
     await this.rows(`INSERT INTO app.sessions(session_id,user_id,expires_at) VALUES($1,$2,$3)
       ON CONFLICT(session_id) DO UPDATE SET expires_at=EXCLUDED.expires_at
@@ -39,6 +48,12 @@ export class Repository {
   async revokeSession(id) { await this.rows('UPDATE app.sessions SET revoked_at=clock_timestamp() WHERE session_id=$1 AND revoked_at IS NULL', [id]); }
   async post(id, lock = false) { return this.one('SELECT * FROM app.posts WHERE post_id=$1' + (lock ? ' FOR UPDATE' : ''), [id]); }
   async publicPost(id) { return this.one('SELECT * FROM app.public_posts WHERE post_id=$1', [id]); }
+  async publicPostWithImages(id) {
+    return this.one(`SELECT p.*, ARRAY(
+      SELECT json_build_object('image_id',i.image_id,'position',i.position,'mime_type',i.mime_type,'object_key',i.object_key)
+      FROM app.post_images i WHERE i.post_id=p.post_id ORDER BY i.position
+    ) AS images FROM app.public_posts p WHERE p.post_id=$1`, [id]);
+  }
   async images(postId) { return this.rows('SELECT image_id,position,object_key,mime_type,size_bytes FROM app.post_images WHERE post_id=$1 ORDER BY position', [postId]); }
   async listPosts(input) {
     const params = [], where = [];
@@ -48,9 +63,17 @@ export class Repository {
     add(input.from, 'p.incident_at>=?'); add(input.until, 'p.incident_at<?');
     add(input.q, "p.post_id IN (SELECT post_id FROM app.posts WHERE search_vector @@ plainto_tsquery('simple',?))");
     params.push(input.limit, (input.page - 1) * input.limit);
-    return this.rows(`SELECT p.* FROM app.public_posts p JOIN app.campuses c USING(campus_id)
-      ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-      ORDER BY p.created_at DESC,p.post_id DESC LIMIT $${params.length - 1} OFFSET $${params.length}`, params);
+    return this.rows(`SELECT page.*, cover.image_id, cover.object_key FROM (
+        SELECT p.* FROM app.public_posts p
+        ${input.university_id ? 'JOIN app.campuses c USING(campus_id)' : ''}
+        ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
+        ORDER BY p.created_at DESC,p.post_id DESC LIMIT $${params.length - 1} OFFSET $${params.length}
+      ) page
+      LEFT JOIN LATERAL (
+        SELECT i.image_id,i.object_key FROM app.post_images i
+        WHERE i.post_id=page.post_id ORDER BY i.position LIMIT 1
+      ) cover ON true
+      ORDER BY page.created_at DESC,page.post_id DESC`, params);
   }
   async mine(actor, page) {
     return this.rows(`SELECT ${postFields.join(',')} FROM app.posts WHERE owner_id=$1
