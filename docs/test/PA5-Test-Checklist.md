@@ -448,15 +448,15 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 
 **Chuyển HTTP sang HTTPS** · High · PA4 §4.2
 
-- [ ] 01 · Chuẩn bị URL staging. Với mỗi URL HTTP sau, dùng curl -sI và kiểm tra 301/302/307/308 cùng Location HTTPS giữ nguyên host và đường dẫn.
-- [ ] 02 · Kiểm tra trang chủ.
-- [ ] 03 · Kiểm tra link chi tiết bài.
-- [ ] 04 · Kiểm tra API /health.
-- [ ] 05 · Kiểm tra API /posts?page=1 và tham số trang.
-- [ ] 06 · Gọi HTTPS /health bằng curl không bỏ qua xác minh chứng chỉ → 200, không lỗi TLS.
-- [ ] 07 · Mở Chrome DevTools Network và đăng nhập bằng HTTPS → request đều dùng HTTPS.
-- [ ] 08 · Tìm kiếm và mở bài có ảnh → API, ảnh và file tĩnh đều HTTPS.
-- [ ] 09 · Kiểm tra Console → không có Mixed Content.
+- [x] 01 · Chuẩn bị URL staging. Với mỗi URL HTTP sau, dùng curl -sI và kiểm tra 301/302/307/308 cùng Location HTTPS giữ nguyên host và đường dẫn.
+- [x] 02 · Kiểm tra trang chủ.
+- [x] 03 · Kiểm tra link chi tiết bài.
+- [x] 04 · Kiểm tra API /health.
+- [x] 05 · Kiểm tra API /posts?page=1 và tham số trang.
+- [x] 06 · Gọi HTTPS /health bằng curl không bỏ qua xác minh chứng chỉ → 200, không lỗi TLS.
+- [x] 07 · Mở Chrome DevTools Network và đăng nhập bằng HTTPS → request đều dùng HTTPS.
+- [x] 08 · Tìm kiếm và mở bài có ảnh → API, ảnh và file tĩnh đều HTTPS.
+- [x] 09 · Kiểm tra Console → không có Mixed Content.
 - [ ] 10 · Lặp trên bản triển khai chính thức trong phạm vi được phép. Lưu kết quả và lệnh tái sử dụng.
 
 [↑ Tester](#tester) · [Mục lục](#phân-công-kiểm-thử)
@@ -464,16 +464,17 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 ### TC-NF-10
 
 **Uptime tuần 10–11** · High · PA4 §4.2
+M1 = lostandfound frontend - - M2 = lostandfound backend
 
-- [ ] 01 · Xác nhận với Developer endpoint nào thực sự kiểm tra DB. PA4 dùng /health. Nếu chỉ /ready kiểm tra DB, ghi chênh lệch và chốt cách đo trước khi kết luận.
-- [ ] 02 · Cấu hình M1 theo URL API đã chốt và M2 cho trang chủ HTTPS, mỗi 5 phút.
-- [ ] 03 · Kiểm tra cảnh báo gửi đến Developer và Tester. Thử monitor trước kỳ đo 2–3 ngày.
-- [ ] 04 · Ghi mốc bắt đầu 00:00 ngày đầu tuần 10 và múi giờ.
-- [ ] 05 · Giữ cả hai monitor hoạt động liên tục, kể cả bảo trì và deploy.
-- [ ] 06 · Với từng lần gián đoạn, ghi issue có giờ bắt đầu, thời lượng, nguyên nhân và xử lý.
-- [ ] 07 · Cuối tuần 10 xuất báo cáo tạm → ghi Pending nếu chưa đủ kỳ.
-- [ ] 08 · Cuối tuần 11 lúc 23:59 xuất báo cáo từng monitor, đối chiếu khoảng 4.032 lần kiểm tra mỗi monitor và các issue.
-- [ ] 09 · Đánh giá M1 riêng → uptime ≥ 99%.
+- [x] 01 · Xác nhận với Developer endpoint nào thực sự kiểm tra DB. PA4 dùng /health. Nếu chỉ /ready kiểm tra DB, ghi chênh lệch và chốt cách đo trước khi kết luận.
+- [x] 02 · Cấu hình M1 theo URL API đã chốt và M2 cho trang chủ HTTPS, mỗi 5 phút.
+- [x] 03 · Kiểm tra cảnh báo gửi đến Developer và Tester. Thử monitor trước kỳ đo 2–3 ngày.
+- [x] 04 · Ghi mốc bắt đầu 00:00 ngày đầu tuần 10 và múi giờ.
+- [x] 05 · Giữ cả hai monitor hoạt động liên tục, kể cả bảo trì và deploy.
+- [x] 06 · Với từng lần gián đoạn, ghi issue có giờ bắt đầu, thời lượng, nguyên nhân và xử lý.
+- [x] 07 · Cuối tuần 10 xuất báo cáo tạm → ghi Pending nếu chưa đủ kỳ.
+- [x] 08 · Cuối tuần 11 lúc 23:59 xuất báo cáo từng monitor, đối chiếu khoảng 4.032 lần kiểm tra mỗi monitor và các issue.
+- [x] 09 · Đánh giá M1 riêng → uptime ≥ 99%.
 - [ ] 10 · Đánh giá M2 riêng → uptime ≥ 99%.
 - [ ] 11 · Chốt kết quả sau đủ 14 ngày và duy trì monitor đến hết demo.
 
