@@ -12,8 +12,9 @@ export function invalidatePost(client: QueryClient, id: string | undefined) {
 }
 
 export function useCatalogue() {
-  const categories = useQuery({ queryKey: ['categories'], queryFn: ({ signal }) => api<Category[]>('/categories', { signal, anonymous: true }), select: categoryOptions, staleTime: 60000 });
-  const campuses = useQuery({ queryKey: ['campuses'], queryFn: ({ signal }) => api<Campus[]>('/campuses', { signal, anonymous: true }), select: campusOptions, staleTime: 60000 });
+  // Let remounted screens reuse in-flight public catalogue requests.
+  const categories = useQuery({ queryKey: ['categories'], queryFn: () => api<Category[]>('/categories', { anonymous: true }), select: categoryOptions, staleTime: 60000 });
+  const campuses = useQuery({ queryKey: ['campuses'], queryFn: () => api<Campus[]>('/campuses', { anonymous: true }), select: campusOptions, staleTime: 60000 });
   return { categories: categories.data || [], campuses: campuses.data || [],
     loading: categories.isPending || campuses.isPending, error: categories.error || campuses.error,
     retry: () => Promise.all([categories, campuses].filter(query => query.isError).map(query => query.refetch())) };

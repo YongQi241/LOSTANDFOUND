@@ -68,7 +68,10 @@ export class AuthService {
     const response = await this.provider.refresh(token);
     const identity = sessionIdentity(response.session);
     return this.db.transaction('auth', async r => {
-      actorRequired(await r.actor(identity.userId, true));
+      const actor = await r.actor(identity.userId, true);
+      ensure(actor?.status !== 'BANNED', 403, 'ACCOUNT_BANNED');
+      ensure(actor?.is_verified !== false, 403, 'EMAIL_NOT_VERIFIED');
+      actorRequired(actor);
       const current = await r.session(identity.sessionId);
       ensure(current && !current.revoked_at && current.user_id === identity.userId, 401, 'SESSION_REVOKED');
       await r.saveSession(identity.sessionId, identity.userId, identity.expiresAt);

@@ -1,0 +1,13 @@
+.date-control { position: relative; min-width: 0; }
+.date-control input { width: 100%; padding-right: 42px; }
+.date-control .icon-button { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); color: var(--brand); }
+.vi-calendar { width: fit-content; margin: auto; max-width: 100%; }
+.vi-calendar .rdp-root { --rdp-accent-color: var(--brand); --rdp-day-width: min(44px, (100vw - 96px) / 7); --rdp-day-height: var(--rdp-day-width); --rdp-day_button-width: var(--rdp-day-width); --rdp-day_button-height: var(--rdp-day-height); }
+.vi-calendar .rdp-weekday { opacity: 1; color: var(--muted); }
+.vi-calendar .rdp-caption_label { font-size: 15px; }
+.vi-calendar .rdp-selected .rdp-day_button { color: white; background: var(--brand); }
+.time-choice { display: flex; gap: 10px; align-items: end; justify-content: space-between; margin-top: 12px; flex-wrap: wrap; }
+.time-choice > div { display: grid; gap: 4px; font-size: 14px; }
+.time-choice select { width: 76px; padding: 8px; }
+.time-choice .button { padding-inline: 12px; }
+@media (max-width: 400px) { .time-choice .button { width: 100%; } }

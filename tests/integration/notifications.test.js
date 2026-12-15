@@ -129,6 +129,7 @@ test('a failed notification write rolls back the Claim in the same transaction',
 });
 test('notifications can be disabled explicitly for an operational rollback', async () => {
   const app = createApp(f.services, { notifications: false, rateLimits: false });
+  expect((await request(app).get('/notifications/claim-cancellations').auth(f.token('owner'), { type: 'bearer' })).status).toBe(404);
   for (const [method, path] of [['get', '/notifications'], ['get', '/notifications/unread-count'], ['patch', '/notifications/' + randomUUID() + '/read']]) {
     expect((await request(app)[method](path).auth(f.token('owner'), { type: 'bearer' })).status).toBe(404);
   }

@@ -72,6 +72,31 @@ test('guest search, composed filters and empty state use the Express API', async
   await page.getByRole('button', { name: 'Xóa bộ lọc', exact: true }).first().click();
   await expect(page.getByRole('link', { name: /Thẻ sinh viên HCMUS/ })).toBeVisible(); await accessible(page);
 });
+test('Vietnamese calendar and 24-hour picker work independently of browser language', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 840 });
+  await page.goto('/');
+  await page.getByText('Thời gian', { exact: true }).click();
+  await page.getByLabel('Từ ngày', { exact: true }).fill('31/02/2026');
+  await page.getByRole('button', { name: 'Áp dụng' }).click();
+  await expect(page.getByRole('alert')).toContainText('Nhập ngày hợp lệ');
+  await page.getByLabel('Từ ngày', { exact: true }).fill('10/11/2026');
+  await page.getByRole('button', { name: 'Chọn từ ngày' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('grid')).toHaveAccessibleName('Tháng 11 năm 2026');
+  await expect(dialog.getByRole('button', { name: 'Tháng sau' })).toBeVisible();
+  await expect(dialog.getByText('T2', { exact: true })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: /November|[A-Z][a-z]+day/ })).toHaveCount(0);
+  await dialog.getByRole('button', { name: /11 tháng 11/ }).click();
+  await expect(page.getByLabel('Từ ngày', { exact: true })).toHaveValue('11/11/2026');
+  await login(page, 'owner', '/posts/new');
+  await page.getByLabel('Thời gian mất đồ', { exact: true }).fill('10/11/2026 08:00');
+  await page.getByRole('button', { name: 'Chọn thời gian mất đồ' }).click();
+  await dialog.getByLabel('Giờ', { exact: true }).selectOption('17');
+  await dialog.getByLabel('Phút', { exact: true }).selectOption('35');
+  await dialog.getByRole('button', { name: 'Xác nhận' }).click();
+  await expect(page.getByLabel('Thời gian mất đồ', { exact: true })).toHaveValue('10/11/2026 17:35');
+  await noOverflow(page);
+});
 test('date range validates before applying and filters incident dates', async ({ page }) => {
   await page.goto('/'); await page.getByText('Thời gian', { exact: true }).click();
   await page.getByLabel('Từ ngày', { exact: true }).fill('2026-11-11'); await page.getByLabel('Đến ngày', { exact: true }).fill('2026-11-10');
@@ -177,10 +202,59 @@ test('moderation KEEP restores the public post', async ({ page }) => {
   await page.goto('/posts/' + reported); await expect(page.getByRole('heading', { name: 'Bài đăng cần kiểm duyệt', exact: true })).toBeVisible();
 });
 
+test('TC-04 shows banned and unverified states at login', async ({ page }) => {
+  for (const [user, message] of [['banned', 'Tài khoản đã bị khóa'], ['unverified', 'Tài khoản chưa xác minh']]) {
+    await page.goto('/login?returnTo=/posts/' + card);
+    await page.getByLabel('Thư điện tử của trường').fill(user + '@student.hcmus.edu.vn');
+    await page.getByLabel('Mật khẩu', { exact: true }).fill('FixturePass123!');
+    await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText(message);
+    await expect(page.getByRole('button', { name: 'Đây là đồ của tôi' })).toHaveCount(0);
+  }
+});
+test('admin can find and ban a student directly and the other party sees the cancellation', async ({ page }) => {
+  await login(page, 'admin');
+  await page.getByRole('link', { name: 'Tài khoản sinh viên' }).click();
+  await expect(page.getByText('Chưa xác minh', { exact: true }).last()).toBeVisible();
+  await expect(page.getByText('Đã khóa', { exact: true })).toBeVisible();
+  await expect(page.getByText('admin@student.hcmus.edu.vn')).toHaveCount(0);
+  await page.getByRole('searchbox').fill('claimant@student.hcmus.edu.vn');
+  await page.getByRole('button', { name: 'Tìm', exact: true }).click();
+  await expect(page.locator('.student-list li')).toHaveCount(1);
+  await expect(page.locator('.student-list')).toContainText('Trần Minh');
+  await page.getByRole('button', { name: 'Khóa tài khoản', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Lý do xử lý').fill('Kiểm thử quản lý tài khoản');
+  await dialog.getByRole('button', { name: 'Khóa tài khoản' }).click();
+  await expect(page.locator('.student-list')).toContainText('Đã khóa');
+  await expect(page.locator('.student-list button')).toHaveCount(0);
+  await login(page, 'owner', '/my-posts');
+  await expect(page.locator('header .account-name')).toHaveText('Nguyễn An');
+  const banner = page.getByRole('complementary', { name: 'Thông báo yêu cầu nhận đồ' });
+  await expect(banner).toContainText('tài khoản người gửi bị khóa');
+  await banner.getByRole('link').click();
+  await expect(page.getByText('Tài khoản đã bị khóa', { exact: true })).toBeVisible();
+  await banner.getByRole('button', { name: 'Đã đọc' }).click();
+  await expect(banner).toHaveCount(0);
+  await page.goto('/admin/users');
+  await expect(page.getByText('Bạn không có quyền vào trang quản trị')).toBeVisible();
+});
+test('only admins see an unreported post owner’s school email and the private post contact stays hidden', async ({ page }) => {
+  await login(page, 'admin', '/posts/' + wallet);
+  await page.getByRole('button', { name: 'Xem thông tin chủ bài' }).click();
+  await expect(page.locator('.admin-owner')).toContainText('owner@student.hcmus.edu.vn');
+  await expect(page.locator('body')).not.toContainText('0901234567');
+  await login(page, 'claimant', '/posts/' + wallet);
+  await expect(page.getByRole('heading', { name: 'Ví da màu đen' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Xem thông tin chủ bài' })).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('owner@student.hcmus.edu.vn');
+});
 test('admin ban requires reason and invalidates the owner session at the API boundary', async ({ page, browser }) => {
   const ownerContext = await browser.newContext(); const owner = await ownerContext.newPage();
   try {
     await login(owner, 'owner', '/my-posts'); await login(page, 'admin'); await page.getByRole('button', { name: 'Bài đăng cần kiểm duyệt', exact: true }).click();
+    await expect(page.locator('.admin-owner')).toContainText('owner@student.hcmus.edu.vn');
+    await expect(page.locator('body')).not.toContainText('0901234567');
     await page.getByRole('button', { name: 'Khóa tài khoản chủ bài', exact: true }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Khóa tài khoản chủ bài', exact: true }).click();
     await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Nhập lý do');
@@ -188,6 +262,11 @@ test('admin ban requires reason and invalidates the owner session at the API bou
     await page.getByRole('dialog').getByRole('button', { name: 'Khóa tài khoản chủ bài', exact: true }).click();
     await expect(page.getByText('Đã lưu quyết định kiểm duyệt.', { exact: true })).toBeVisible();
     await owner.reload(); await expect(owner).toHaveURL(/\/login\?returnTo=/);
+    await expect(owner.getByRole('alert')).toContainText('Tài khoản đã bị khóa');
+    await login(page, 'claimant', '/my-claims');
+    await expect(page.getByRole('complementary', { name: 'Thông báo yêu cầu nhận đồ' })).toContainText('tài khoản chủ bài bị khóa');
+    await expect(page.getByText('Đã hủy', { exact: true })).toBeVisible();
+    await expect(page.getByRole('article').filter({ hasText: 'tài khoản chủ bài bị khóa' }).getByRole('link', { name: 'Xem bài đăng' })).toHaveCount(0);
   } finally { await ownerContext.close(); }
 });
 test('Claim modal traps focus, Escape restores trigger; sending blocks duplicates', async ({ page }) => {
@@ -285,6 +364,8 @@ test('report OTHER validates details and reports through API', async ({ page }) 
 });
 test('admin reviews a real reported case, validates removal reason and removes post', async ({ page }) => {
   await login(page, 'admin'); await page.getByRole('button', { name: 'Bài đăng cần kiểm duyệt', exact: true }).click(); await expect(page.getByText('Chủ bài: Nguyễn An')).toBeVisible();
+  await expect(page.getByText('owner@student.hcmus.edu.vn', { exact: true })).toBeVisible();
+  await expect(page.getByText('0901234567', { exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Gỡ bài', exact: true }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Gỡ bài', exact: true }).click();
   await expect(page.getByText('Nhập lý do xử lý.')).toBeVisible(); await page.getByLabel('Lý do xử lý', { exact: true }).fill('Nội dung rác tổng hợp');
   await page.getByRole('dialog').getByRole('button', { name: 'Gỡ bài', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Không có bài cần xử lý' })).toBeVisible();
@@ -328,7 +409,7 @@ for (const width of [360, 768, 1366, 1920]) {
       await page.goto(route); await expect(page.locator('main h1')).toBeVisible(); await noOverflow(page);
     }
     await login(page, 'admin'); await expect(page.getByRole('button', { name: 'Bài đăng cần kiểm duyệt', exact: true })).toBeVisible(); await noOverflow(page);
-    for (const route of ['/admin/categories', '/admin/school-requests']) {
+    for (const route of ['/admin/users', '/admin/categories', '/admin/school-requests']) {
       await page.goto(route); await expect(page.locator('main h1')).toBeVisible(); await noOverflow(page);
     }
   });
