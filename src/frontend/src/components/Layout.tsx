@@ -12,7 +12,7 @@ export function Layout() {
   return <><a className="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
     <header className="site-header"><div className="header-inner">
       <Link to="/" className="brand" onClick={close} aria-label="US-Recovery, trang chủ"><span className="brand-mark"><Tag size={24} strokeWidth={2.5} aria-hidden="true" /></span><span>US-Recovery</span></Link>
-      <button className="icon-button mobile-menu" aria-label={menu ? 'Đóng menu' : 'Mở menu'} aria-expanded={menu} aria-controls="main-navigation" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
+      <button className="icon-button mobile-menu" aria-label={menu ? 'Đóng trình đơn' : 'Mở trình đơn'} aria-expanded={menu} aria-controls="main-navigation" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
       <nav id="main-navigation" className={'main-navigation' + (menu ? ' expanded' : '')} aria-label="Điều hướng chính">
         <NavLink to="/" end onClick={close}>Tìm đồ</NavLink>
         {actor && <><NavLink to="/my-posts" onClick={close}>Bài đăng của tôi</NavLink><NavLink to="/my-claims" onClick={close}>Yêu cầu của tôi</NavLink></>}

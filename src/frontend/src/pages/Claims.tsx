@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { api, errorMessage } from '../lib/api';
+import { invalidatePost } from '../lib/queries';
 import type { Claim, Post } from '../lib/types';
 import { claimStatus, dateTime } from '../lib/types';
 import { BackLink, ErrorNotice, Field, Modal, Notice, StatePanel, Submit } from '../components/ui';
@@ -27,7 +28,7 @@ export function Claims() {
   const { id } = useParams(); const client = useQueryClient(); const [notice, setNotice] = useState('');
   const post = useQuery({ queryKey: ['managed-post', id], queryFn: () => api<Post>('/me/posts/' + id), retry: false });
   const claims = useQuery({ queryKey: ['post-claims', id], queryFn: () => api<Claim[]>('/posts/' + id + '/claims'), retry: false });
-  const done = () => { setNotice('Đã xử lý yêu cầu.'); void client.invalidateQueries(); };
+  const done = () => { setNotice('Đã xử lý yêu cầu.'); void invalidatePost(client, id); };
   if (post.isPending || claims.isPending) return <StatePanel loading title="Đang tải yêu cầu nhận đồ…" />;
   if (post.error || claims.error || !post.data) return <StatePanel title="Không thể xem danh sách yêu cầu" detail={errorMessage(post.error || claims.error)} />;
   return <section className="container content-page narrow"><BackLink to="/my-posts">Bài đăng của tôi</BackLink><div className="page-heading"><h1>Yêu cầu nhận đồ</h1><p>{post.data.title}</p></div>{notice && <Notice>{notice}</Notice>}
@@ -35,7 +36,7 @@ export function Claims() {
     {!claims.data?.length ? <StatePanel title="Chưa có yêu cầu nào" detail="Khi có người gửi yêu cầu, bạn sẽ xem thông tin xác minh tại đây." /> : <div className="claim-list">{claims.data.map(claim => <article className="form-card" key={claim.claim_id}>
       <div className="heading-row"><h2>{claim.claimant_name || 'Người gửi yêu cầu'}</h2><span className={'badge ' + (claim.status === 'ACCEPTED' ? 'found' : 'status')}>{claimStatus[claim.status]}</span></div><p className="muted small">{dateTime(claim.submitted_at)}</p>
       {claim.security_answer && <div className="answer-box"><h3>Câu trả lời xác minh</h3><p>{claim.security_answer}</p></div>}{claim.claim_message && <div className="answer-box"><h3>Mô tả nơi nhặt</h3><p>{claim.claim_message}</p></div>}
-      <Evidence id={claim.claim_id} />
+      {claim.has_evidence && <Evidence id={claim.claim_id} />}
       {claim.status === 'PENDING' && post.data?.status === 'ACTIVE' && <div className="row-actions spaced">{claim.claimant_status !== 'BANNED' && claim.claimant_verified !== false && <ConfirmAction label="Chấp nhận" title="Chấp nhận yêu cầu này?" description="Liên hệ sẽ mở cho hai bên. Bài chuyển sang đã giải quyết và các yêu cầu đang chờ khác sẽ bị từ chối. Bạn không thể hoàn tác quyết định này." action={() => api('/claims/' + claim.claim_id + '/decision', { method: 'POST', body: { action: 'ACCEPT' } })} onSuccess={done} />}<Reject id={claim.claim_id} done={done} /></div>}
       {claim.status === 'ACCEPTED' && post.data?.status === 'RESOLVED' && <ContactBox path={'/claims/' + claim.claim_id + '/contact'} label="Liên hệ người nhận đồ" />}
     </article>)}</div>}

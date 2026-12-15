@@ -33,13 +33,14 @@ Designer/Tester and is not marked done by this backend implementation.
 | `POST /auth/resend` | Guest; rate limited | `{email}`; same generic success message for ineligible/absent users |
 | `GET /auth/me` | Verified active user | Own ID/name/role/status/verification; no contact |
 | `POST /auth/logout` | Verified active user | Current token's session only; local revocation is immediate |
-| `GET /posts` | Guest | Search/filter; public projection, no contact |
+| `GET /posts` | Guest | Public search results include `cover_image` with `image_id`, `url` and `expires_at` for the first image (60 seconds), or `null` when absent or unavailable. No contact details. |
 | `GET /posts/:id` | Guest | Public ACTIVE/RESOLVED detail and short-lived image URLs |
 | `POST /posts` | Verified active user | Post payload + optional images → ACTIVE post DTO |
 | `PUT /posts/:id` | Owner; ACTIVE only | Full replacement of content, private input and gallery; type immutable |
 | `POST /posts/:id/resolve` | Owner; ACTIVE only | Self-resolve; reject pending claims; does not open contact |
 | `DELETE /posts/:id` | Owner; ACTIVE only | Soft-close; cancel pending claims |
 | `GET /me/posts`, `GET /me/posts/:id` | Owner | Own history including REPORTED/CLOSED; no contact |
+| `GET /me/posts/:id/edit-details` | Verified, active owner of an ACTIVE post | Private form fields only. Returns `contact_kind`, `contact_value`, `private_identifier` and `storage_location` with `Cache-Control: no-store`. |
 | `POST /posts/:id/claims` | Verified active non-owner | Claim input and optional evidence → PENDING |
 | `GET /posts/:id/claims` | Owner | Claim review list including answer/message and safe claimant name/status/verification; no email/contact/proof keys |
 | `GET /me/claims` | Verified active user | Own claims; optional `post_id` UUID filter, still scoped to current claimant |
@@ -90,7 +91,9 @@ JPEG/PNG only, at most **5,242,880 bytes** each. MIME labels/file extensions alo
 are not trusted. A JSON request is also supported when no images are submitted.
 PUT replaces all images, so the editor must resend the desired gallery and
 private input. Post type/owner cannot change. A FOUND question cannot change
-while a Claim is PENDING. Private values are write-only until contact access opens.
+while a Claim is PENDING. Fetch the owner's saved fields from the edit-details
+endpoint before saving. If the read fails, retry it before submitting a replacement.
+Apply migration `006-owner-edit-details.sql` before deploying the API and frontend.
 
 ## Search/date examples (TC-DEV-07)
 
@@ -105,9 +108,12 @@ when the post was created later. Reversed/invalid dates return 422.
 
 ## Claims, reports and school requests
 
-- FOUND claim JSON: `{ "security_answer": "Blue lining" }`.
+- FOUND claims require a non-empty answer, e.g. `{ "security_answer": "Blue lining" }`.
+  One optional proof image may accompany the answer.
 - LOST claim: `{ "claim_message": "At library reception" }` or a proof image.
-  Multipart uses `payload` JSON plus one **`evidence`** file field. Proof is never
+- Both types support multipart `payload` JSON plus one **`evidence`** file field.
+  The owner's Claim list exposes `has_evidence` so the UI only offers to open
+  an attached image. Signed URLs are issued on demand. Proof is never
   public. Duplicate PENDING claim returns 409. ACCEPT resolves the post and rejects
   other pending claims atomically. Repeating a settled decision returns 409.
 - Report reasons: `SPAM`, `FALSE_INFO`, `INAPPROPRIATE`, `OTHER` (detail required).

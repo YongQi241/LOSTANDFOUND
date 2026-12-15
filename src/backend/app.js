@@ -14,7 +14,7 @@ export function createApp(services, options = {}) {
   app.use(express.json({ limit: '64kb' }));
   app.get('/health', (_req, res) => res.json({ status: 'ok' }));
   app.get('/ready', async (_req, res) => {
-    await services.db.transaction('api', r => r.one('SELECT 1 FROM app.categories LIMIT 1'), { readOnly: true });
+    await services.db.publicQuery(r => r.one('SELECT 1 FROM app.categories LIMIT 1'));
     res.json({ status: 'ready' });
   });
   app.use(routes(services, options));

@@ -1,11 +1,20 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, type QueryClient } from '@tanstack/react-query';
 import { api } from './api';
-import type { Campus, Category, School } from './types';
+import type { Campus, Category } from './types';
+import { campusOptions, categoryOptions } from './catalogue';
+
+// A decision can change both the post status and several pending claims.
+export function invalidatePost(client: QueryClient, id: string | undefined) {
+  return client.invalidateQueries({ predicate: ({ queryKey: [group, key] }) =>
+    ['posts', 'my-posts', 'my-claims', 'moderation', 'admin-categories'].includes(String(group)) ||
+    (key === id && ['post', 'managed-post', 'post-claims', 'moderation-case'].includes(String(group))),
+  });
+}
+
 export function useCatalogue() {
-  const categories = useQuery({ queryKey: ['categories'], queryFn: ({ signal }) => api<Category[]>('/categories', { signal }), staleTime: 60000 });
-  const campuses = useQuery({ queryKey: ['campuses'], queryFn: ({ signal }) => api<Campus[]>('/campuses', { signal }), staleTime: 60000 });
-  const schools = useQuery({ queryKey: ['universities'], queryFn: ({ signal }) => api<School[]>('/universities', { signal }), staleTime: 60000 });
-  return { categories: categories.data || [], campuses: campuses.data || [], schools: schools.data || [],
-    loading: categories.isPending || campuses.isPending || schools.isPending, error: categories.error || campuses.error || schools.error,
-    retry: () => Promise.all([categories.refetch(), campuses.refetch(), schools.refetch()]) };
+  const categories = useQuery({ queryKey: ['categories'], queryFn: ({ signal }) => api<Category[]>('/categories', { signal, anonymous: true }), select: categoryOptions, staleTime: 60000 });
+  const campuses = useQuery({ queryKey: ['campuses'], queryFn: ({ signal }) => api<Campus[]>('/campuses', { signal, anonymous: true }), select: campusOptions, staleTime: 60000 });
+  return { categories: categories.data || [], campuses: campuses.data || [],
+    loading: categories.isPending || campuses.isPending, error: categories.error || campuses.error,
+    retry: () => Promise.all([categories, campuses].filter(query => query.isError).map(query => query.refetch())) };
 }

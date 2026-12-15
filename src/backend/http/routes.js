@@ -28,7 +28,7 @@ export function routes(services, { rateLimits = true, notifications = true } = {
   router.get('/auth/me', authenticated, respond(req => ({ user_id: req.actor.user_id, full_name: req.actor.full_name,
     role: req.actor.role, status: req.actor.status, is_verified: req.actor.is_verified })));
 
-  router.get('/posts', respond(req => posts.list(req.query)));
+  router.get('/posts', privateResponse, respond(req => posts.list(req.query)));
   router.get('/posts/:id', privateResponse, respond(req => posts.read(null, req.params.id)));
   router.post('/posts', authenticated, upload.array('images', 5), respond(req => posts.create(req.actor, input(req), req.files), 201));
   router.put('/posts/:id', authenticated, upload.array('images', 5), respond(req => posts.update(req.actor, req.params.id, input(req), req.files)));
@@ -36,6 +36,7 @@ export function routes(services, { rateLimits = true, notifications = true } = {
   router.delete('/posts/:id', authenticated, respond(req => posts.finish(req.actor, req.params.id, 'DELETE')));
   router.get('/me/posts', authenticated, respond(req => posts.mine(req.actor, req.query)));
   router.get('/me/posts/:id', authenticated, respond(req => posts.read(req.actor, req.params.id, true)));
+  router.get('/me/posts/:id/edit-details', authenticated, respond(req => posts.editDetails(req.actor, req.params.id)));
 
   router.post('/posts/:id/claims', authenticated, upload.array('evidence', 1), respond(req => claims.submit(req.actor, req.params.id, input(req), req.files), 201));
   router.get('/posts/:id/claims', authenticated, respond(req => claims.list(req.actor, req.params.id)));

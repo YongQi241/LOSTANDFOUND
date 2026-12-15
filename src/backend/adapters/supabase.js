@@ -87,4 +87,16 @@ export class SupabaseStorage {
     if (error) throw new AppError(502, 'STORAGE_UNAVAILABLE', 'Image URL unavailable');
     return { url: data.signedUrl, expires_at: new Date(Date.now() + 60000).toISOString() };
   }
+  async signedUrls(bucket, keys) {
+    const { data, error } = await this.client.storage.from(bucket).createSignedUrls(keys, 60);
+    if (error) throw new AppError(502, 'STORAGE_UNAVAILABLE', 'Image URLs unavailable');
+    const expiresAt = new Date(Date.now() + 60000).toISOString();
+    const urls = new Map();
+    for (const item of data) {
+      if (item.path && item.signedUrl && !item.error) {
+        urls.set(item.path, { url: item.signedUrl, expires_at: expiresAt });
+      }
+    }
+    return urls;
+  }
 }
