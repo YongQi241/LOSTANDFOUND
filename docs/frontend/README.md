@@ -74,26 +74,29 @@ src/frontend/
 
 The [research record](baseline-and-research.md) explains why React Router,
 TanStack Query, React Hook Form/Zod, Radix Dialog, Fontsource and Playwright
-were reused. Lockfiles pin installed dependencies. Native browser controls
-handle dates, selects and file picking.
+were reused. Lockfiles pin installed dependencies. React DayPicker supplies the
+Vietnamese calendar. The date fields accept `dd/mm/yyyy` and incident times
+use a 24-hour clock in Vietnam time.
 
 ## Screens and integration
 
 Guest: search/filter, detail, registration/login/verification and school request.
 Student: create/edit/delete/self-resolve posts, own post/Claim history, submit
 Claim/report, review Claim/evidence and read eligible contact after acceptance.
-Admin: moderation KEEP/REMOVE, ban owner with reason, categories, school-request
-approval/rejection. LOST accepts 0–5 images; FOUND requires 1–5 and a question.
+Admins can review reports, manage categories and decide school requests.
+At `/admin/users` they can search students by name, school email or student ID,
+check account status and ban a student with a reason, even without a report.
+LOST accepts 0–5 images. FOUND requires 1–5 and a question.
 Private contact remains absent from public post responses.
 
-Notifications UI is omitted by the user's explicit scope decision: no bell,
-unread badge, inbox route or requests to notification endpoints. Existing FR-09
-backend functionality is retained. OCR is outside this frontend scope.
+With notifications enabled, a signed-in user sees a notice when a ban cancels
+a pending claim involving their account. The notice links to the corresponding
+claim list and can be marked read. The frontend checks for unread cancellations
+every minute while active. A general inbox and OCR remain outside this scope.
 
-Integration additions to the existing API are additive and documented in the
-[API contract](../backend/api.md): own-Claim filtering by `post_id`, safe claimant
-labels/status in owner review, and safe owner identity in an admin moderation
-case. No public contact or elevated database permission was added.
+The [API contract](../backend/api.md) covers claim filtering, account status
+and admin access to the post owner's full school email.
+Public post responses and the contact rules for claim participants are unchanged.
 
 ## Verify and review
 

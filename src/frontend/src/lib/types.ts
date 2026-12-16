@@ -1,5 +1,5 @@
 export interface Session { access_token: string; refresh_token: string; expires_at: number; token_type: string }
-export interface Actor { user_id: string; full_name: string; role: 'STUDENT' | 'ADMIN'; status: 'ACTIVE' | 'BANNED'; is_verified: boolean }
+export interface Actor { user_id: string; full_name: string; role: 'STUDENT' | 'ADMIN'; status: 'ACTIVE' | 'BANNED'; is_verified: boolean; notifications_enabled?: boolean }
 export interface Category { category_id: string; name: string; is_active: boolean; post_count: number }
 export interface Campus { campus_id: string; university_id: string; name: string; address: string }
 export interface PostImage { image_id: string; position: number; mime_type: string; url: string; expires_at: string }
@@ -24,7 +24,11 @@ export interface SchoolRequest {
   contact_email: string; notes: string | null; status: 'PENDING' | 'APPROVED' | 'REJECTED';
   rejection_reason: string | null; created_at: string; campuses?: { name: string; address: string }[];
 }
-export interface ModerationCase extends Post { reports: { report_id: string; reason: string; detail_message: string | null; status: string }[]; owner: { user_id: string; full_name: string } }
+export interface StudentAccount extends Pick<Actor, 'user_id' | 'full_name' | 'status' | 'is_verified'> {
+  university_email: string; student_id: string | null; login_locked_until: string | null;
+}
+export interface AdminOwner extends Actor { university_email: string }
+export interface ModerationCase extends Post { reports: { report_id: string; reason: string; detail_message: string | null; status: string }[]; owner: AdminOwner }
 export interface QueuePost extends Post { pending_reporters: number }
 export const postStatus: Record<Post['status'], string> = { ACTIVE: 'Đang mở', RESOLVED: 'Đã giải quyết', REPORTED: 'Chờ kiểm duyệt', CLOSED: 'Đã đóng' };
 export const claimStatus: Record<Claim['status'], string> = { PENDING: 'Đang chờ', ACCEPTED: 'Đã chấp nhận', REJECTED: 'Bị từ chối', CANCELLED: 'Đã hủy' };

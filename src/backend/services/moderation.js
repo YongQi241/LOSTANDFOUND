@@ -1,4 +1,4 @@
-import { actorRequired, id, pageInput, reportInput, reviewInput, reasonInput } from './validation.js';
+import { actorRequired, id, pageInput, reportInput, reviewInput, reasonInput, studentSearch } from './validation.js';
 import { ensure, missing } from '../shared/errors.js';
 import { postDto } from '../repositories/repository.js';
 
@@ -19,8 +19,22 @@ export class ModerationService {
       actorRequired(await r.actor(actor.user_id), true);
       const post = missing(await r.post(postId));
       ensure(post.status === 'REPORTED', 409, 'POST_NOT_REPORTED');
-      const owner = missing(await r.actor(post.owner_id));
-      return { ...postDto(post), owner: { user_id: owner.user_id, full_name: owner.full_name }, reports: await r.reports(postId) };
+      const owner = missing(await r.adminPostOwner(actor.user_id, postId));
+      return { ...postDto(post), owner, reports: await r.reports(postId) };
+    }, { readOnly: true });
+  }
+  students(actor, raw) {
+    const search = studentSearch.parse(raw);
+    return this.db.transaction('api', async r => {
+      actorRequired(await r.actor(actor.user_id), true);
+      return r.students(actor.user_id, search);
+    }, { readOnly: true });
+  }
+  owner(actor, postId) {
+    id.parse(postId);
+    return this.db.transaction('api', async r => {
+      actorRequired(await r.actor(actor.user_id), true);
+      return missing(await r.adminPostOwner(actor.user_id, postId));
     }, { readOnly: true });
   }
   review(actor, postId, raw) {

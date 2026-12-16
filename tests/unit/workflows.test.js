@@ -90,9 +90,13 @@ describe('Admin, catalogue and retries', () => {
   test('report actor and reason passed to repository', async () => { const f = context(); await new ModerationService(f.db).report(actor, ids.post, { reason: 'SPAM' }); expect(f.r.report).toHaveBeenCalledWith(ids.user, ids.post, { reason: 'SPAM' }); });
   test('queue rejects student', async () => { const f = context(); await expect(new ModerationService(f.db).queue(actor, {})).rejects.toMatchObject({ status: 403 }); });
   test('admin queue and case projection', async () => {
-    const f = context({ actor: async () => admin, post: async () => ({ ...post, status: 'REPORTED', contact_value: 'secret' }) });
+    const f = context({ actor: async () => admin, post: async () => ({ ...post, status: 'REPORTED', contact_value: 'secret' }),
+      adminPostOwner: async () => ({ user_id: ids.other, university_email: 'owner@example.test' }) });
     const m = new ModerationService(f.db); await m.queue(admin, {});
     expect(await m.read(admin, ids.post)).not.toHaveProperty('contact_value');
+    expect(await m.owner(admin, ids.post)).toMatchObject({ user_id: ids.other });
+    await m.students(admin, { q: '  Owner  ' });
+    expect(f.r.students).toHaveBeenCalledWith(ids.user, { q: 'Owner', page: 1, limit: 20 });
   });
   test('nonreported case is a conflict', async () => { const f = context({ actor: async () => admin }); await expect(new ModerationService(f.db).read(admin, ids.post)).rejects.toMatchObject({ status: 409 }); });
   test('review returns committed decision', async () => { const f = context({ actor: async () => admin }); await expect(new ModerationService(f.db).review(admin, ids.post, { action: 'KEEP' })).resolves.toEqual({ reviewed: true }); });

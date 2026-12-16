@@ -19,6 +19,7 @@ const MyPosts = lazy(() => import('./pages/MyPosts').then(m => ({ default: m.MyP
 const MyClaims = lazy(() => import('./pages/MyPosts').then(m => ({ default: m.MyClaims })));
 const Claims = lazy(() => import('./pages/Claims').then(m => ({ default: m.Claims })));
 const SchoolRequest = lazy(() => import('./pages/SchoolRequest').then(m => ({ default: m.SchoolRequest })));
+const Students = lazy(() => import('./pages/Students').then(m => ({ default: m.Students })));
 const AdminLayout = lazy(() => import('./pages/Admin').then(m => ({ default: m.AdminLayout })));
 const Categories = lazy(() => import('./pages/Admin').then(m => ({ default: m.Categories })));
 const Moderation = lazy(() => import('./pages/Admin').then(m => ({ default: m.Moderation })));
@@ -33,7 +34,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><
     <Route path="posts/:id/edit" element={<Protected><PostForm /></Protected>} /><Route path="posts/:id/claims" element={<Protected><Claims /></Protected>} />
     <Route path="my-posts" element={<Protected><MyPosts /></Protected>} /><Route path="my-posts/:id" element={<Protected><PostDetail managed /></Protected>} />
     <Route path="my-claims" element={<Protected><MyClaims /></Protected>} /><Route path="school-request" element={<SchoolRequest />} />
-    <Route path="admin" element={<Protected admin><AdminLayout /></Protected>}><Route index element={<Moderation />} /><Route path="categories" element={<Categories />} /><Route path="school-requests" element={<SchoolRequests />} /></Route>
+    <Route path="admin" element={<Protected admin><AdminLayout /></Protected>}><Route index element={<Moderation />} /><Route path="users" element={<Students />} /><Route path="categories" element={<Categories />} /><Route path="school-requests" element={<SchoolRequests />} /></Route>
     <Route path="*" element={<StatePanel title="Không tìm thấy trang" detail="Vui lòng dùng thanh điều hướng để tiếp tục." />} />
   </Route></Routes>
   </AuthProvider></BrowserRouter></QueryClientProvider></React.StrictMode>);

@@ -110,6 +110,14 @@ describe('Authentication policy', () => {
     const session = tokenSession(), f = fixture({ session: async () => activeSession }, { refresh: async () => ({ session }) });
     await expect(f.service.refresh({ refresh_token: 'synthetic' })).resolves.toBe(session);
   });
+  test.each([
+    [{ status: 'BANNED' }, 'ACCOUNT_BANNED'],
+    [{ is_verified: false }, 'EMAIL_NOT_VERIFIED'],
+  ])('refresh reports the account state before restoring a session %j', async (changes, code) => {
+    const f = fixture({ actor: async () => ({ ...actor, ...changes }) }, { refresh: async () => ({ session: tokenSession() }) });
+    await expect(f.service.refresh({ refresh_token: 'synthetic' })).rejects.toMatchObject({ status: 403, code });
+    expect(f.r.saveSession).not.toHaveBeenCalled();
+  });
   test('refresh cannot restore revoked session', async () => {
     const f = fixture({ session: async () => ({ revoked_at: '2026-01-01' }) }, { refresh: async () => ({ session: tokenSession() }) });
     await expect(f.service.refresh({ refresh_token: 'synthetic' })).rejects.toMatchObject({ status: 401 });

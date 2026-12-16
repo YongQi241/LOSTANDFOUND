@@ -26,7 +26,7 @@ export function routes(services, { rateLimits = true, notifications = true } = {
   router.get('/auth/confirm', privateResponse, loginLimit, respond(req => auth.confirm(req.query)));
   router.post('/auth/logout', authenticated, respond(req => auth.logout(req.actor, req.token)));
   router.get('/auth/me', authenticated, respond(req => ({ user_id: req.actor.user_id, full_name: req.actor.full_name,
-    role: req.actor.role, status: req.actor.status, is_verified: req.actor.is_verified })));
+    role: req.actor.role, status: req.actor.status, is_verified: req.actor.is_verified, notifications_enabled: notifications })));
 
   router.get('/posts', privateResponse, respond(req => posts.list(req.query)));
   router.get('/posts/:id', privateResponse, respond(req => posts.read(null, req.params.id)));
@@ -47,6 +47,8 @@ export function routes(services, { rateLimits = true, notifications = true } = {
   router.get('/claims/:id/contact', authenticated, respond(req => contact.read(req.actor, req.params.id, 'claim')));
   router.post('/posts/:id/reports', authenticated, respond(req => moderation.report(req.actor, req.params.id, req.body), 201));
   router.get('/admin/moderation', authenticated, respond(req => moderation.queue(req.actor, req.query)));
+  router.get('/admin/users', authenticated, respond(req => moderation.students(req.actor, req.query)));
+  router.get('/admin/posts/:id/owner', authenticated, respond(req => moderation.owner(req.actor, req.params.id)));
   router.get('/admin/moderation/:id', authenticated, respond(req => moderation.read(req.actor, req.params.id)));
   router.post('/admin/moderation/:id/decision', authenticated, respond(req => moderation.review(req.actor, req.params.id, req.body)));
   router.post('/admin/users/:id/ban', authenticated, respond(req => moderation.ban(req.actor, req.params.id, req.body)));
@@ -65,6 +67,7 @@ export function routes(services, { rateLimits = true, notifications = true } = {
   router.get('/admin/integration-tasks', authenticated, respond(req => integrations.list(req.actor, req.query)));
   router.post('/admin/integration-tasks/:id/retry', authenticated, respond(req => integrations.retry(req.actor, req.params.id)));
   if (notifications) {
+    router.get('/notifications/claim-cancellations', authenticated, respond(req => services.notifications.cancellations(req.actor)));
     router.get('/notifications', authenticated, respond(req => services.notifications.list(req.actor, req.query)));
     router.get('/notifications/unread-count', authenticated, respond(req => services.notifications.unreadCount(req.actor)));
     router.patch('/notifications/:id/read', authenticated, respond(req => services.notifications.read(req.actor, req.params.id)));

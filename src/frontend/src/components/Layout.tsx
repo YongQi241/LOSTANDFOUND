@@ -1,11 +1,15 @@
-import { Suspense, useState, useEffect, useRef } from 'react';
+import { Suspense, useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LogOut, Menu, Plus, Tag, X } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { StatePanel } from './ui';
+import { CancellationNotice } from './CancellationNotice';
+import { getAccountWarning, subscribeSession } from '../lib/api';
+import './accounts.css';
 
 export function Layout() {
   const { actor, logout } = useAuth(); const navigate = useNavigate(); const location = useLocation();
+  const warning = useSyncExternalStore(subscribeSession, getAccountWarning);
   const [menu, setMenu] = useState(false); const main = useRef<HTMLElement>(null);
   useEffect(() => { main.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); }, [location.pathname]);
   const close = () => setMenu(false);
@@ -19,9 +23,14 @@ export function Layout() {
         {actor?.role === 'ADMIN' && <NavLink to="/admin" onClick={close}>Quản trị</NavLink>}
       </nav>
       <div className="header-actions">{actor ? <><Link className="button primary compact" to="/posts/new" onClick={close}><Plus size={18} aria-hidden="true" />Đăng bài</Link>
-        <span className="avatar" title={actor.full_name} aria-label={'Đã đăng nhập: ' + actor.full_name}>{actor.full_name.trim().charAt(0).toUpperCase()}</span>
+        <span className="avatar" aria-hidden="true">{actor.full_name.trim().charAt(0).toUpperCase()}</span>
+        <span className="account-name" title={actor.full_name}>{actor.full_name}</span>
         <button className="icon-button logout" aria-label="Đăng xuất" onClick={() => { close(); void logout().finally(() => navigate('/')); }}><LogOut size={20} /></button></> : <Link className="button secondary compact" to="/login" onClick={close}>Đăng nhập</Link>}</div>
-    </div></header>
+    </div>
+      {actor && <div className="mobile-account-name">{actor.full_name}</div>}
+    </header>
+    {warning && <div className="container notice error" role="alert">{warning}</div>}
+    {actor?.notifications_enabled && <CancellationNotice key={actor.user_id} userId={actor.user_id} />}
     <main id="main-content" ref={main} tabIndex={-1}><Suspense fallback={<StatePanel loading title="Đang mở trang…" />}><Outlet /></Suspense></main>
     <footer className="site-footer"><div className="container footer-inner"><span>© {new Date().getFullYear()} US-Recovery</span><Link to="/school-request">Đề nghị thêm trường</Link></div></footer>
   </>;

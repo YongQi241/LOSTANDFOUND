@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
+import { DateField } from '../components/DateField';
+import { parseDate, vietnamDate } from '../lib/dates';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { LockKeyhole, Upload, X } from 'lucide-react';
@@ -13,14 +15,16 @@ import { BackLink, ErrorNotice, Field, StatePanel, Submit } from '../components/
 const schema = z.object({
   post_type: z.enum(['LOST', 'FOUND']), title: z.string().trim().min(1, 'Nhập tiêu đề.').max(200, 'Tiêu đề tối đa 200 ký tự.'),
   category_id: z.uuid('Chọn danh mục.'), campus_id: z.uuid('Chọn cơ sở.'),
-  incident_at: z.string().min(1, 'Chọn thời gian mất hoặc nhặt.').refine(v => Number.isFinite(Date.parse(v + ':00+07:00')) && Date.parse(v + ':00+07:00') <= Date.now(), 'Thời gian không được ở tương lai.'),
+  incident_at: z.string().min(1, 'Chọn thời gian mất hoặc nhặt.')
+    .transform(value => parseDate(value, true)).refine(Boolean, 'Nhập đúng ngày/tháng/năm và giờ:phút.')
+    .refine(v => Number.isFinite(Date.parse(v + ':00+07:00')) && Date.parse(v + ':00+07:00') <= Date.now(), 'Thời gian không được ở tương lai.'),
   description: z.string().max(10000, 'Tối đa 10.000 ký tự.'), location_detail: z.string().max(1000, 'Tối đa 1.000 ký tự.'),
   verification_question: z.string().max(1000, 'Tối đa 1.000 ký tự.'), contact_value: z.string().trim().refine(v => /^\d{10}$/.test(v) || z.email().safeParse(v).success, 'Nhập số điện thoại 10 chữ số hoặc địa chỉ thư điện tử hợp lệ.'),
   reward_amount: z.string().refine(v => !v || Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 9999999999.99, 'Hậu tạ phải là số không âm.'),
   private_identifier: z.string().max(2000, 'Tối đa 2.000 ký tự.'), storage_location: z.string().max(2000, 'Tối đa 2.000 ký tự.'),
 }).refine(v => v.post_type !== 'FOUND' || v.verification_question.trim(), { path: ['verification_question'], message: 'Nhập câu hỏi xác minh.' });
 type Values = z.infer<typeof schema>;
-function localDate(utc: string) { const date = new Date(utc); const parts = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date); return parts.replace(' ', 'T'); }
+
 function FilePreview({ file, remove }: { file: File; remove: () => void }) {
   const [url, setUrl] = useState('');
   useEffect(() => { const value = URL.createObjectURL(file); setUrl(value); return () => URL.revokeObjectURL(value); }, [file]);
@@ -44,7 +48,7 @@ export function PostForm() {
     const p = post.data; loaded.current = p.post_id;
     reset({
       post_type: p.post_type, title: p.title, category_id: p.category_id, campus_id: p.campus_id,
-      incident_at: localDate(p.incident_at), description: p.description || '', location_detail: p.location_detail || '',
+      incident_at: vietnamDate(new Date(p.incident_at)), description: p.description || '', location_detail: p.location_detail || '',
       verification_question: p.verification_question || '', reward_amount: p.reward_amount == null ? '' : String(p.reward_amount),
       contact_value: details.data.contact_value, private_identifier: details.data.private_identifier ?? '',
       storage_location: details.data.storage_location ?? '',
@@ -107,7 +111,9 @@ export function PostForm() {
         <Field label="Tiêu đề" name="title" error={errors.title?.message}><input {...field('title')} placeholder="Ví dụ: Ví da màu đen" maxLength={200} /></Field>
         <div className="form-columns three"><Field label="Danh mục" name="category_id" error={errors.category_id?.message}><select {...field('category_id')}><option value="">Chọn danh mục</option>{catalogue.categories.map(c => <option key={c.category_id} value={c.category_id}>{c.label}</option>)}</select></Field>
           <Field label="Cơ sở" name="campus_id" error={errors.campus_id?.message}><select {...field('campus_id')}><option value="">Chọn cơ sở</option>{catalogue.campuses.map(c => <option key={c.campus_id} value={c.campus_id}>{c.label}</option>)}</select></Field>
-          <Field label={incidentLabel[type]} name="incident_at" error={errors.incident_at?.message}><input type="datetime-local" {...field('incident_at')} /></Field></div>
+          <Field label={incidentLabel[type]} name="incident_at" error={errors.incident_at?.message}><Controller name="incident_at" control={form.control} render={({ field: control }) =>
+            <DateField {...control} id="incident_at" label={incidentLabel[type]} withTime aria-invalid={!!errors.incident_at}
+              aria-describedby={errors.incident_at ? 'incident_at-error' : undefined} />} /></Field></div>
         <Field label="Vị trí (không bắt buộc)" name="location_detail" error={errors.location_detail?.message}><input {...field('location_detail')} placeholder="Ví dụ: Căng-tin khu B" maxLength={1000} /></Field>
         <Field label="Mô tả (không bắt buộc)" name="description" error={errors.description?.message}><textarea {...field('description')} rows={4} placeholder="Màu sắc, đặc điểm dễ nhận biết" maxLength={10000} /></Field>
         {type === 'LOST' && <Field label="Hậu tạ (không bắt buộc, VNĐ)" name="reward_amount" error={errors.reward_amount?.message}><input type="number" min="0" step="1000" {...field('reward_amount')} /></Field>}
