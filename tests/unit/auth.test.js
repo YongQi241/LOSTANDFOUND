@@ -74,35 +74,49 @@ describe('Authentication policy', () => {
   });
   const identity = { userId: ids.user, sessionId: ids.session, user: verifiedUser };
   const activeSession = { user_id: ids.user, expires_at: new Date(Date.now() + 60000).toISOString(), revoked_at: null };
+  const sessionContext = (changes = {}) => jest.fn().mockResolvedValue({
+    ...actor, email_matches: true, session_user_id: ids.user, expires_at: activeSession.expires_at, revoked_at: null, ...changes,
+  });
   test('authenticated actor comes from provider and current DB profile', async () => {
-    const f = fixture({ session: async () => activeSession, actor: async () => ({ ...actor, is_verified: false }) }, { verify: async () => identity });
+    const f = fixture({ sessionContext: sessionContext({ is_verified: false }) }, { verify: async () => identity });
     await expect(f.service.authenticate('synthetic-token')).resolves.toMatchObject({ user_id: ids.user, is_verified: true, session_id: ids.session });
+    expect(f.r.sessionContext).toHaveBeenCalledWith(ids.user, input.email, ids.session);
     expect(f.r.verified).toHaveBeenCalledWith(ids.user, true);
   });
   test('already verified actor remains verified', async () => {
-    const f = fixture({ session: async () => activeSession }, { verify: async () => identity });
+    const f = fixture({ sessionContext: sessionContext() }, { verify: async () => identity });
     await expect(f.service.authenticate('synthetic-token')).resolves.toMatchObject({ is_verified: true });
   });
   test('provider email changed outside API cannot retain school identity', async () => {
-    const f = fixture({ userByEmail: async () => null }, { verify: async () => ({ ...identity, user: { ...verifiedUser, email: 'personal@example.com' } }) });
+    const f = fixture({ sessionContext: sessionContext({ email_matches: false }) }, { verify: async () => ({ ...identity, user: { ...verifiedUser, email: 'personal@example.com' } }) });
     await expect(f.service.authenticate('synthetic-token')).rejects.toMatchObject({ code: 'SCHOOL_IDENTITY_CHANGED' });
   });
   test.each([null, { ...activeSession, revoked_at: '2026-01-01' }, { ...activeSession, user_id: ids.other }, { ...activeSession, expires_at: '2020-01-01' }])('rejects inactive session %j', async session => {
-    const f = fixture({ session: async () => session }, { verify: async () => identity });
+    const f = fixture({ sessionContext: sessionContext({
+      session_user_id: session?.user_id, expires_at: session?.expires_at, revoked_at: session?.revoked_at,
+    }) }, { verify: async () => identity });
     await expect(f.service.authenticate('synthetic-token')).rejects.toMatchObject({ status: 401 });
   });
   test('banned account blocked even with a valid token', async () => {
-    const f = fixture({ actor: async () => ({ ...actor, status: 'BANNED' }) }, { verify: async () => identity });
+    const f = fixture({ sessionContext: sessionContext({ status: 'BANNED' }) }, { verify: async () => identity });
     await expect(f.service.authenticate('synthetic-token')).rejects.toMatchObject({ status: 403 });
   });
   test('provider verification required', async () => {
-    const f = fixture({}, { verify: async () => ({ ...identity, user: {} }) });
+    const f = fixture({ sessionContext: sessionContext() }, { verify: async () => ({ ...identity, user: {} }) });
     await expect(f.service.authenticate('synthetic-token')).rejects.toMatchObject({ code: 'EMAIL_NOT_VERIFIED' });
   });
   test('missing token rejected', async () => await expect(fixture().service.authenticate()).rejects.toMatchObject({ status: 401 }));
   test('refresh extends only a tracked non-revoked session', async () => {
     const session = tokenSession(), f = fixture({ session: async () => activeSession }, { refresh: async () => ({ session }) });
     await expect(f.service.refresh({ refresh_token: 'synthetic' })).resolves.toBe(session);
+  });
+  test.each([
+    [{ status: 'BANNED' }, 'ACCOUNT_BANNED'],
+    [{ is_verified: false }, 'EMAIL_NOT_VERIFIED'],
+  ])('refresh reports the account state before restoring a session %j', async (changes, code) => {
+    const f = fixture({ actor: async () => ({ ...actor, ...changes }) }, { refresh: async () => ({ session: tokenSession() }) });
+    await expect(f.service.refresh({ refresh_token: 'synthetic' })).rejects.toMatchObject({ status: 403, code });
+    expect(f.r.saveSession).not.toHaveBeenCalled();
   });
   test('refresh cannot restore revoked session', async () => {
     const f = fixture({ session: async () => ({ revoked_at: '2026-01-01' }) }, { refresh: async () => ({ session: tokenSession() }) });

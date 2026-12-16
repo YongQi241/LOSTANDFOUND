@@ -11,6 +11,7 @@ export const registerInput = z.object({
 }).strict().refine(x => x.password === x.confirm_password, { message: 'Passwords must match' });
 export const loginInput = z.object({ email, password: z.string().min(1).max(128) }).strict();
 export const pageInput = z.object({ page: z.coerce.number().int().min(1).max(10000).default(1), limit: z.coerce.number().int().min(1).max(20).default(20) });
+export const studentSearch = pageInput.extend({ q: z.string().trim().max(254).default('') }).strict();
 export const contactInput = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('PHONE'), value: z.string().regex(/^\d{10}$/) }).strict(),
   z.object({ kind: z.literal('EMAIL'), value: email }).strict(),

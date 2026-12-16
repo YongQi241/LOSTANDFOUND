@@ -5,27 +5,45 @@ import { postDto } from '../repositories/repository.js';
 
 export class PostService {
   constructor(db, media) { Object.assign(this, { db, media }); }
-  list(raw) { const input = searchInput(raw); return this.db.transaction('api', r => r.listPosts(input), { readOnly: true }); }
+  async list(raw) {
+    const input = searchInput(raw);
+    const posts = await this.db.publicQuery(r => r.listPosts(input));
+    // A storage outage should only remove previews, not the search results.
+    const covers = await this.media.postImageUrls(posts).catch(error => {
+      if (error.code !== 'STORAGE_UNAVAILABLE') throw error;
+      return new Map();
+    });
+    return posts.map(post => {
+      const cover = covers.get(post.object_key);
+      return { ...postDto(post), cover_image: cover ? { image_id: post.image_id, ...cover } : null };
+    });
+  }
   mine(actor, raw) {
     const page = pageInput.strict().parse(raw);
     return this.db.transaction('api', async r => { actorRequired(await r.actor(actor.user_id)); return r.mine(actor.user_id, page); }, { readOnly: true });
   }
+  async editDetails(actor, postId) {
+    id.parse(postId);
+    return this.db.transaction('api', async r => {
+      actorRequired(await r.actor(actor.user_id));
+      return missing(await r.postEditDetails(actor.user_id, postId));
+    }, { readOnly: true });
+  }
   async read(actor, postId, managed = false) {
     id.parse(postId);
-    const result = await this.db.transaction('api', async r => {
-      let post;
-      if (managed) {
-        actorRequired(await r.actor(actor.user_id));
-        post = missing(await r.post(postId));
-        ensure(post.owner_id === actor.user_id, 403, 'OWNER_REQUIRED');
-      } else post = missing(await r.publicPost(postId));
-      return { ...postDto(post), images: await r.images(postId) };
-    }, { readOnly: true });
-    result.images = await Promise.all(result.images.map(async image => ({
-      image_id: image.image_id, position: image.position, mime_type: image.mime_type,
-      ...await this.media.signedUrl('post-images', image.object_key),
-    })));
-    return result;
+    const post = managed ? await this.db.transaction('api', async r => {
+      actorRequired(await r.actor(actor.user_id));
+      const owned = missing(await r.post(postId));
+      ensure(owned.owner_id === actor.user_id, 403, 'OWNER_REQUIRED');
+      return { ...owned, images: await r.images(postId) };
+    }, { readOnly: true }) : missing(await this.db.publicQuery(r => r.publicPostWithImages(postId)));
+    const urls = await this.media.postImageUrls(post.images);
+    const images = post.images.map(image => {
+      const signed = urls.get(image.object_key);
+      ensure(signed, 502, 'STORAGE_UNAVAILABLE', 'Image URL unavailable');
+      return { image_id: image.image_id, position: image.position, mime_type: image.mime_type, ...signed };
+    });
+    return { ...postDto(post), images };
   }
   async create(actor, raw, files = []) {
     const input = validatePost(raw, files);

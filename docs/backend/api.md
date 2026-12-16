@@ -31,15 +31,16 @@ Designer/Tester and is not marked done by this backend implementation.
 | `GET /auth/confirm` | Guest; rate limited | `?token_hash=...` verifies signup token; JSON confirmation |
 | `POST /auth/confirm` | Guest; rate limited | `{token_hash}` equivalent |
 | `POST /auth/resend` | Guest; rate limited | `{email}`; same generic success message for ineligible/absent users |
-| `GET /auth/me` | Verified active user | Own ID/name/role/status/verification; no contact |
+| `GET /auth/me` | Verified active user | Own ID, name, role, status, verification and `notifications_enabled` |
 | `POST /auth/logout` | Verified active user | Current token's session only; local revocation is immediate |
-| `GET /posts` | Guest | Search/filter; public projection, no contact |
+| `GET /posts` | Guest | Public search results include `cover_image` with `image_id`, `url` and `expires_at` for the first image (60 seconds), or `null` when absent or unavailable. No contact details. |
 | `GET /posts/:id` | Guest | Public ACTIVE/RESOLVED detail and short-lived image URLs |
 | `POST /posts` | Verified active user | Post payload + optional images → ACTIVE post DTO |
 | `PUT /posts/:id` | Owner; ACTIVE only | Full replacement of content, private input and gallery; type immutable |
 | `POST /posts/:id/resolve` | Owner; ACTIVE only | Self-resolve; reject pending claims; does not open contact |
 | `DELETE /posts/:id` | Owner; ACTIVE only | Soft-close; cancel pending claims |
 | `GET /me/posts`, `GET /me/posts/:id` | Owner | Own history including REPORTED/CLOSED; no contact |
+| `GET /me/posts/:id/edit-details` | Verified, active owner of an ACTIVE post | Private form fields only. Returns `contact_kind`, `contact_value`, `private_identifier` and `storage_location` with `Cache-Control: no-store`. |
 | `POST /posts/:id/claims` | Verified active non-owner | Claim input and optional evidence → PENDING |
 | `GET /posts/:id/claims` | Owner | Claim review list including answer/message and safe claimant name/status/verification; no email/contact/proof keys |
 | `GET /me/claims` | Verified active user | Own claims; optional `post_id` UUID filter, still scoped to current claimant |
@@ -48,9 +49,11 @@ Designer/Tester and is not marked done by this backend implementation.
 | `GET /posts/:id/contact` | Eligible owner/accepted claimant only | `{contact_kind,contact_value}` after accepted Claim; no Admin bypass |
 | `GET /claims/:id/contact` | Eligible post owner only | Accepted claimant's verified school email |
 | `POST /posts/:id/reports` | Verified active non-owner | `{reason,detail_message?}` → report ID; one report per user/post |
-| `GET /admin/moderation`, `GET /admin/moderation/:id` | Admin | REPORTED queue/case with report reasons; case includes owner `{user_id,full_name}` for explicit ban confirmation; no email/contacts/evidence |
+| `GET /admin/moderation`, `GET /admin/moderation/:id` | Admin | REPORTED queue and case details. The case includes report reasons and the same owner fields as `/admin/posts/:id/owner`. |
+| `GET /admin/posts/:id/owner` | Admin | Owner ID, full name, full school email, role, status and verification for a public or REPORTED post. The private post contact stays protected under BR-02. |
 | `POST /admin/moderation/:id/decision` | Admin | `{action:"KEEP"\|"REMOVE",reason?}`; REMOVE requires reason |
-| `POST /admin/users/:id/ban` | Admin | `{reason}`; cannot ban an Admin; revokes local sessions immediately |
+| `GET /admin/users` | Admin | Student accounts with school email, student ID, verification, status and temporary login lock. Search by name, email, student ID or exact user UUID with `q`. Supports `page` and `limit`. |
+| `POST /admin/users/:id/ban` | Admin | Requires `{reason}` and a student ID in the path (user UUID). Revokes sessions, hides posts and cancels pending claims in both directions. Preserves history and completed decisions. A report is optional. |
 | `GET /categories`, `GET /universities`, `GET /campuses`, `GET /school-domains` | Guest | Active categories/campuses and approved universities/exact domains |
 | `GET /admin/categories` | Admin | All categories including hidden and public post counts |
 | `POST /admin/categories`, `PUT /admin/categories/:id` | Admin | `{name,is_active?}`; case-insensitive unique name |
@@ -60,6 +63,7 @@ Designer/Tester and is not marked done by this backend implementation.
 | `GET /admin/integration-tasks` | Admin | Due/failed cleanup, ban and school-mail tasks; sanitized errors |
 | `POST /admin/integration-tasks/:id/retry` | Admin | Explicit retry; lease + one-minute failure backoff |
 | `GET /notifications` | Current recipient | FR-09 inbox, newest first, `page`/`limit`; enabled by default |
+| `GET /notifications/claim-cancellations` | Current recipient | Latest 20 unread ban-related cancellations with notification, post and claim IDs and `decision_reason` |
 | `GET /notifications/unread-count` | Current recipient | `{unread_count}` across the recipient's entire inbox |
 | `PATCH /notifications/:id/read` | Current recipient | `{notification_id,read_at}`; repeated reads preserve the original timestamp |
 
@@ -90,7 +94,9 @@ JPEG/PNG only, at most **5,242,880 bytes** each. MIME labels/file extensions alo
 are not trusted. A JSON request is also supported when no images are submitted.
 PUT replaces all images, so the editor must resend the desired gallery and
 private input. Post type/owner cannot change. A FOUND question cannot change
-while a Claim is PENDING. Private values are write-only until contact access opens.
+while a Claim is PENDING. Fetch the owner's saved fields from the edit-details
+endpoint before saving. If the read fails, retry it before submitting a replacement.
+Apply migration `006-owner-edit-details.sql` before deploying the API and frontend.
 
 ## Search/date examples (TC-DEV-07)
 
@@ -105,9 +111,12 @@ when the post was created later. Reversed/invalid dates return 422.
 
 ## Claims, reports and school requests
 
-- FOUND claim JSON: `{ "security_answer": "Blue lining" }`.
+- FOUND claims require a non-empty answer, e.g. `{ "security_answer": "Blue lining" }`.
+  One optional proof image may accompany the answer.
 - LOST claim: `{ "claim_message": "At library reception" }` or a proof image.
-  Multipart uses `payload` JSON plus one **`evidence`** file field. Proof is never
+- Both types support multipart `payload` JSON plus one **`evidence`** file field.
+  The owner's Claim list exposes `has_evidence` so the UI only offers to open
+  an attached image. Signed URLs are issued on demand. Proof is never
   public. Duplicate PENDING claim returns 409. ACCEPT resolves the post and rejects
   other pending claims atomically. Repeating a settled decision returns 409.
 - Report reasons: `SPAM`, `FALSE_INFO`, `INAPPROPRIATE`, `OTHER` (detail required).
@@ -128,8 +137,10 @@ when the post was created later. Reversed/invalid dates return 422.
 
 Use the domain without `@`; registration checks an exact approved-domain match.
 Approval requires a unique uppercase `code`, creates the university/domain/campuses
-in one commit, then attempts mail. Failed SMTP yields `email_status:"FAILED"`
+in one commit, then attempts mail. A send failure yields `email_status:"FAILED"`
 and a retry task; the decision remains committed. No representative PII is public.
+The deployed backend can send these emails using Brevo HTTPS when
+`MAIL_TRANSPORT=brevo`. Supabase Auth verification email has its own settings.
 
 ## Test fixtures and coordination
 
@@ -178,7 +189,8 @@ covers all pages. Marking a notification read does not delete it.
 | New pending Claim | Post owner | `CLAIM_RECEIVED` |
 | ACCEPT | Accepted claimant | `CLAIM_ACCEPTED` |
 | REJECT or auto-reject after another acceptance/self-resolve | Affected claimant | `CLAIM_REJECTED` |
-| Pending Claim cancelled by post deletion/removal or claimant ban | Affected claimant | `CLAIM_CANCELLED` |
+| Pending Claim cancelled by post deletion/removal or owner ban | Affected claimant | `CLAIM_CANCELLED` |
+| Pending Claim cancelled by claimant ban | Post owner | `CLAIM_CANCELLED` |
 | Third distinct pending reporter | Post owner | `POST_REPORTED` |
 | Admin KEEP / REMOVE | Post owner | `POST_KEPT` / `POST_REMOVED` |
 

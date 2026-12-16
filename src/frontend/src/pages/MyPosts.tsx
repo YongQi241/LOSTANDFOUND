@@ -7,6 +7,15 @@ import type { Claim, Post } from '../lib/types';
 import { claimStatus, dateTime } from '../lib/types';
 import { Badges, Notice, Pagination, StatePanel } from '../components/ui';
 
+const decisionReasons = new Map([
+  ['OTHER_CLAIM_ACCEPTED', 'Chủ bài đã chấp nhận một yêu cầu khác.'],
+  ['OWNER_RESOLVED', 'Chủ bài đã tự giải quyết.'],
+  ['OWNER_DELETED', 'Bài đăng đã được đóng.'],
+  ['POST_REMOVED', 'Bài đăng đã được đóng.'],
+  ['OWNER_BANNED', 'Yêu cầu đã bị hủy vì tài khoản chủ bài bị khóa.'],
+  ['CLAIMANT_BANNED', 'Yêu cầu đã bị hủy vì tài khoản người gửi bị khóa.'],
+]);
+
 export function MyPosts() {
   const [page, setPage] = useState(1); const location = useLocation();
   const posts = useQuery({ queryKey: ['my-posts', page], queryFn: () => api<Post[]>('/me/posts?page=' + page) });
@@ -22,7 +31,7 @@ export function MyClaims() {
   const claims = useQuery({ queryKey: ['my-claims', 'page', page], queryFn: () => api<Claim[]>('/me/claims?page=' + page) });
   return <section className="container content-page"><div className="page-heading"><h1>Yêu cầu của tôi</h1><p>Theo dõi phản hồi từ những chủ bài bạn đã liên hệ.</p></div>
     {claims.isPending ? <StatePanel loading title="Đang tải yêu cầu…" /> : claims.error ? <StatePanel title="Chưa tải được yêu cầu" detail={errorMessage(claims.error)} retry={() => claims.refetch()} /> : !claims.data?.length ? <StatePanel title="Chưa có yêu cầu nào" detail="Tìm bài đăng phù hợp và gửi thông tin để chủ bài xác minh."><Link to="/" className="button primary">Tìm đồ</Link></StatePanel> : <>
-      <div className="managed-posts">{claims.data.map(claim => <article className="list-card" key={claim.claim_id}><div><span className={'badge ' + (claim.status === 'ACCEPTED' ? 'found' : 'status')}>{claimStatus[claim.status]}</span><h2>{claim.claim_message || 'Yêu cầu nhận đồ'}</h2><p className="muted">Đã gửi {dateTime(claim.submitted_at)}</p>{claim.decision_reason && <p>{claim.decision_reason === 'OTHER_CLAIM_ACCEPTED' ? 'Chủ bài đã chấp nhận một yêu cầu khác.' : claim.decision_reason === 'OWNER_RESOLVED' ? 'Chủ bài đã tự giải quyết.' : claim.decision_reason === 'OWNER_DELETED' || claim.decision_reason === 'POST_REMOVED' ? 'Bài đăng đã được đóng.' : claim.decision_reason}</p>}</div><Link className="button secondary" to={'/posts/' + claim.post_id}>Xem bài đăng</Link></article>)}</div><Pagination page={page} setPage={setPage} hasNext={claims.data.length === 20} />
+      <div className="managed-posts">{claims.data.map(claim => <article className="list-card" key={claim.claim_id}><div><span className={'badge ' + (claim.status === 'ACCEPTED' ? 'found' : 'status')}>{claimStatus[claim.status]}</span><h2>{claim.claim_message || 'Yêu cầu nhận đồ'}</h2><p className="muted">Đã gửi {dateTime(claim.submitted_at)}</p>{claim.decision_reason && <p>{decisionReasons.get(claim.decision_reason) ?? claim.decision_reason}</p>}</div>{claim.decision_reason !== 'OWNER_BANNED' && <Link className="button secondary" to={'/posts/' + claim.post_id}>Xem bài đăng</Link>}</article>)}</div><Pagination page={page} setPage={setPage} hasNext={claims.data.length === 20} />
     </>}
   </section>;
 }

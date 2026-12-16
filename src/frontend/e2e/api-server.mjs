@@ -27,6 +27,7 @@ const fixturePng = await sharp({ create: { width: 16, height: 16, channels: 3, b
 const objects = new Map(), identities = new Map(), tokens = new Map(), refreshTokens = new Map();
 let serial = Promise.resolve();
 const db = {
+  publicQuery(callback) { return this.transaction('api', callback, { readOnly: true }); },
   transaction(scope, callback, { readOnly = false } = {}) {
     const operation = async () => {
       try {
@@ -76,6 +77,7 @@ const storage = {
   async upload(bucket, key, bytes) { objects.set(bucket + '/' + key, bytes); },
   async remove(bucket, key) { objects.delete(bucket + '/' + key); },
   async signedUrl(bucket, key) { return { url: 'http://127.0.0.1:3101/__test/image?key=' + encodeURIComponent(bucket + '/' + key), expires_at: new Date(Date.now() + 60000).toISOString() }; },
+  async signedUrls(bucket, keys) { return new Map(await Promise.all(keys.map(async key => [key, await this.signedUrl(bucket, key)]))); },
 };
 const services = compose({}, { db, provider, storage, mail: { async schoolDecision() {} } });
 async function initialize() {
@@ -110,7 +112,7 @@ const app = express();
 app.get('/__test/ready', (_req, res) => res.json({ isolated: true }));
 app.post('/__test/reset', async (_req, res) => { try { await serial; await initialize(); res.json({ reset: true }); } catch { res.status(500).json({ error: 'FIXTURE_RESET_FAILED' }); } });
 app.get('/__test/image', (req, res) => { const data = objects.get(String(req.query.key)); if (!data) return res.sendStatus(404); res.set('Access-Control-Allow-Origin', '*').type('png').send(data); });
-app.use(createApp(services, { rateLimits: false, notifications: false, origin: 'http://127.0.0.1:4173' }));
+app.use(createApp(services, { rateLimits: false, notifications: true, origin: 'http://127.0.0.1:4173' }));
 const server = app.listen(3101, '127.0.0.1', () => console.log('Isolated UI test API on 127.0.0.1:3101; no live Supabase access'));
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => { server.close(async () => { await engine.close(); process.exit(0); }); });
 // Keep path resolution explicit; never load migrations from a hosted/project DB.

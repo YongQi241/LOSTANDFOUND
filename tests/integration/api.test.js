@@ -29,6 +29,21 @@ describe('Real SQL + Express API with deterministic Auth/Storage doubles', () =>
     expect((await request(f.app).get('/health')).status).toBe(200);
     expect((await request(f.app).get('/ready')).status).toBe(200);
   });
+  test('session checks use the current account, school identity and revocation state on every request', async () => {
+    const userId = f.ids.claimant;
+    const me = () => as('get', '/auth/me', 'claimant');
+    expect((await me()).status).toBe(200);
+    try {
+      await f.query("UPDATE private.user_contacts SET university_email='alternate@student.hcmus.edu.vn' WHERE user_id=$1", [userId]);
+      expect((await me()).body.error.code).toBe('SCHOOL_IDENTITY_CHANGED');
+      await f.query("UPDATE private.user_contacts SET university_email='claimant@student.hcmus.edu.vn' WHERE user_id=$1", [userId]);
+      await f.query('UPDATE app.sessions SET revoked_at=now() WHERE user_id=$1', [userId]);
+      expect((await me()).body.error.code).toBe('INVALID_SESSION');
+    } finally {
+      await f.query("UPDATE private.user_contacts SET university_email='claimant@student.hcmus.edu.vn' WHERE user_id=$1", [userId]);
+      await f.query('UPDATE app.sessions SET revoked_at=NULL WHERE user_id=$1', [userId]);
+    }
+  });
   test('TC-DEV-04 LOST zero images commits; FOUND zero images does not save', async () => {
     const id = await post(); expect((await request(f.app).get('/posts/' + id)).status).toBe(200);
     const before = (await f.query('SELECT count(*)::int AS n FROM app.posts')).rows[0].n;
@@ -39,6 +54,70 @@ describe('Real SQL + Express API with deterministic Auth/Storage doubles', () =>
     const id = await post('FOUND'); const result = await request(f.app).get('/posts/' + id);
     expect(result.body.data.images).toHaveLength(1);
     expect(result.body.data.images[0]).not.toHaveProperty('object_key');
+  });
+  test('paginated public results include just the first image and preserve posts without images', async () => {
+    const title = 'Previewgallery';
+    const empty = await as('post', '/posts').send({ ...lostInput(), title });
+    const created = await as('post', '/posts').field('payload', JSON.stringify({ ...lostInput(), title }))
+      .attach('images', png, 'first.png').attach('images', png, 'second.png');
+    expect(created.status).toBe(201);
+    const detail = await request(f.app).get('/posts/' + created.body.data.post_id);
+    expect(detail.body.data.images.map(image => image.position)).toEqual([1, 2]);
+    const first = detail.body.data.images[0];
+    const response = await request(f.app).get('/posts').query({ q: title, limit: 1 });
+    expect(response.headers['cache-control']).toBe('no-store');
+    expect(response.body.data).toHaveLength(1);
+    expect(response.body.data[0].cover_image).toEqual({ image_id: first.image_id, url: first.url, expires_at: expect.any(String) });
+    expect(response.text).not.toMatch(/"images"|"object_key"|"owner_id"|"contact_value"/);
+    const next = await request(f.app).get('/posts').query({ q: title, page: 2, limit: 1 });
+    expect(next.body.data).toMatchObject([{ post_id: empty.body.data.post_id, cover_image: null }]);
+  });
+  test('TC-02 edit details are uncached and restricted to the eligible owner of an ACTIVE post', async () => {
+    const input = { ...lostInput(), private_identifier: 'Blue lining' };
+    const created = await as('post', '/posts').send(input);
+    expect(created.status).toBe(201);
+    const id = created.body.data.post_id;
+    const path = '/me/posts/' + id + '/edit-details';
+    await claim(id);
+    const result = await as('get', path);
+    expect(result.status).toBe(200);
+    expect(result.headers['cache-control']).toBe('no-store');
+    expect(result.body.data).toEqual({
+      contact_kind: 'PHONE', contact_value: input.contact.value, private_identifier: 'Blue lining', storage_location: null,
+    });
+    expect((await request(f.app).get(path)).status).toBe(401);
+    for (const user of ['claimant', 'admin', 'second', 'banned', 'unverified']) {
+      const denied = await as('get', path, user);
+      expect(denied.status).toBe(403);
+      expect(JSON.stringify(denied.body)).not.toMatch(/0901234567|Blue lining/);
+    }
+    const update = { ...input, title: 'Updated', contact: { kind: 'EMAIL', value: 'edit@example.com' } };
+    expect((await as('put', '/posts/' + id).send(update)).status).toBe(200);
+    expect((await as('get', path)).body.data).toMatchObject({ contact_value: 'edit@example.com', private_identifier: 'Blue lining' });
+    for (const route of ['/posts/' + id, '/me/posts/' + id, '/posts/' + id + '/claims']) {
+      const response = await as('get', route);
+      expect(response.status).toBe(200);
+      expect(JSON.stringify(response.body)).not.toMatch(/edit@example.com|Blue lining|contact_value|private_identifier/);
+    }
+    expect((await as('post', '/posts/' + id + '/resolve')).status).toBe(200);
+    expect((await as('get', path)).status).toBe(403);
+  });
+  test('TC-02 FOUND requires an answer, allows one image and only exposes its presence to the review UI', async () => {
+    const id = await post('FOUND');
+    const path = '/posts/' + id + '/claims';
+    const attach = data => as('post', path, 'second').field('payload', JSON.stringify(data)).attach('evidence', png, 'proof.png');
+    expect((await attach({})).status).toBe(422);
+    const first = await claim(id, 'claimant', { security_answer: 'Blue' });
+    const second = await attach({ security_answer: 'Green' });
+    expect(second.status).toBe(201);
+    const review = await as('get', path);
+    expect(review.body.data).toEqual(expect.arrayContaining([
+      expect.objectContaining({ claim_id: first, has_evidence: false }),
+      expect.objectContaining({ claim_id: second.body.data.claim_id, has_evidence: true }),
+    ]));
+    expect(JSON.stringify(review.body)).not.toMatch(/proof_object_key|claim-evidence|storage.invalid/);
+    expect((await as('get', '/claims/' + first + '/evidence')).status).toBe(404);
+    expect((await as('get', '/claims/' + second.body.data.claim_id + '/evidence')).status).toBe(200);
   });
   test('TC-DEV-05 forged MIME rejected and uploads not persisted', async () => {
     const before = f.storageObjects.size;
@@ -134,12 +213,42 @@ describe('Real SQL + Express API with deterministic Auth/Storage doubles', () =>
     expect((await as('get', '/me/posts/' + id)).body.data.status).toBe('CLOSED');
     expect((await request(f.app).get('/posts/' + id)).status).toBe(404);
   });
-  test('admin case exposes safe owner identity for ban UI without contact details', async () => {
+  test('only an eligible Admin can search students and read owner school email without a report', async () => {
+    const id = await post();
+    const ownerPath = '/admin/posts/' + id + '/owner';
+    for (const path of ['/admin/users', ownerPath]) {
+      expect((await request(f.app).get(path)).status).toBe(401);
+      expect((await as('get', path, 'claimant')).status).toBe(403);
+      const response = await as('get', path, 'admin');
+      expect(response.status).toBe(200);
+      expect(response.headers['cache-control']).toBe('no-store');
+      expect(response.text).not.toMatch(/private_identifier|storage_location|password|ban_reason|contact_kind|contact_value|0901234567/);
+    }
+    expect((await as('get', ownerPath, 'admin')).body.data).toMatchObject({
+      user_id: f.ids.owner, university_email: 'owner@student.hcmus.edu.vn',
+    });
+    for (const q of ['OWNER@student', 'Synthetic owner', f.ids.owner]) {
+      const result = await as('get', '/admin/users', 'admin').query({ q });
+      expect(result.body.data).toMatchObject([{ user_id: f.ids.owner, is_verified: true, status: 'ACTIVE' }]);
+    }
+    const users = (await as('get', '/admin/users', 'admin')).body.data;
+    expect(users.find(u => u.user_id === f.ids.admin)).toBeUndefined();
+    expect(users.find(u => u.user_id === f.ids.banned).status).toBe('BANNED');
+    expect(users.find(u => u.user_id === f.ids.unverified).is_verified).toBe(false);
+    expect((await as('get', '/admin/users', 'admin').query({ q: '%' })).body.data).toEqual([]);
+    expect((await as('get', '/admin/users', 'admin').query({ limit: 21 })).status).toBe(422);
+    await expect(f.db.transaction('api', r => r.students(f.ids.claimant, { q: '', limit: 20, page: 1 }))).rejects.toHaveProperty('code', '42501');
+    await expect(f.db.transaction('api', r => r.adminPostOwner(f.ids.claimant, id))).rejects.toHaveProperty('code', '42501');
+    expect((await request(f.app).get('/posts/' + id)).text).not.toMatch(/university_email|contact_value|0901234567/);
+  });
+  test('admin moderation shows the full school email while keeping the post contact protected', async () => {
     const id = await post();
     for (const user of ['reporter1', 'reporter2', 'reporter3']) await as('post', '/posts/' + id + '/reports', user).send({ reason: 'SPAM' });
     const result = await as('get', '/admin/moderation/' + id, 'admin');
-    expect(result.status).toBe(200); expect(result.body.data.owner).toEqual({ user_id: f.ids.owner, full_name: 'Synthetic owner' });
-    expect(JSON.stringify(result.body)).not.toMatch(/university_email|phone_number|contact_value|0901234567/);
+    expect(result.status).toBe(200); expect(result.body.data.owner).toMatchObject({
+      user_id: f.ids.owner, full_name: 'Synthetic owner', university_email: 'owner@student.hcmus.edu.vn',
+    });
+    expect(result.text).not.toMatch(/private_identifier|storage_location|phone_number|contact_kind|contact_value|0901234567/);
     expect((await as('get', '/admin/moderation/' + id, 'claimant')).status).toBe(403);
   });
   test('self-resolve does not unlock contact; owner delete cancels claims', async () => {
@@ -193,8 +302,35 @@ describe('Real SQL + Express API with deterministic Auth/Storage doubles', () =>
   });
   test('ban takes effect for existing token and cancels claims; admins cannot be banned', async () => {
     const id = await post(); const c = await claim(id, 'second');
+    const owned = (await as('post', '/posts', 'second').send(lostInput())).body.data.post_id;
+    const incoming = await claim(owned);
+    const other = await claim(id);
+    const resolved = (await as('post', '/posts', 'second').send(lostInput())).body.data.post_id;
+    const completed = await claim(resolved);
+    expect((await as('post', '/claims/' + completed + '/decision', 'second').send({ action: 'ACCEPT' })).status).toBe(200);
+    expect((await as('get', '/posts/' + resolved + '/contact', 'claimant')).status).toBe(200);
+    const path = '/admin/users/' + f.ids.second + '/ban';
+    expect((await as('post', path, 'admin').send({ reason: '  ' })).status).toBe(422);
+    expect((await as('post', path, 'claimant').send({ reason: 'Denied' })).status).toBe(403);
     expect((await as('post', '/admin/users/' + f.ids.second + '/ban', 'admin').send({ reason: 'Synthetic abuse' })).status).toBe(200);
     expect((await as('get', '/auth/me', 'second')).status).toBe(403);
+    expect((await request(f.app).get('/posts/' + owned)).status).toBe(404);
+    expect((await request(f.app).get('/posts/' + resolved)).status).toBe(404);
+    expect((await as('get', '/posts/' + resolved + '/contact', 'claimant')).status).toBe(403);
+    expect((await f.query('SELECT status FROM app.claims WHERE claim_id=$1', [completed])).rows[0].status).toBe('ACCEPTED');
+    expect((await f.query("SELECT 1 FROM app.notifications WHERE claim_id=$1 AND message_code='CLAIM_CANCELLED'", [completed])).rows).toHaveLength(0);
+    expect((await f.query('SELECT status FROM app.posts WHERE post_id=$1', [owned])).rows[0].status).toBe('ACTIVE');
+    expect((await f.query('SELECT status FROM app.claims WHERE claim_id=$1', [other])).rows[0].status).toBe('PENDING');
+    for (const [who, claimId, reason] of [['owner', c, 'CLAIMANT_BANNED'], ['claimant', incoming, 'OWNER_BANNED']]) {
+      const notices = (await as('get', '/notifications/claim-cancellations', who)).body.data;
+      const notice = notices.find(n => n.claim_id === claimId);
+      expect(notice).toMatchObject({ decision_reason: reason });
+      expect((await as('patch', '/notifications/' + notice.notification_id + '/read', who)).status).toBe(200);
+      expect((await as('get', '/notifications/claim-cancellations', who)).body.data).not.toContainEqual(notice);
+    }
+    expect((await as('post', path, 'admin').send({ reason: 'Duplicate' })).status).toBe(409);
+    expect((await f.query("SELECT action FROM app.moderation_actions WHERE target_user_id=$1", [f.ids.second])).rows).toEqual([{ action: 'BAN_USER' }]);
+    expect((await f.query("SELECT recipient_id FROM app.notifications WHERE claim_id IN ($1,$2) AND message_code='CLAIM_CANCELLED'", [c, incoming])).rows).toHaveLength(2);
     expect((await f.query('SELECT status FROM app.claims WHERE claim_id=$1', [c])).rows[0].status).toBe('CANCELLED');
     expect((await as('post', '/admin/users/' + f.ids.admin + '/ban', 'admin').send({ reason: 'Not allowed' })).status).toBe(403);
   });

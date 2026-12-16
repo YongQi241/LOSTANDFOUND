@@ -34,6 +34,7 @@ export async function fixture() {
   }
   let serial = Promise.resolve();
   const db = {
+    publicQuery(callback) { return this.transaction('api', callback, { readOnly: true }); },
     async transaction(scope, callback, { readOnly = false } = {}) {
       const operation = async () => {
         const client = url ? await engine.connect() : engine;
@@ -58,6 +59,7 @@ export async function fixture() {
     async upload(bucket, key, bytes) { storageObjects.set(bucket + '/' + key, bytes); },
     async remove(bucket, key) { storageObjects.delete(bucket + '/' + key); },
     async signedUrl(bucket, key) { return { url: 'https://storage.invalid/' + bucket + '/' + key, expires_at: new Date(Date.now() + 60000).toISOString() }; },
+    async signedUrls(bucket, keys) { return new Map(await Promise.all(keys.map(async key => [key, await this.signedUrl(bucket, key)]))); },
   };
   const provider = {
     async verify(token) {

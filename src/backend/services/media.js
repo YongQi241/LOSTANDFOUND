@@ -45,4 +45,8 @@ export class MediaService {
     }
   }
   signedUrl(bucket, key) { return this.storage.signedUrl(bucket, key); }
+  async postImageUrls(images) {
+    const keys = images.map(image => image.object_key).filter(Boolean);
+    return keys.length ? this.storage.signedUrls('post-images', keys) : new Map();
+  }
 }

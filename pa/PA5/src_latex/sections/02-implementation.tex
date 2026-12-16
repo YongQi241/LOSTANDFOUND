@@ -15,7 +15,7 @@
 \tableheader{Feature / use case} & \tableheader{Priority} & \tableheader{Status} & \tableheader{Notes and evidence} \\
 \hline
 UC-01 -- School registration and email verification & Must & Partial &
-Registration, resend and verification workflows are confirmed by the Developer; automated browser scenarios use controlled Auth. Real Supabase email delivery/inbox verification remains an environment check described in the README; no other backend limitation was reported. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}, \href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/frontend/verification.md}{browser evidence}. \\
+Registration, resend and verification are covered by automated browser scenarios using controlled Auth. Public signup sent a verification email, but its link returned to localhost, so production verification is not complete. Keep Partial until the production callback and inbox flow are retested. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}, \href{https://github.com/YongQi241/LOSTANDFOUND/blob/pa5/deployment-environment/docs/deployment/public-verification.md}{public verification record}. \\
 \hline
 UC-02 -- Login / logout and role access & Must & Done &
 Login, logout/session revocation, account lock and role checks have automated backend/browser coverage. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
@@ -30,10 +30,10 @@ UC-05 -- Create lost/found posts & Must & Done &
 Creation and validation are tested. The PA4 rule is applied: LOST allows 0--5 images; FOUND requires 1--5. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
 UC-06 -- Manage personal posts & Must & Done &
-Owner edit, delete/close and self-resolution flows are exercised; editing re-enters private fields and replaces the gallery. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+Owner edit, delete/close and self-resolution flows are covered. The follow-up fix restores saved contact and private identifying fields during edit; the browser test checks those values and retained images. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/92}{PR 92}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
 UC-07 -- Submit a Claim & Must & Done &
-Claim submission, duplicate prevention, eligibility and evidence flows are tested. In-app notification UI is excluded; see UC-14. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+Claim submission, duplicate prevention, eligibility and evidence flows are covered. A cancellation notice exists for pending Claims cancelled by an account ban; the general notification inbox remains omitted under UC-14. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/97}{PR 97}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
 UC-08 -- Review and decide a Claim & Must & Done &
 Owner accept/reject, state transitions and both parties' eligible contact access are exercised; Admin has no contact bypass. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
@@ -42,7 +42,7 @@ UC-09 -- Report an abusive post & Must & Done &
 Report validation and the three-distinct-reporter threshold are covered by browser and PostgreSQL tests. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
 UC-10 -- Moderate posts and ban accounts & Must & Done &
-Admin KEEP/REMOVE, required reasons, account ban and existing-session invalidation are exercised. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+Admin KEEP/REMOVE and required reasons have automated coverage. PR 97 adds student search/status and direct account ban, including session invalidation and pending-Claim cancellation; the public deployment record does not yet verify those newer flows. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/97}{PR 97}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
 UC-11 -- Manage item categories & Must & Done &
 Admin create/edit/hide and duplicate-name validation are browser-tested. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}, \href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/frontend/verification.md}{browser evidence}. \\
@@ -54,7 +54,7 @@ UC-13 -- Review a school request & Must & Partial &
 Admin approval/rejection and the failed-email outcome are covered by implementation evidence; real SMTP delivery/inbox receipt remains an environment check in the README. The Developer confirmed the backend workflow and reported no additional limitation. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
 UC-14 -- View notifications & Should & Partial &
-Recipient-scoped backend inbox, unread count and mark-read are implemented and tested; the frontend notification screen is intentionally omitted. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+Recipient-scoped backend inbox, unread count and mark-read are implemented and tested; the general frontend inbox is omitted, while ban-related Claim cancellation notices are implemented. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/97}{PR 97}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}. \\
 \hline
 UC-15 -- Scan student cards with OCR & Could & Not done &
 OCR is outside PA5 scope and is not implemented. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
@@ -64,21 +64,26 @@ OCR is outside PA5 scope and is not implemented. \href{https://github.com/YongQi
 
 \noindent\textbf{Status basis and remaining scope.}
 As the Business Analyst, the report owner consolidates the PA2/PA3 baseline,
-implementation evidence and the following team confirmations. The Developer
-confirmed that the backend workflows match the implementation
-and reported no backend setup/configuration limitations beyond those in the
-README. The Designer confirmed that omitting the notification UI was agreed
-and that no implemented screen needs a lower status. Accordingly, UC-14 is
+implementation evidence and team confirmations. The Developer confirmed the
+implemented backend workflows and later merged account-management and
+claim-cancellation updates in PR 97. The Designer confirmed that the general
+notification inbox UI was agreed out of scope and that no implemented screen
+needs a lower status. Accordingly, UC-14 is
 \textit{Partial} as an agreed scope exception: the FR-09 backend is implemented,
 but its user-facing inbox is omitted; this does not lower the status of other
 screens.
 
-The Tester reports that PA4 test execution/acceptance testing has not yet been
-conducted. This is separate from implementation status and from the automated
-build, unit, integration and browser evidence linked above; no manual Tester
-pass/fail result is claimed here. Real provider/inbox delivery and deployment
-remain environment checks identified in the README. FR-11 (AI Smart Matching)
-has no PA2 use case and remains out of scope/not implemented.
+The Tester's latest PR reports completion of selected TC-NF-03/06/08/09/11 and
+TC-06 checklist work (PR 98). However, the shared execution log still contains
+Not Run/Blocked rows and no completed exit-criteria summary. This matrix uses
+implementation and traceable automated/public evidence per use case; it does
+not claim full manual acceptance. PR 98 is approved but remains open; the
+checklist marks selected items complete without recording their detailed results
+in the execution log. The public deployment record identifies an
+older build and does not verify the newer PR 97 account-management workflow.
+Real email delivery and production verification-link routing remain incomplete.
+FR-11 (AI Smart Matching) has no PA2 use case and remains out of scope/not
+implemented.
 
 \subsection{Coding Standards and Code Review}
 

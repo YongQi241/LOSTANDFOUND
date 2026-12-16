@@ -11,8 +11,9 @@ deployment is claimed).
 
 ## Frontend
 
-The existing PA3 screens are implemented in `src/frontend/`. Notifications UI
-is omitted for this task as requested. [Setup and architecture](docs/frontend/README.md) ·
+The PA3 screens are implemented in `src/frontend/`. An in-app notice informs
+the other party when an account ban cancels a pending claim (#91).
+[Setup and architecture](docs/frontend/README.md) ·
 [Issue #77 checklist](docs/frontend/checklist.md) ·
 [Design comparison](docs/frontend/design-conformance.md) ·
 [Browser evidence](docs/frontend/verification.md).
@@ -53,6 +54,10 @@ execution policy blocks `npm.ps1`.
    and `npm start` (or `npm run dev`). Default address: `http://localhost:3000`.
 8. `npm run verify:live` checks restricted runtime connections and catalogue reads.
 
+For existing deployments, run `npm run db:migrate` with the migration connection
+to apply `007-admin-student-management.sql` before deploying the API and then
+the frontend. Keep `ENABLE_NOTIFICATIONS=true` for cancellation notices.
+
 Migrations use the admin connection only. The running API uses three independent,
 restricted pools and refuses elevated/private-contact-readable identities at startup.
 TLS verifies both the certificate chain and host. The committed CA is public,
@@ -72,7 +77,9 @@ Localhost PostgreSQL test connections use no TLS. Never disable certificate veri
 | `MIGRATION_DATABASE_URL` | Migration/operator identity; never a runtime fallback |
 | `PGSSLROOTCERT` | CA path for verified PostgreSQL TLS |
 | `AUTH_REDIRECT_URL` | API verification callback; configure the same URL in Auth |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Brevo SMTP for school-decision emails; independent of Supabase Auth SMTP |
+| `MAIL_TRANSPORT` | `brevo` for HTTPS delivery or `smtp` (default) for SMTP delivery of school decisions |
+| `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME` | Brevo transactional API key, verified sender, optional display name (`LostAndFound`) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Settings for the `smtp` transport |
 | `ENABLE_NOTIFICATIONS` | `true` by default; FR-09 selected for PA5; explicit `false` disables the endpoints operationally |
 
 ## Supabase Auth and administrator setup

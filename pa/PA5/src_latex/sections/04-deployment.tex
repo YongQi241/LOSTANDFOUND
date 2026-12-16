@@ -2,45 +2,48 @@
 
 \subsection{Deployment Environment}
 
-No production or public deployment URL, release tag or teaching test accounts
-are recorded in the verified PA5 evidence. The application is runnable locally
-using the Node.js 24 and Supabase development setup documented in the
-\href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/README.md}{repository README}.
-Do not treat automated test fixtures as deployed user accounts.
+\input{sections/deployment-environment.tex}
 
 \subsection{Release and User Guide}
 
-\textbf{Version/tag:} Unreleased PA5 preview; no version or Git tag has been
-approved by the group. Coordinate a release version with the Lead/Developer
-before publishing or tagging.
+\textbf{Version/tag:} PA5 preview; no formal version or Git tag has been
+approved. The public Render evidence identifies backend commit \texttt{bd11a30};
+the Vercel source SHA is not recorded. The later code changes in PRs 92 and 97
+are not shown as deployed. Coordinate a version and deployment SHA with the
+Lead/Developer before treating this as a release.
 
 \textbf{User guide:}
 \href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/user-guide.md}{Installation and user guide}.
-The guide covers supported local setup, registration/login, search and post
-management, Claims and Admin workflows, with representative screenshots.
+The guide covers local setup, registration/login, search and post management,
+Claims and Admin workflows, with representative screenshots. It identifies
+which newer candidate changes lack public deployment verification.
 
 \textbf{Draft release notes -- PA5 preview}
 \begin{itemize}
   \item \textbf{Implemented:} registration and role-aware access; post
         creation/management and search; Claim decisions with protected contact;
-        reports and Admin moderation; category and school-request workflows.
-        Backend FR-09 notifications are selected and enabled by default.
+        reports, moderation, categories and school requests. PR 92 restores
+        private fields during post edits; PR 97 adds student account search,
+        account bans and Claim-cancellation notices. The latter changes are not
+        verified on the recorded public deployment.
   \item \textbf{Setup:} Node.js 24 LTS, npm and a configured Supabase development
         project (PostgreSQL, Auth and Storage). Follow the repository README;
         do not expose or commit environment secrets.
-  \item \textbf{Known limitations:} no verified production deployment or release
-        tag; real Supabase Auth/SMTP inbox delivery and school-decision email
-        delivery need environment verification; the notification UI is omitted;
-        OCR (FR-10) and AI Smart Matching (FR-11) are not implemented. Automated
-        browser evidence does not replace the Tester execution/acceptance tests
-        that have not yet been conducted, physical-device checks or full
-        cross-browser/accessibility acceptance.
+  \item \textbf{Known limitations:} signup verification link redirected to
+        localhost in the recorded public run; real inbox delivery and callback
+        routing need a retest. School-decision email also needs provider and
+        inbox verification. The general notification inbox is omitted, although
+        ban-related Claim-cancellation notices are implemented. OCR (FR-10) and
+        AI Smart Matching (FR-11) are not implemented. Tester PR 98 reports
+        selected checklist work, but the shared execution log still has
+        Not Run/Blocked cases and no exit-criteria conclusion; full acceptance,
+        physical-device and cross-browser checks are not claimed.
 \end{itemize}
 
-The version, tag, deployment URL and release readiness remain pending
-coordination with the Lead/Developer. PA4 test execution/acceptance testing
-has not yet been conducted, as reported by the Tester; it is separate from the
-implementation status matrix above.
+The deployment URLs are recorded above. Formal version/tag and release
+readiness remain pending Lead/Developer coordination. See the feature matrix
+and Tester execution record for implementation evidence and the remaining
+acceptance work.
 
 \subsection{Working Software Video}
 
