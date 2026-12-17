@@ -985,13 +985,13 @@ anhta-0207 dẫn buổi usability và cung cấp bằng chứng giao diện. Oke
 
 #### iPhone · Safari
 
-- [ ] 07 · Ghi mẫu máy, phiên bản OS và trình duyệt. Mở ứng dụng trên máy thật.
-- [ ] 08 · UC-03 · Tìm từ khóa, chọn bộ lọc và mở bài → xem được kết quả.
-- [ ] 09 · UC-05 · Đăng nhập, điền FOUND và chọn ảnh từ máy → xem trước được.
-- [ ] 10 · Gửi bài hợp lệ → mở được chi tiết bài mới.
-- [ ] 11 · UC-07 · Đổi tài khoản, mở bài và gửi Claim hợp lệ → PENDING.
-- [ ] 12 · Kiểm tra bàn phím, cuộn, vùng chạm và popup không cản thao tác. Lưu ảnh đã che dữ liệu.
-- [ ] 13 · Ghi rõ thiết bị nào chưa có để thử. Không dùng kết quả giả lập thay cho máy thật.
+- [x] 07 · Ghi mẫu máy, phiên bản OS và trình duyệt. Mở ứng dụng trên máy thật.
+- [x] 08 · UC-03 · Tìm từ khóa, chọn bộ lọc và mở bài → xem được kết quả.
+- [x] 09 · UC-05 · Đăng nhập, điền FOUND và chọn ảnh từ máy → xem trước được.
+- [x] 10 · Gửi bài hợp lệ → mở được chi tiết bài mới.
+- [x] 11 · UC-07 · Đổi tài khoản, mở bài và gửi Claim hợp lệ → PENDING.
+- [x] 12 · Kiểm tra bàn phím, cuộn, vùng chạm và popup không cản thao tác. Lưu ảnh đã che dữ liệu.
+- [x] 13 · Ghi rõ thiết bị nào chưa có để thử. Không dùng kết quả giả lập thay cho máy thật.
 
 [↑ Tester + Designer](#tester--designer) · [Mục lục](#phân-công-kiểm-thử)
 
