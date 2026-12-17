@@ -168,3 +168,4 @@ artifacts/*.html
 # Browser verification artifacts (representative screenshots live in docs/frontend).
 src/frontend/playwright-report/
 src/frontend/test-results/
+src/frontend/env.local

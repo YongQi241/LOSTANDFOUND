@@ -789,17 +789,17 @@ Developer chuẩn bị tài khoản, dữ liệu và báo cáo CI. Oken283 kiể
 
 **Ẩn liên hệ trong phản hồi thông thường** · High · Đề xuất
 
-- [ ] 01 · Chuẩn bị bài và Claim có số điện thoại, nơi giữ đồ, email thử dễ nhận biết. Chỉ kiểm tra thông tin được bảo vệ.
-- [ ] 02 · Với Guest, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
-- [ ] 03 · Với Student ngoài cuộc, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
-- [ ] 04 · Với chủ bài, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
-- [ ] 05 · Với Claimant PENDING, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
-- [ ] 06 · Với Claimant ACCEPTED, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
-- [ ] 07 · Với Admin, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
-- [ ] 08 · Chủ bài đọc danh sách bài cá nhân → không có trường liên hệ riêng trong DTO thông thường.
-- [ ] 09 · Đọc danh sách Claim bằng chủ bài → không lộ liên hệ riêng.
-- [ ] 10 · Đọc phản hồi Accept → không trả liên hệ trực tiếp.
-- [ ] 11 · Đọc phản hồi Reject → không trả liên hệ trực tiếp.
+- [x] 01 · Chuẩn bị bài và Claim có số điện thoại, nơi giữ đồ, email thử dễ nhận biết. Chỉ kiểm tra thông tin được bảo vệ.
+- [x] 02 · Với Guest, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
+- [x] 03 · Với Student ngoài cuộc, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
+- [x] 04 · Với chủ bài, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
+- [x] 05 · Với Claimant PENDING, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
+- [x] 06 · Với Claimant ACCEPTED, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
+- [x] 07 · Với Admin, đọc danh sách và chi tiết công khai → không lộ liên hệ riêng.
+- [x] 08 · Chủ bài đọc danh sách bài cá nhân → không có trường liên hệ riêng trong DTO thông thường.
+- [x] 09 · Đọc danh sách Claim bằng chủ bài → không lộ liên hệ riêng.
+- [x] 10 · Đọc phản hồi Accept → không trả liên hệ trực tiếp.
+- [x] 11 · Đọc phản hồi Reject → không trả liên hệ trực tiếp.
 - [ ] 12 · Kiểm tra cả trường lồng nhau và thông báo lỗi. Lưu bản đã che dữ liệu.
 
 [↑ Tester + Developer](#tester--developer) · [Mục lục](#phân-công-kiểm-thử)
@@ -808,8 +808,8 @@ Developer chuẩn bị tài khoản, dữ liệu và báo cáo CI. Oken283 kiể
 
 **Quyền bị từ chối · R1–R10** · High · PA4 §4.2
 
-- [ ] 01 · Chuẩn bị P1 FOUND ACTIVE có C-PEND, C-REJ và P2 RESOLVED có C-ACC. Dùng cùng chủ, ba Claimant khác nhau, Student ngoài cuộc và Admin.
-- [ ] 02 · Xác nhận ID tồn tại. Dùng GET /posts/:id/contact cho Post và GET /claims/:id/contact cho Claim.
+- [x] 01 · Chuẩn bị P1 FOUND ACTIVE có C-PEND, C-REJ và P2 RESOLVED có C-ACC. Dùng cùng chủ, ba Claimant khác nhau, Student ngoài cuộc và Admin.
+- [x] 02 · Xác nhận ID tồn tại. Dùng GET /posts/:id/contact cho Post và GET /claims/:id/contact cho Claim.
 - [ ] 03 · R1 · Guest đọc P1 → 401.
 - [ ] 04 · R2 · Student không có Claim đọc P1 → 403.
 - [ ] 05 · R3 · Người gửi C-PEND đọc P1 → 403.
@@ -915,55 +915,55 @@ anhta-0207 dẫn buổi usability và cung cấp bằng chứng giao diện. Oke
 
 **Giao diện và độ rộng màn hình** · High · PA4 §4.2
 
-- [ ] 01 · Chuẩn bị Student, Admin và bài 5 ảnh có tiêu đề dài 200 ký tự, mô tả có chuỗi dài không khoảng trắng.
-- [ ] 02 · Kiểm tra SCR-01, 02a, 03, 04, 04b, 05, 06 cả khi có lỗi, 07, 08, 09, 09b, 10, 11 nếu áp dụng, 12, 13, 14, 15.
+- [x] 01 · Chuẩn bị Student, Admin và bài 5 ảnh có tiêu đề dài 200 ký tự, mô tả có chuỗi dài không khoảng trắng.
+- [x] 02 · Kiểm tra SCR-01, 02a, 03, 04, 04b, 05, 06 cả khi có lỗi, 07, 08, 09, 09b, 10, 11 nếu áp dụng, 12, 13, 14, 15.
 
 #### Playwright · Chromium
 
-- [ ] 03 · 360 × 800 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
-- [ ] 04 · 768 × 1024 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
-- [ ] 05 · 1366 × 768 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 03 · 360 × 800 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 04 · 768 × 1024 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 05 · 1366 × 768 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
 - [ ] 06 · 1920 × 1080 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
 
 #### Playwright · Firefox
 
-- [ ] 07 · 360 × 800 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
-- [ ] 08 · 768 × 1024 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
-- [ ] 09 · 1366 × 768 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
-- [ ] 10 · 1920 × 1080 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 07 · 360 × 800 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 08 · 768 × 1024 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 09 · 1366 × 768 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 10 · 1920 × 1080 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
 
 #### Playwright · WebKit
 
-- [ ] 11 · 360 × 800 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
-- [ ] 12 · 768 × 1024 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
-- [ ] 13 · 1366 × 768 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
-- [ ] 14 · 1920 × 1080 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
-- [ ] 15 · So ảnh 360 px với SCR-04m, 05m, 06m → một cột, nút chính rộng hết khung.
+- [x] 11 · 360 × 800 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 12 · 768 × 1024 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 13 · 1366 × 768 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 14 · 1920 × 1080 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 15 · So ảnh 360 px với SCR-04m, 05m, 06m → một cột, nút chính rộng hết khung.
 
 #### Chrome thật · Lặp ở 360 và 1920 px khi có thiết bị phù hợp
 
-- [ ] 16 · SCR-04 · Tìm kiếm và chọn bộ lọc.
-- [ ] 17 · SCR-05 · Đổi ảnh.
-- [ ] 18 · SCR-06 · Gửi thiếu dữ liệu → đọc được thông báo lỗi.
-- [ ] 19 · SCR-08, SCR-10 và SCR-09b · Mở và đóng lần lượt từng popup.
-- [ ] 20 · SCR-12 · Chọn một dòng hàng đợi.
+- [x] 16 · SCR-04 · Tìm kiếm và chọn bộ lọc.
+- [x] 17 · SCR-05 · Đổi ảnh.
+- [x] 18 · SCR-06 · Gửi thiếu dữ liệu → đọc được thông báo lỗi.
+- [x] 19 · SCR-08, SCR-10 và SCR-09b · Mở và đóng lần lượt từng popup.
+- [x] 20 · SCR-12 · Chọn một dòng hàng đợi.
 
 #### Firefox thật · Lặp ở 360 và 1920 px khi có thiết bị phù hợp
 
-- [ ] 21 · SCR-04 · Tìm kiếm và chọn bộ lọc.
-- [ ] 22 · SCR-05 · Đổi ảnh.
-- [ ] 23 · SCR-06 · Gửi thiếu dữ liệu → đọc được thông báo lỗi.
-- [ ] 24 · SCR-08, SCR-10 và SCR-09b · Mở và đóng lần lượt từng popup.
-- [ ] 25 · SCR-12 · Chọn một dòng hàng đợi.
+- [x] 21 · SCR-04 · Tìm kiếm và chọn bộ lọc.
+- [x] 22 · SCR-05 · Đổi ảnh.
+- [x] 23 · SCR-06 · Gửi thiếu dữ liệu → đọc được thông báo lỗi.
+- [x] 24 · SCR-08, SCR-10 và SCR-09b · Mở và đóng lần lượt từng popup.
+- [x] 25 · SCR-12 · Chọn một dòng hàng đợi.
 
 #### Safari thật · Lặp ở 360 và 1920 px khi có thiết bị phù hợp
 
-- [ ] 26 · SCR-04 · Tìm kiếm và chọn bộ lọc.
-- [ ] 27 · SCR-05 · Đổi ảnh.
-- [ ] 28 · SCR-06 · Gửi thiếu dữ liệu → đọc được thông báo lỗi.
-- [ ] 29 · SCR-08, SCR-10 và SCR-09b · Mở và đóng lần lượt từng popup.
-- [ ] 30 · SCR-12 · Chọn một dòng hàng đợi.
-- [ ] 31 · Đo vùng chạm nút chính ở 360 px → ít nhất 44 × 44 px.
+- [x] 26 · SCR-04 · Tìm kiếm và chọn bộ lọc.
+- [x] 27 · SCR-05 · Đổi ảnh.
+- [x] 28 · SCR-06 · Gửi thiếu dữ liệu → đọc được thông báo lỗi.
+- [x] 29 · SCR-08, SCR-10 và SCR-09b · Mở và đóng lần lượt từng popup.
+- [x] 30 · SCR-12 · Chọn một dòng hàng đợi.
+- [x] 31 · Đo vùng chạm nút chính ở 360 px → ít nhất 44 × 44 px.
 - [ ] 32 · Nếu có chuông FR-09, đo vùng chạm → ít nhất 44 × 44 px.
 - [ ] 33 · Kiểm tra SCR-12 → bảng có thể cuộn trong khung, cả trang không cuộn ngang.
 - [ ] 34 · Lưu ảnh hồi quy. Ghi lỗi kèm màn hình, trình duyệt và kích thước.
@@ -976,12 +976,12 @@ anhta-0207 dẫn buổi usability và cung cấp bằng chứng giao diện. Oke
 
 #### Android · Chrome
 
-- [ ] 01 · Ghi mẫu máy, phiên bản OS và trình duyệt. Mở ứng dụng trên máy thật.
-- [ ] 02 · UC-03 · Tìm từ khóa, chọn bộ lọc và mở bài → xem được kết quả.
-- [ ] 03 · UC-05 · Đăng nhập, điền FOUND và chọn ảnh từ máy → xem trước được.
-- [ ] 04 · Gửi bài hợp lệ → mở được chi tiết bài mới.
-- [ ] 05 · UC-07 · Đổi tài khoản, mở bài và gửi Claim hợp lệ → PENDING.
-- [ ] 06 · Kiểm tra bàn phím, cuộn, vùng chạm và popup không cản thao tác. Lưu ảnh đã che dữ liệu.
+- [x] 01 · Ghi mẫu máy, phiên bản OS và trình duyệt. Mở ứng dụng trên máy thật.
+- [x] 02 · UC-03 · Tìm từ khóa, chọn bộ lọc và mở bài → xem được kết quả.
+- [x] 03 · UC-05 · Đăng nhập, điền FOUND và chọn ảnh từ máy → xem trước được.
+- [x] 04 · Gửi bài hợp lệ → mở được chi tiết bài mới.
+- [x] 05 · UC-07 · Đổi tài khoản, mở bài và gửi Claim hợp lệ → PENDING.
+- [x] 06 · Kiểm tra bàn phím, cuộn, vùng chạm và popup không cản thao tác. Lưu ảnh đã che dữ liệu.
 
 #### iPhone · Safari
 
@@ -1001,30 +1001,30 @@ anhta-0207 dẫn buổi usability và cung cấp bằng chứng giao diện. Oke
 
 #### SCR-08
 
-- [ ] 01 · Dùng Tab đến nút mở popup → thấy rõ focus.
-- [ ] 02 · Mở bằng bàn phím → focus nằm trong popup.
-- [ ] 03 · Nhấn Tab qua từng điều khiển → đúng thứ tự, không thoát popup.
-- [ ] 04 · Nhấn Shift + Tab qua điều khiển đầu → quay vòng trong popup.
-- [ ] 05 · Nhấn Esc → popup đóng, không gửi dữ liệu.
-- [ ] 06 · Kiểm tra focus quay về nút đã mở popup.
+- [x] 01 · Dùng Tab đến nút mở popup → thấy rõ focus.
+- [x] 02 · Mở bằng bàn phím → focus nằm trong popup.
+- [x] 03 · Nhấn Tab qua từng điều khiển → đúng thứ tự, không thoát popup.
+- [x] 04 · Nhấn Shift + Tab qua điều khiển đầu → quay vòng trong popup.
+- [x] 05 · Nhấn Esc → popup đóng, không gửi dữ liệu.
+- [x] 06 · Kiểm tra focus quay về nút đã mở popup.
 
 #### SCR-09b
 
-- [ ] 07 · Dùng Tab đến nút mở popup → thấy rõ focus.
-- [ ] 08 · Mở bằng bàn phím → focus nằm trong popup.
-- [ ] 09 · Nhấn Tab qua từng điều khiển → đúng thứ tự, không thoát popup.
-- [ ] 10 · Nhấn Shift + Tab qua điều khiển đầu → quay vòng trong popup.
-- [ ] 11 · Nhấn Esc → popup đóng, không gửi dữ liệu.
-- [ ] 12 · Kiểm tra focus quay về nút đã mở popup.
+- [x] 07 · Dùng Tab đến nút mở popup → thấy rõ focus.
+- [x] 08 · Mở bằng bàn phím → focus nằm trong popup.
+- [x] 09 · Nhấn Tab qua từng điều khiển → đúng thứ tự, không thoát popup.
+- [x] 10 · Nhấn Shift + Tab qua điều khiển đầu → quay vòng trong popup.
+- [x] 11 · Nhấn Esc → popup đóng, không gửi dữ liệu.
+- [x] 12 · Kiểm tra focus quay về nút đã mở popup.
 
 #### SCR-10
 
-- [ ] 13 · Dùng Tab đến nút mở popup → thấy rõ focus.
-- [ ] 14 · Mở bằng bàn phím → focus nằm trong popup.
-- [ ] 15 · Nhấn Tab qua từng điều khiển → đúng thứ tự, không thoát popup.
-- [ ] 16 · Nhấn Shift + Tab qua điều khiển đầu → quay vòng trong popup.
-- [ ] 17 · Nhấn Esc → popup đóng, không gửi dữ liệu.
-- [ ] 18 · Kiểm tra focus quay về nút đã mở popup.
+- [x] 13 · Dùng Tab đến nút mở popup → thấy rõ focus.
+- [x] 14 · Mở bằng bàn phím → focus nằm trong popup.
+- [x] 15 · Nhấn Tab qua từng điều khiển → đúng thứ tự, không thoát popup.
+- [x] 16 · Nhấn Shift + Tab qua điều khiển đầu → quay vòng trong popup.
+- [x] 17 · Nhấn Esc → popup đóng, không gửi dữ liệu.
+- [x] 18 · Kiểm tra focus quay về nút đã mở popup.
 
 [↑ Tester + Designer](#tester--designer) · [Mục lục](#phân-công-kiểm-thử)
 
