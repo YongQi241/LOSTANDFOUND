@@ -262,45 +262,45 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 
 **Ngưỡng báo cáo và chu kỳ sau KEEP** · High · PA4 §4.2
 
-- [ ] 01 · Chuẩn bị bốn Student hợp lệ R1–R4 khác chủ và ba người mới R5–R7. Dùng lý do SPAM.
+- [x] 01 · Chuẩn bị bốn Student hợp lệ R1–R4 khác chủ và ba người mới R5–R7. Dùng lý do SPAM.
 
 #### Bài ban đầu ACTIVE
 
-- [ ] 02 · R1 báo cáo → một người, bài vẫn ACTIVE.
-- [ ] 03 · R1 báo lại → từ chối, số người vẫn là một.
-- [ ] 04 · R2 báo cáo → hai người, bài vẫn công khai.
-- [ ] 05 · R3 báo cáo → REPORTED, trạng thái trước đó lưu đúng ACTIVE.
-- [ ] 06 · Tìm công khai → bài bị ẩn.
-- [ ] 07 · Mở hàng đợi Admin → một mục cho bài.
-- [ ] 08 · R4 gửi báo cáo → vẫn REPORTED, giữ trạng thái trước là ACTIVE, không nhân đôi mục trong hàng đợi.
+- [x] 02 · R1 báo cáo → một người, bài vẫn ACTIVE.
+- [x] 03 · R1 báo lại → từ chối, số người vẫn là một.
+- [x] 04 · R2 báo cáo → hai người, bài vẫn công khai.
+- [x] 05 · R3 báo cáo → REPORTED, trạng thái trước đó lưu đúng ACTIVE.
+- [x] 06 · Tìm công khai → bài bị ẩn.
+- [x] 07 · Mở hàng đợi Admin → một mục cho bài.
+- [x] 08 · R4 gửi báo cáo → vẫn REPORTED, giữ trạng thái trước là ACTIVE, không nhân đôi mục trong hàng đợi.
 
 #### Bài ban đầu RESOLVED
 
-- [ ] 09 · R1 báo cáo → một người, bài vẫn RESOLVED.
-- [ ] 10 · R1 báo lại → từ chối, số người vẫn là một.
-- [ ] 11 · R2 báo cáo → hai người, bài vẫn công khai.
-- [ ] 12 · R3 báo cáo → REPORTED, trạng thái trước đó lưu đúng RESOLVED.
-- [ ] 13 · Tìm công khai → bài bị ẩn.
-- [ ] 14 · Mở hàng đợi Admin → một mục cho bài.
-- [ ] 15 · R4 gửi báo cáo → vẫn REPORTED, giữ trạng thái trước là RESOLVED, không nhân đôi mục trong hàng đợi.
+- [x] 09 · R1 báo cáo → một người, bài vẫn RESOLVED.
+- [x] 10 · R1 báo lại → từ chối, số người vẫn là một.
+- [x] 11 · R2 báo cáo → hai người, bài vẫn công khai.
+- [x] 12 · R3 báo cáo → REPORTED, trạng thái trước đó lưu đúng RESOLVED.
+- [x] 13 · Tìm công khai → bài bị ẩn.
+- [x] 14 · Mở hàng đợi Admin → một mục cho bài.
+- [x] 15 · R4 gửi báo cáo → vẫn REPORTED, giữ trạng thái trước là RESOLVED, không nhân đôi mục trong hàng đợi.
 
 #### Điều kiện từ chối trên bài riêng
 
-- [ ] 16 · Guest thử báo cáo → không tăng số đếm.
-- [ ] 17 · Student chưa xác minh thử báo cáo → không tăng số đếm.
-- [ ] 18 · Student bị khóa thử báo cáo → không tăng số đếm.
-- [ ] 19 · Chủ bài tự báo cáo → không tăng số đếm.
-- [ ] 20 · Chọn OTHER thiếu ghi chú → báo lỗi.
-- [ ] 21 · Chọn OTHER có ghi chú hợp lệ → lưu đúng một báo cáo.
+- [x] 16 · Guest thử báo cáo → không tăng số đếm.
+- [x] 17 · Student chưa xác minh thử báo cáo → không tăng số đếm.
+- [x] 18 · Student bị khóa thử báo cáo → không tăng số đếm.
+- [x] 19 · Chủ bài tự báo cáo → không tăng số đếm.
+- [x] 20 · Chọn OTHER thiếu ghi chú → báo lỗi.
+- [x] 21 · Chọn OTHER có ghi chú hợp lệ → lưu đúng một báo cáo.
 
 #### Sau KEEP
 
-- [ ] 22 · Admin KEEP → báo cáo cũ đã xử lý không tính vào ngưỡng mới.
-- [ ] 23 · R1 thử báo lại → không tạo báo cáo thứ hai trên cùng bài.
-- [ ] 24 · R5 báo cáo → một người đang chờ, bài vẫn công khai.
-- [ ] 25 · R6 báo cáo → hai người đang chờ, bài vẫn công khai.
-- [ ] 26 · R7 báo cáo → ba người mới, bài trở lại REPORTED.
-- [ ] 27 · Khôi phục bài, báo cáo và thông báo thử nếu có.
+- [x] 22 · Admin KEEP → báo cáo cũ đã xử lý không tính vào ngưỡng mới.
+- [x] 23 · R1 thử báo lại → không tạo báo cáo thứ hai trên cùng bài.
+- [x] 24 · R5 báo cáo → một người đang chờ, bài vẫn công khai.
+- [x] 25 · R6 báo cáo → hai người đang chờ, bài vẫn công khai.
+- [x] 26 · R7 báo cáo → ba người mới, bài trở lại REPORTED.
+- [x] 27 · Khôi phục bài, báo cáo và thông báo thử nếu có.
 
 [↑ Tester](#tester) · [Mục lục](#phân-công-kiểm-thử)
 
@@ -985,13 +985,13 @@ anhta-0207 dẫn buổi usability và cung cấp bằng chứng giao diện. Oke
 
 #### iPhone · Safari
 
-- [ ] 07 · Ghi mẫu máy, phiên bản OS và trình duyệt. Mở ứng dụng trên máy thật.
-- [ ] 08 · UC-03 · Tìm từ khóa, chọn bộ lọc và mở bài → xem được kết quả.
-- [ ] 09 · UC-05 · Đăng nhập, điền FOUND và chọn ảnh từ máy → xem trước được.
-- [ ] 10 · Gửi bài hợp lệ → mở được chi tiết bài mới.
-- [ ] 11 · UC-07 · Đổi tài khoản, mở bài và gửi Claim hợp lệ → PENDING.
-- [ ] 12 · Kiểm tra bàn phím, cuộn, vùng chạm và popup không cản thao tác. Lưu ảnh đã che dữ liệu.
-- [ ] 13 · Ghi rõ thiết bị nào chưa có để thử. Không dùng kết quả giả lập thay cho máy thật.
+- [x] 07 · Ghi mẫu máy, phiên bản OS và trình duyệt. Mở ứng dụng trên máy thật.
+- [x] 08 · UC-03 · Tìm từ khóa, chọn bộ lọc và mở bài → xem được kết quả.
+- [x] 09 · UC-05 · Đăng nhập, điền FOUND và chọn ảnh từ máy → xem trước được.
+- [x] 10 · Gửi bài hợp lệ → mở được chi tiết bài mới.
+- [x] 11 · UC-07 · Đổi tài khoản, mở bài và gửi Claim hợp lệ → PENDING.
+- [x] 12 · Kiểm tra bàn phím, cuộn, vùng chạm và popup không cản thao tác. Lưu ảnh đã che dữ liệu.
+- [x] 13 · Ghi rõ thiết bị nào chưa có để thử. Không dùng kết quả giả lập thay cho máy thật.
 
 [↑ Tester + Designer](#tester--designer) · [Mục lục](#phân-công-kiểm-thử)
 
