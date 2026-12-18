@@ -32,6 +32,7 @@ export function routes(services, { rateLimits = true, notifications = true } = {
   router.get('/posts/:id', privateResponse, respond(req => posts.read(null, req.params.id)));
   router.post('/posts', authenticated, upload.array('images', 5), respond(req => posts.create(req.actor, input(req), req.files), 201));
   router.put('/posts/:id', authenticated, upload.array('images', 5), respond(req => posts.update(req.actor, req.params.id, input(req), req.files)));
+  router.patch('/posts/:id', authenticated, respond(req => posts.updateTitle(req.actor, req.params.id, req.body)));
   router.post('/posts/:id/resolve', authenticated, respond(req => posts.finish(req.actor, req.params.id, 'RESOLVE')));
   router.delete('/posts/:id', authenticated, respond(req => posts.finish(req.actor, req.params.id, 'DELETE')));
   router.get('/me/posts', authenticated, respond(req => posts.mine(req.actor, req.query)));
@@ -42,11 +43,12 @@ export function routes(services, { rateLimits = true, notifications = true } = {
   router.get('/posts/:id/claims', authenticated, respond(req => claims.list(req.actor, req.params.id)));
   router.get('/me/claims', authenticated, respond(req => claims.mine(req.actor, req.query)));
   router.post('/claims/:id/decision', authenticated, respond(req => claims.decide(req.actor, req.params.id, req.body)));
+  router.post('/claims/:id/accept', authenticated, respond(req => claims.accept(req.actor, req.params.id, req.body)));
   router.get('/claims/:id/evidence', authenticated, respond(req => claims.evidence(req.actor, req.params.id)));
   router.get('/posts/:id/contact', authenticated, respond(req => contact.read(req.actor, req.params.id, 'post')));
   router.get('/claims/:id/contact', authenticated, respond(req => contact.read(req.actor, req.params.id, 'claim')));
   router.post('/posts/:id/reports', authenticated, respond(req => moderation.report(req.actor, req.params.id, req.body), 201));
-  router.get('/admin/moderation', authenticated, respond(req => moderation.queue(req.actor, req.query)));
+  router.get(['/admin/moderation', '/admin/queue'], authenticated, respond(req => moderation.queue(req.actor, req.query)));
   router.get('/admin/users', authenticated, respond(req => moderation.students(req.actor, req.query)));
   router.get('/admin/posts/:id/owner', authenticated, respond(req => moderation.owner(req.actor, req.params.id)));
   router.get('/admin/moderation/:id', authenticated, respond(req => moderation.read(req.actor, req.params.id)));

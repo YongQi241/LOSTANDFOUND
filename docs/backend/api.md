@@ -37,6 +37,7 @@ Designer/Tester and is not marked done by this backend implementation.
 | `GET /posts/:id` | Guest | Public ACTIVE/RESOLVED detail and short-lived image URLs |
 | `POST /posts` | Verified active user | Post payload + optional images → ACTIVE post DTO |
 | `PUT /posts/:id` | Owner; ACTIVE only | Full replacement of content, private input and gallery; type immutable |
+| `PATCH /posts/:id` | Owner of an ACTIVE post | JSON `{"title":"New title"}` updates only the title. Requires 1–200 characters after trimming. Other fields are rejected. |
 | `POST /posts/:id/resolve` | Owner; ACTIVE only | Self-resolve; reject pending claims; does not open contact |
 | `DELETE /posts/:id` | Owner; ACTIVE only | Soft-close; cancel pending claims |
 | `GET /me/posts`, `GET /me/posts/:id` | Owner | Own history including REPORTED/CLOSED; no contact |
@@ -45,11 +46,13 @@ Designer/Tester and is not marked done by this backend implementation.
 | `GET /posts/:id/claims` | Owner | Claim review list including answer/message and safe claimant name/status/verification; no email/contact/proof keys |
 | `GET /me/claims` | Verified active user | Own claims; optional `post_id` UUID filter, still scoped to current claimant |
 | `POST /claims/:id/decision` | Owner; ACTIVE post/PENDING claim | `{action:"ACCEPT"\|"REJECT",reason?}` |
+| `POST /claims/:id/accept` | Owner of the ACTIVE post with a PENDING claim | Accepts the claim through the same transaction as `/decision`. The body may be empty or include an optional `reason`. If provided, `action` must be `ACCEPT`. |
 | `GET /claims/:id/evidence` | Owner or that claimant | 60-second signed evidence URL, or 404 if none |
 | `GET /posts/:id/contact` | Eligible owner/accepted claimant only | `{contact_kind,contact_value}` after accepted Claim; no Admin bypass |
 | `GET /claims/:id/contact` | Eligible post owner only | Accepted claimant's verified school email |
 | `POST /posts/:id/reports` | Verified active non-owner | `{reason,detail_message?}` → report ID; one report per user/post |
 | `GET /admin/moderation`, `GET /admin/moderation/:id` | Admin | REPORTED queue and case details. The case includes report reasons and the same owner fields as `/admin/posts/:id/owner`. |
+| `GET /admin/queue` | Admin | Same REPORTED list, pagination and `pending_reporters` counts as `GET /admin/moderation`. |
 | `GET /admin/posts/:id/owner` | Admin | Owner ID, full name, full school email, role, status and verification for a public or REPORTED post. The private post contact stays protected under BR-02. |
 | `POST /admin/moderation/:id/decision` | Admin | `{action:"KEEP"\|"REMOVE",reason?}`; REMOVE requires reason |
 | `GET /admin/users` | Admin | Student accounts with school email, student ID, verification, status and temporary login lock. Search by name, email, student ID or exact user UUID with `q`. Supports `page` and `limit`. |

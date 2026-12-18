@@ -156,7 +156,42 @@ describe('Real SQL + Express API with deterministic Auth/Storage doubles', () =>
     expect((await as('put', '/posts/' + id).send(lostInput())).status).toBe(409);
     expect((await as('delete', '/posts/' + id)).status).toBe(409);
   });
-  test('TC-DEV-13 acceptance resolves post, rejects others, protects contacts for accepted parties only', async () => {
+  test('TC-DEV-09 PATCH edits only the title of an ACTIVE post owned by the caller', async () => {
+    const id = await post('FOUND');
+    const pending = await claim(id, 'claimant', { security_answer: 'Blue lining' });
+    const path = '/posts/' + id;
+    const input = { title: '  New wallet title  ' };
+    const related = async () => (await f.query(`SELECT i.image_id, i.object_key, d.*, c.*
+      FROM app.post_images i JOIN private.post_details d USING(post_id)
+      JOIN app.claims c USING(post_id) WHERE i.post_id=$1`, [id])).rows;
+    const before = await related();
+    expect(before).toMatchObject([{ claim_id: pending, status: 'PENDING' }]);
+    await request(f.app).patch(path).send(input).expect(401);
+    await as('patch', path, 'second').send(input).expect(403);
+    for (const body of [{}, { title: '  ' }, { title: 'x'.repeat(201) }, { ...input, status: 'CLOSED' }]) {
+      await as('patch', path).send(body).expect(422);
+    }
+    expect((await request(f.app).get(path)).body.data.title).toBe(lostInput().title);
+    const result = await as('patch', path).send(input).expect(200);
+    expect(result.body.data).toMatchObject({ post_id: id, title: input.title.trim(), status: 'ACTIVE' });
+    expect(result.text).not.toMatch(/contact_value|object_key|security_answer|owner_id/);
+    expect(await related()).toEqual(before);
+    await as('post', path + '/resolve').expect(200);
+    await as('patch', path).send({ title: 'Too late' }).expect(409);
+  });
+  test('TC-DEV-12 /accept enforces the same ownership and single decision as /decision', async () => {
+    const id = await post();
+    const claimId = await claim(id);
+    const path = '/claims/' + claimId + '/accept';
+    await request(f.app).post(path).expect(401);
+    await as('post', path, 'claimant').expect(403);
+    await as('post', path).send({ action: 'REJECT' }).expect(422);
+    await as('post', path).send({ actor_id: f.ids.owner }).expect(422);
+    const result = await as('post', path).expect(200);
+    expect(result.body.data).toMatchObject({ claim_id: claimId, status: 'ACCEPTED' });
+    await as('post', '/claims/' + claimId + '/decision').send({ action: 'ACCEPT' }).expect(409);
+  });
+  test('TC-DEV-12 acceptance resolves post, rejects others, protects contacts for accepted parties only', async () => {
     const id = await post();
     for (const user of ['owner', 'claimant', 'admin']) expect((await as('get', '/posts/' + id + '/contact', user)).status).toBe(403);
     const a = await claim(id), b = await claim(id, 'second');
@@ -200,6 +235,12 @@ describe('Real SQL + Express API with deterministic Auth/Storage doubles', () =>
     expect((await as('post', '/posts/' + id + '/reports', 'reporter3').send({ reason: 'SPAM' })).status).toBe(201);
     expect((await request(f.app).get('/posts/' + id)).status).toBe(404);
     expect((await as('get', '/admin/moderation', 'claimant')).status).toBe(403);
+    await request(f.app).get('/admin/queue').expect(401);
+    await as('get', '/admin/queue', 'claimant').expect(403);
+    await as('get', '/admin/queue', 'admin').query({ limit: 0 }).expect(422);
+    const queue = await as('get', '/admin/queue', 'admin').expect(200);
+    expect(queue.body.data).toContainEqual(expect.objectContaining({ post_id: id, pending_reporters: 3 }));
+    expect(queue.body.data).toEqual((await as('get', '/admin/moderation', 'admin')).body.data);
     const review = await as('post', '/admin/moderation/' + id + '/decision', 'admin').send({ action: 'KEEP' });
     expect(review.status).toBe(200); expect((await request(f.app).get('/posts/' + id)).body.data.status).toBe('ACTIVE');
     expect((await f.query("SELECT count(*)::int AS n FROM app.reports WHERE post_id=$1 AND status='PENDING'", [id])).rows[0].n).toBe(0);
