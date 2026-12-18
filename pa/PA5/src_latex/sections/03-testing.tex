@@ -2,77 +2,458 @@
 
 \subsection{Test Execution Summary}
 
-\begin{longtable}{|p{0.147\textwidth}|p{0.147\textwidth}|p{0.147\textwidth}|p{0.147\textwidth}|p{0.147\textwidth}|p{0.147\textwidth}|}
+\scriptsize
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-16\tabcolsep-9\arrayrulewidth)*\real{0.13}}|
+  >{\centering\arraybackslash}p{(\linewidth-16\tabcolsep-9\arrayrulewidth)*\real{0.08}}|
+  >{\centering\arraybackslash}p{(\linewidth-16\tabcolsep-9\arrayrulewidth)*\real{0.08}}|
+  >{\centering\arraybackslash}p{(\linewidth-16\tabcolsep-9\arrayrulewidth)*\real{0.08}}|
+  >{\centering\arraybackslash}p{(\linewidth-16\tabcolsep-9\arrayrulewidth)*\real{0.08}}|
+  >{\centering\arraybackslash}p{(\linewidth-16\tabcolsep-9\arrayrulewidth)*\real{0.08}}|
+  >{\centering\arraybackslash}p{(\linewidth-16\tabcolsep-9\arrayrulewidth)*\real{0.08}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-16\tabcolsep-9\arrayrulewidth)*\real{0.39}}|}
 \hline
 \rowcolor{TableBlue}
-\tableheader{Level} & \tableheader{Planned} & \tableheader{Executed} & \tableheader{Passed} & \tableheader{Failed} & \tableheader{Blocked} \\
+\tableheader{Level} &
+\tableheader{Plan} &
+\tableheader{Exec.} &
+\tableheader{Pass} &
+\tableheader{Fail} &
+\tableheader{Block} &
+\tableheader{Not run} &
+\tableheader{Evidence / environment} \\
 \hline
-Unit &  &  &  &  &  \\
+\endfirsthead
 \hline
-Integration &  &  &  &  &  \\
+\rowcolor{TableBlue}
+\tableheader{Level} &
+\tableheader{Plan} &
+\tableheader{Exec.} &
+\tableheader{Pass} &
+\tableheader{Fail} &
+\tableheader{Block} &
+\tableheader{Not run} &
+\tableheader{Evidence / environment} \\
 \hline
-System &  &  &  &  &  \\
+\endhead
+Unit & 169 & 169 & 169 & 0 & 0 & 0 & PR \#97 local Jest regression run; Node.js 24. \\
 \hline
-Acceptance &  &  &  &  &  \\
+Integration & 45 & 45 & 45 & 0 & 0 & 0 & PR \#97 local PostgreSQL integration run. \\
+\hline
+System & 20 & 3 & 2 & 1 & 11 & 6 & PA4 system IDs: TC-F01--F09 and TC-NF-01--11. Only concluded cases are counted as executed. \\
+\hline
+Acceptance & 13 & 0 & 0 & 0 & 13 & 0 & 13 Must-have UCs planned; no completed BA acceptance sign-off is linked. \\
+\hline
+\end{longtable}
+\normalsize
+
+\noindent\textbf{Counting note.}
+The Unit, Integration and System figures are test-script counts reported in PR \#97; they are not the 38 PA4 test-case IDs and must not be added to those IDs. PR \#97 describes 169 unit tests, 45 PostgreSQL integration tests and 40 Chromium tests as passed. The committed machine-readable snapshots are older: \nolinkurl{docs/backend/verification.json} records 161/161 Unit and 38/38 Integration, while \nolinkurl{docs/frontend/verification.json} records 31/31 Chromium tests on 2026-12-09. The newer PR \#97 counts should be retained as a later local regression result, but the Developer should update the JSON/coverage artifacts so the report has one consistent final snapshot.
+
+\noindent\textbf{PA4 test-case progress.}
+The current 38-ID mapping in Section 3.2 is: 9 Pass, 1 Fail, 20 Blocked and 8 Not Run. A Blocked case may have some completed steps, but it has not met all applicable acceptance conditions. These figures are case-level results and are separate from the test-function counts above.
+
+\subsubsection*{PA4 Exit Criteria Assessment}
+
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-6\tabcolsep-4\arrayrulewidth)*\real{0.28}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-6\tabcolsep-4\arrayrulewidth)*\real{0.48}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-6\tabcolsep-4\arrayrulewidth)*\real{0.24}}|}
+\hline
+\rowcolor{TableBlue}
+\tableheader{Exit criterion} &
+\tableheader{Evidence / assessment} &
+\tableheader{Status} \\
+\hline
+100\% of Must-have test cases executed &
+Not met. The 38-ID table still contains Blocked and Not Run cases; the complete Must-have execution denominator has not been signed off by BA. &
+Not met \\
+\hline
+Must-have pass rate at least 90\% &
+9 of 10 concluded PA4 IDs currently pass (90.0\%), but the execution criterion above is not met and the remaining Must-have cases are incomplete. This percentage is not sufficient for exit approval. &
+Not met \\
+\hline
+No unresolved Critical/High defects &
+Production email-verification redirect remains unresolved in the public verification record. A dedicated fixing PR is not linked. &
+Not met \\
+\hline
+BR-01--BR-04 and NFR-02 mandatory cases pass &
+TC-NF-04/05 are incomplete; full contact authorization rules R1--R16 have not been demonstrated by the Tester on the final staging build. &
+Not met \\
+\hline
+NFR-01--NFR-04 achieved &
+k6 runs are not recorded; TC-NF-03/04 and TC-NF-08/09 remain incomplete; TC-NF-07 has no five-person usability evidence. &
+Not met \\
+\hline
+NFR-05 uptime at least 99\% in Weeks 10--11 &
+Monitor setup/checklist steps are recorded, but final uptime values and the complete two-monitor report are not linked. &
+Pending \\
+\hline
+Retest and regression complete &
+PR \#92 and PR \#97 contain fixes and local regression evidence. A complete Tester retest matrix against the final public/staging build is not recorded. &
+Not met \\
 \hline
 \end{longtable}
 
-[State whether the exit criteria of the PA4 test plan are met.]
+\noindent\textbf{Overall conclusion.}
+The PA4 exit criteria are \textbf{not met yet}. Automated Unit, Integration and local Chromium regression suites have passing results, but the manual PA4 test-case matrix, security authorization matrix, performance measurements, full compatibility/usability evidence, final uptime report and BA acceptance sign-off are incomplete. Do not describe the project as fully accepted until these items are closed.
 
 \subsection{Test Case Results}
 
-\begin{longtable}{|p{0.22\textwidth}|p{0.22\textwidth}|p{0.22\textwidth}|p{0.22\textwidth}|}
+\small
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.12}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.58}}|
+  >{\centering\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.12}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.18}}|}
 \hline
 \rowcolor{TableBlue}
-\tableheader{Test case} & \tableheader{Actual result} & \tableheader{Status (Pass / Fail / Blocked)} & \tableheader{Defect ID} \\
+\tableheader{Test case} &
+\tableheader{Actual result / evidence} &
+\tableheader{Status} &
+\tableheader{Defect / evidence link} \\
 \hline
-TC-01 &  &  &  \\
+\endfirsthead
 \hline
- &  &  &  \\
+\rowcolor{TableBlue}
+\tableheader{Test case} &
+\tableheader{Actual result / evidence} &
+\tableheader{Status} &
+\tableheader{Defect / evidence link} \\
 \hline
- &  &  &  \\
+\endhead
+
+TC-F01 &
+Registration and login were exercised on the public deployment. The public verification record states that the confirmation link verified the Supabase account but redirected to \texttt{localhost:3000}, so the production verification journey did not finish successfully. The checklist has 33/37 steps checked; four remain unchecked. &
+Fail &
+DEF-003; deployment record \\
 \hline
- &  &  &  \\
+TC-F02 &
+The checklist has 33/34 steps checked. Local Chromium E2E covers LOST zero-image publication, FOUND image/question validation, post management and self-resolution. Public verification records successful post creation, edit and self-resolution. The remaining applicable step and a complete final-build retest are not linked. &
+Blocked &
+Checklist; PR \#97 \\
+\hline
+TC-F03 &
+The Tester checklist records 26/26 steps checked. Frontend E2E also covers guest search, combined filters, date-range validation and empty results. Retain the run/build metadata and screenshots with the checklist. &
+Pass &
+Checklist; Playwright script \\
+\hline
+TC-F04 &
+The checklist records 22/24 steps checked. Claim submission and evidence flows have local E2E/API coverage; the unverified-account and banned-account submission variants remain unchecked in the Tester checklist. &
+Blocked &
+Checklist; Playwright script \\
+\hline
+TC-F05 &
+The checklist records 22/23 steps checked. Accept and Reject workflows have Playwright coverage; public verification records an accepted Claim and successful contact access for both eligible parties. The remaining notification-related step must be reconciled with the selected FR-09 scope. &
+Blocked &
+Checklist; deployment record \\
+\hline
+TC-F06 &
+No Tester checklist steps are marked complete (0/27). The backend suite covers the three-distinct-reporter threshold and duplicate-report behavior, but the Tester system/acceptance case has not been recorded as executed. &
+Not Run &
+Checklist; backend test report \\
+\hline
+TC-F07 &
+The checklist records 19/23 steps checked. Local E2E covers moderation KEEP, REMOVE and account-ban behavior. PR \#97 adds direct student lookup/ban and user-status display. Four checklist steps remain unchecked; public Admin moderation acceptance is not fully evidenced. &
+Blocked &
+PR \#97; Tester checklist \\
+\hline
+TC-F08 &
+The checklist records 37/41 steps checked. Local E2E covers category hide, public school-request submission and Admin approval. Public verification records category hiding and a school request rejection; the test email provider returned FAILED for the example.com address. Four steps, including retry/cleanup evidence, remain incomplete. &
+Blocked &
+PR \#97; deployment record \\
+\hline
+TC-F09 &
+No Tester checklist steps are marked complete (0/12). Backend FR-09 tests cover recipient-scoped inbox/read access and Claim/moderation events, but the notification UI is omitted from the frontend by scope instruction. No separate Tester execution result is recorded for this case. &
+Not Run &
+backend verification; PA5-Test-Checklist.md \\
+\hline
+
+TC-DEV-01 &
+Backend Unit tests cover exact approved-domain checks and duplicate registration. The repository does not yet provide a per-case result mapping for every invalid-name/domain variant in this PA4 case. &
+Blocked &
+backend report; per-ID mapping pending \\
+\hline
+TC-DEV-02 &
+No result linked to the exact 7/8/9-character password boundary case was found in the committed verification summary. &
+Not Run &
+Developer result pending \\
+\hline
+TC-DEV-03 &
+General input-validation tests are included in the backend suite, but a complete per-ID mapping for post type, required fields, title, campus, category and verification-question variants is not linked. &
+Blocked &
+backend report; per-ID mapping pending \\
+\hline
+TC-DEV-04 &
+The integration test named \emph{TC-DEV-04 LOST zero images commits; FOUND zero images does not save} is present in \texttt{api.test.js}; backend verification suites passed. &
+Pass &
+api.test.js; PR \#97 \\
+\hline
+TC-DEV-05 &
+Backend tests cover forged MIME rejection and files above 5 MiB; validation tests cover image-count partitions. The exact 5 MiB boundary and all PA4 variants are not separately mapped in the current result record. &
+Blocked &
+api.test.js; validation.test.js \\
+\hline
+TC-DEV-06 &
+Unit tests cover phone/email formats and date-related validation, but the complete PA4 server-time boundary set is not linked to a specific executed test result. &
+Blocked &
+validation tests; mapping pending \\
+\hline
+TC-DEV-07 &
+Unit and integration tests explicitly cover inclusive ICT calendar-day filtering, conversion to a half-open UTC interval and invalid/reversed date ranges. &
+Pass &
+unit + integration tests \\
+\hline
+TC-DEV-08 &
+Integration tests cover Guest, unverified and banned identities being unable to publish, including rejection of actor injection. &
+Pass &
+api.test.js \\
+\hline
+TC-DEV-09 &
+The integration test named \emph{TC-DEV-09 only owner can modify ACTIVE post; type cannot change} is present and included in the backend verification run. &
+Pass &
+api.test.js \\
+\hline
+TC-DEV-10 &
+Backend tests cover Claim answer/evidence validation, self-Claim and duplicate PENDING constraints. Resubmission after REJECTED is not separately mapped in the current verification record. &
+Blocked &
+api.test.js; mapping pending \\
+\hline
+TC-DEV-11 &
+The PostgreSQL concurrency suite includes \emph{simultaneous duplicate pending claims commit once}; backend PostgreSQL integration/concurrency verification passed. &
+Pass &
+concurrency tests; PR \#97 \\
+\hline
+TC-DEV-12 &
+Backend integration tests cover Claim acceptance, Post resolution, rejection of other pending Claims and eligible contact access. The behavior is covered by an integration test, but its source name is misaligned: \emph{TC-DEV-13 acceptance resolves post...} describes acceptance, while PA4 TC-DEV-13 is rollback. Do not close this ID until Developer corrects the test-to-ID mapping. &
+Blocked &
+API + notification tests \\
+\hline
+TC-DEV-13 &
+A notification-write failure test verifies rollback of the Claim in the same transaction. This does not prove the PA4 requirement that Claim/Post rollback works independently of FR-09. The independent fault-injection scenario is not evidenced. &
+Blocked &
+notification tests; follow-up \\
+\hline
+TC-DEV-14 &
+The PostgreSQL concurrency suite explicitly tests two simultaneous ACCEPT requests and expects exactly one accepted Claim. &
+Pass &
+concurrency tests; PR \#97 \\
+\hline
+TC-DEV-15 &
+Backend tests cover three distinct reporters, duplicate-report suppression and KEEP restoration. The PA4 fourth-reporter case is not separately demonstrated in the committed result record. &
+Blocked &
+API tests; follow-up \\
+\hline
+TC-DEV-16 &
+No complete result mapped to the PA4 non-ACTIVE post update and new-Claim restrictions was found in the current verification record. &
+Blocked &
+Developer mapping pending \\
+\hline
+TC-DEV-17 &
+The database verification source contains a question-lock rule, but no executed PA5 result/report is linked to this test case. &
+Not Run &
+DB verification source; execution evidence pending \\
+\hline
+TC-DEV-18 &
+Backend tests cover ban enforcement for an existing token and cancellation of pending Claims. PR \#97 adds student ban workflows and related cancellation behavior. &
+Pass &
+api.test.js; PR \#97 \\
+\hline
+
+TC-NF-01 &
+No k6 summary for 100 VUs over five minutes is committed or linked. &
+Not Run &
+k6 result required \\
+\hline
+TC-NF-02 &
+No separate k6 result for the heaviest query on page 2 is committed or linked. &
+Not Run &
+k6 result required \\
+\hline
+TC-NF-03 &
+The Tester checklist records 11/12 steps checked. The nested-field/error-response scan and final evidence check remain incomplete; no separate response screenshot is linked for this case. &
+Blocked &
+PR \#98; setup evidence \\
+\hline
+TC-NF-04 &
+The checklist records only the fixture/setup steps (2/17); R1--R10 status-code and information-leak checks are not marked complete. &
+Blocked &
+checklist; PR \#98 \\
+\hline
+TC-NF-05 &
+No R11--R16 execution steps are marked complete. &
+Not Run &
+Postman matrix required \\
+\hline
+TC-NF-06 &
+The checklist records 9/10 steps complete and PR \#95 contains HTTP redirect and Network/Console evidence. The production repeat step is unchecked. &
+Blocked &
+PR \#95; redirect evidence \\
+\hline
+TC-NF-07 &
+No five-participant timed usability result sheet is linked. &
+Not Run &
+Designer/Tester evidence required \\
+\hline
+TC-NF-08 &
+The checklist records 30/34 steps complete across browser/viewport checks. The 1920 px Chromium check, FR-09 icon measurement, inner-table scrolling check and final regression evidence remain unchecked. &
+Blocked &
+Tester checklist; frontend evidence \\
+\hline
+TC-NF-09 &
+The checklist records all six Android steps complete; the six iPhone/Safari steps remain unchecked. &
+Blocked &
+Tester checklist; device evidence pending \\
+\hline
+TC-NF-10 &
+The checklist records 9/11 monitoring steps. Final M2 evaluation and the complete 14-day two-monitor uptime report are not linked. &
+Blocked &
+uptime report pending \\
+\hline
+TC-NF-11 &
+The checklist records 18/18 keyboard/focus steps complete. Frontend Playwright also includes Claim modal focus trap, Escape and trigger-focus restoration. &
+Pass &
+Checklist; Playwright script; frontend verification \\
 \hline
 \end{longtable}
+\normalsize
 
 \subsection{Defect List}
 
-\begin{longtable}{|p{0.126\textwidth}|p{0.126\textwidth}|p{0.126\textwidth}|p{0.126\textwidth}|p{0.126\textwidth}|p{0.126\textwidth}|p{0.126\textwidth}|}
+\small
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.08}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.26}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.13}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.13}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.12}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.12}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.16}}|}
 \hline
 \rowcolor{TableBlue}
-\tableheader{ID} & \tableheader{Summary} & \tableheader{Severity} & \tableheader{Priority} & \tableheader{Status} & \tableheader{Found by (TC)} & \tableheader{Fixed in (PR)} \\
+\tableheader{ID} &
+\tableheader{Summary} &
+\tableheader{Sev.} &
+\tableheader{Prio.} &
+\tableheader{Status} &
+\tableheader{TC} &
+\tableheader{Fix PR} \\
 \hline
- &  &  &  &  &  &  \\
+\endfirsthead
 \hline
- &  &  &  &  &  &  \\
+\rowcolor{TableBlue}
+\tableheader{ID} &
+\tableheader{Summary} &
+\tableheader{Sev.} &
+\tableheader{Prio.} &
+\tableheader{Status} &
+\tableheader{TC} &
+\tableheader{Fix PR} \\
 \hline
- &  &  &  &  &  &  \\
+\endhead
+DEF-001 &
+Edit form did not prefill saved private contact; time labels and Claim evidence presentation needed correction. &
+High &
+High &
+Fixed &
+TC-F02 &
+PR \#92 \\
+\hline
+DEF-002 &
+Admin student lookup/ban and display of student identity/status were incomplete. PR \#97 adds direct lookup/ban, status display and cancellation behavior. &
+High &
+High &
+Fixed &
+TC-F01, TC-F07 &
+PR \#97 \\
+\hline
+DEF-003 &
+Production email-confirmation link verified the provider account but redirected to \texttt{localhost:3000}, preventing completion of the production verification journey. A dedicated GitHub defect issue and fixing PR are not linked yet. &
+High &
+High &
+Open &
+TC-F01 &
+Not linked \\
 \hline
 \end{longtable}
+\normalsize
+
+\noindent\textbf{Defect classification note.}
+Severity/Priority for DEF-001--003 are proposed Tester classifications and should be confirmed by the Lead. Admin access to a Post Owner's private phone/email is not treated as a defect: BR-02 still restricts private contact to eligible parties. Admin may see the owner's school identity/email for administration, which is a different data field. Student account deletion is not included in the current approved moderation behavior; PR \#97 implements search and ban, not account deletion.
 
 \subsection{Unit Tests and Coverage}
 
 \input{sections/backend-unit-coverage.tex}
 
+\noindent\textbf{Later regression note.}
+PR \#97 reports a later local run of 169 Unit and 45 PostgreSQL Integration tests. The included coverage snapshot still records the earlier 161/161 Unit and 38/38 Integration run (100\% statements, 99.2\% branches). The Developer should regenerate and commit the final coverage metrics and machine-readable JSON for the PR \#97 build before submission. Do not replace the old coverage percentages with unverified new percentages.
+
 \subsection{Automated System Tests}
 
-[Automate at least 2 use cases × 2 scenarios each (e.g., main flow and one alternative/exception flow). Web: Playwright, Cypress, Selenium or Katalon. Mobile: Appium or Katalon. Desktop: an equivalent tool (e.g., WinAppDriver, pywinauto, TestComplete).]
+The four scenarios below use the existing Playwright suite. The test script is maintained at
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/src/frontend/e2e/frontend.spec.ts}{\nolinkurl{src/frontend/e2e/frontend.spec.ts}}.
+PR \#97 reports 40 Chromium tests passed in its local regression run. The test environment uses the real Express app, business services, migrations and repositories with fresh PGlite data; Auth/Storage/mail use controlled test adapters. This is not a test against real external providers or a full public-staging acceptance run.
 
-\begin{longtable}{|p{0.22\textwidth}|p{0.22\textwidth}|p{0.22\textwidth}|p{0.22\textwidth}|}
+\small
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.08}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.12}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.33}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.34}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.13}}|}
 \hline
 \rowcolor{TableBlue}
-\tableheader{Use case} & \tableheader{Scenario} & \tableheader{Test script (file / link)} & \tableheader{Result} \\
+\tableheader{ID} &
+\tableheader{Use case} &
+\tableheader{Scenario / assertion} &
+\tableheader{Test script (file / test name)} &
+\tableheader{Result} \\
 \hline
-UC-01 & Main flow &  &  \\
+\endfirsthead
 \hline
-UC-01 & <Alternative flow> &  &  \\
+\rowcolor{TableBlue}
+\tableheader{ID} &
+\tableheader{Use case} &
+\tableheader{Scenario / assertion} &
+\tableheader{Test script (file / test name)} &
+\tableheader{Result} \\
 \hline
-UC-02 & Main flow &  &  \\
+\endhead
+AT-01 &
+UC-05 / TC-F02 &
+Main flow: publish a valid LOST post with zero images; verify ACTIVE/public visibility and owner management. &
+\texttt{frontend.spec.ts}: \emph{LOST zero-image publication, validation and management are integrated}. &
+Pass \\
 \hline
-UC-02 & <Exception flow> &  &  \\
+AT-02 &
+UC-05 / TC-F02 &
+Validation exception: FOUND without required image is rejected; valid PNG multipart upload is accepted. &
+\texttt{frontend.spec.ts}: \emph{FOUND requires an image and question, accepts real PNG multipart}. &
+Pass \\
+\hline
+AT-03 &
+UC-08 / TC-F05 &
+Accept: owner accepts a pending Claim; Claim ACCEPTED and Post RESOLVED; eligible parties can read contact. &
+\texttt{frontend.spec.ts}: \emph{owner accepts Claim and sees protected contact after confirmation}. &
+Pass \\
+\hline
+AT-04 &
+UC-08 / TC-F05 &
+Reject: owner rejects a Claim; verify Claim is REJECTED and Post remains ACTIVE. &
+\texttt{frontend.spec.ts}: \emph{owner rejects Claim with optional reason and post remains open}. &
+Pass \\
 \hline
 \end{longtable}
+\normalsize
+
+\noindent\textbf{Reproduction command.}
+From the repository root, install root and frontend dependencies, then run:
+\begin{verbatim}
+npm ci
+npm --prefix src/frontend ci
+npm run test:frontend
+\end{verbatim}
+The HTML report is generated under \texttt{src/frontend/playwright-report/}; raw results are under \texttt{src/frontend/test-results/}. These generated files are ignored by Git, so attach or link the CI artifact/report for the final run. The 40-test PR \#97 count should be reconciled with the older committed \nolinkurl{docs/frontend/verification.json} snapshot, which still records 31 tests.
 
 \subsection{Continuous Integration}
 
