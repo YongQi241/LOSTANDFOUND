@@ -86,6 +86,9 @@ export class Repository {
       input.campus_id, input.category_id, input.verification_question, input.reward_amount]);
     await this.writeContact(actor, id, input);
   }
+  async updatePostTitle(id, title) {
+    return this.one(`UPDATE app.posts SET title=$2 WHERE post_id=$1 RETURNING ${postFields.join(',')}`, [id, title]);
+  }
   async updatePost(id, actor, input) {
     await this.rows(`UPDATE app.posts SET title=$2,description=$3,location_detail=$4,incident_at=$5,
       campus_id=$6,category_id=$7,verification_question=$8,reward_amount=$9 WHERE post_id=$1`,

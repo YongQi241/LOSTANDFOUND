@@ -1,4 +1,4 @@
-import { actorRequired, id, pageInput, validateClaim, claimDecision } from './validation.js';
+import { actorRequired, id, pageInput, validateClaim, claimDecision, claimAcceptance } from './validation.js';
 import { ensure, missing } from '../shared/errors.js';
 
 export function claimDto(claim) {
@@ -36,8 +36,13 @@ export class ClaimService {
     return this.db.transaction('api', async r => { actorRequired(await r.actor(actor.user_id)); return r.myClaims(actor.user_id, page); }, { readOnly: true });
   }
   async decide(actor, claimId, raw) {
+    return this.#applyDecision(actor, claimId, claimDecision.parse(raw));
+  }
+  async accept(actor, claimId, raw = {}) {
+    return this.#applyDecision(actor, claimId, claimAcceptance.parse(raw));
+  }
+  async #applyDecision(actor, claimId, input) {
     id.parse(claimId);
-    const input = claimDecision.parse(raw);
     return this.db.transaction('api', async r => {
       actorRequired(await r.actor(actor.user_id));
       await r.decideClaim(actor.user_id, claimId, input);

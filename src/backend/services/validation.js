@@ -23,6 +23,7 @@ export const postInput = z.object({
   reward_amount: z.number().min(0).max(9999999999.99).nullable().optional(),
   contact: contactInput, private_identifier: optionalText(2000), storage_location: optionalText(2000),
 }).strict();
+export const postTitleInput = postInput.pick({ title: true });
 export function validatePost(raw, files = [], now = Date.now()) {
   const input = postInput.parse(raw);
   ensure(Date.parse(input.incident_at) <= now, 422, 'FUTURE_INCIDENT');
@@ -40,6 +41,7 @@ export function validateClaim(type, raw, files = []) {
   return input;
 }
 export const claimDecision = z.object({ action: z.enum(['ACCEPT', 'REJECT']), reason: optionalText(2000) }).strict();
+export const claimAcceptance = claimDecision.extend({ action: z.literal('ACCEPT').default('ACCEPT') });
 export const reportInput = z.object({ reason: z.enum(['SPAM', 'FALSE_INFO', 'INAPPROPRIATE', 'OTHER']), detail_message: optionalText(2000) }).strict()
   .refine(x => x.reason !== 'OTHER' || x.detail_message, { message: 'OTHER requires detail_message' });
 export const reviewInput = z.object({ action: z.enum(['KEEP', 'REMOVE']), reason: optionalText(2000) }).strict()
