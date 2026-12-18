@@ -137,8 +137,8 @@ Admin pages require an operator-assigned Admin role:
   (PR 97). See the PA5
   [feature status matrix](../pa/PA5/src_latex/sections/02-implementation.tex)
   for status and evidence per use case.
-- **Tester update:** PR 98 reports selected TC-NF-03/06/08/09/11 and TC-06
-  checklist work. The PR is approved but still open; the shared execution log
+- **Tester update:** PR 98 was merged after reporting selected TC-NF-03/06/08/09/11 and TC-06
+  checklist work. The shared execution log
   does not yet contain a complete run summary or exit-criteria result.
 - **Known limitations:** production signup verification has a callback redirect
   issue (the email link returned to localhost in the recorded run); retest after
