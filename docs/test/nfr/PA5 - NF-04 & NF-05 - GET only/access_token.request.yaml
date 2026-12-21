@@ -1,0 +1,36 @@
+$kind: http-request
+url: http://localhost:3000/auth/login
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"ngia2430+test1@clc.fitus.edu.vn\",\r
+
+    \    \"password\": \"123456789a\"\r
+
+    }"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const jsonData = pm.response.json();
+      if (jsonData.data) {
+          pm.environment.set("ownerToken", jsonData.data.access_token);
+          pm.test("Access token is a string", function () {
+              pm.expect(jsonData.data.access_token).to.be.a("string");
+          });
+      } else {
+          pm.test("Response contains error", function () {
+              pm.expect(jsonData).to.have.property("error");
+          });
+      }
+    language: text/javascript
+order: 7000
