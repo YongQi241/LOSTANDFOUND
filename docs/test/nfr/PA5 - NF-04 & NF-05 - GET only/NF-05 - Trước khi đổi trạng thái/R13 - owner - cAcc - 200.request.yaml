@@ -1,0 +1,18 @@
+$kind: http-request
+name: R13 | owner | cAcc | 200
+url: "{{baseUrl}}/claims/{{cAcc}}/contact"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{ownerToken}}"
+scripts:
+  - type: beforeRequest
+    code: for(const k of ["ownerToken","cAcc","acceptedEmail"]) if(!pm.variables.get(k)) throw Error('Missing '+k);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('R13 HTTP 200',()=>pm.expect(pm.response.code).to.be.oneOf([200]));
+      pm.test('Đúng liên hệ mẫu',()=>{const d=pm.response.json().data;pm.expect(Boolean(d && d.contact_value===pm.variables.get('acceptedEmail'))).to.be.true;});
+    language: text/javascript
+order: 3000

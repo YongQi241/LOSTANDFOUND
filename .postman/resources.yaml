@@ -1,0 +1,9 @@
+# Use this workspace to collaborate
+workspace:
+  id: 00094595-29ff-4f4d-8df2-f7db8fbca795
+
+localResources:
+  collections:
+    - ../docs/test/nfr/PA5 - NF-04 & NF-05 - GET only
+  environments:
+    - ../docs/test/nfr/PA5 Local.environment.yaml

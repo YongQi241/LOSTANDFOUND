@@ -1,0 +1,18 @@
+$kind: http-request
+name: R16a | accepted | p2 | 403
+url: "{{baseUrl}}/posts/{{p2}}/contact"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{acceptedToken}}"
+scripts:
+  - type: beforeRequest
+    code: for(const k of ["acceptedToken","p2"]) if(!pm.variables.get(k)) throw Error('Missing '+k);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('R16a HTTP 403',()=>pm.expect(pm.response.code).to.be.oneOf([403]));
+      pm.test('Không thấy trường riêng tư, email, số điện thoại hay stack trace',()=>{let b=pm.response.text();pm.expect(/contact_value|storage_location|private_identifier|university_email|phone_number|"stack"|\\n\s+at\s|[\w.+-]+@[\w.-]+\.\w+|(?:^|[^\w-])(?:0|\+84)\d{9}(?![\w-])/i.test(b)).to.be.false;});
+    language: text/javascript
+order: 1000
