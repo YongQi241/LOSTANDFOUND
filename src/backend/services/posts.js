@@ -15,9 +15,10 @@ export class PostService {
   constructor(db, media) { Object.assign(this, { db, media }); }
   async list(raw) {
     const input = searchInput(raw);
-    const posts = await this.db.publicQuery(r => r.listPosts(input));
+    // Key only the validated public filters, including pagination and date bounds.
+    const posts = await this.db.publicQuery(r => r.listPosts(input), 'posts:' + JSON.stringify(input));
     // A storage outage should only remove previews, not the search results.
-    const covers = await this.media.postImageUrls(posts).catch(error => {
+    const covers = await this.media.postImageUrls(posts, { previews: true }).catch(error => {
       if (error.code !== 'STORAGE_UNAVAILABLE') throw error;
       return new Map();
     });
