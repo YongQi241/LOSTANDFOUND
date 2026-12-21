@@ -1,0 +1,36 @@
+name: PA5 Local
+values:
+  - key: baseUrl
+    value: 'http://127.0.0.1:3000'
+  - key: p1
+    value: ''
+  - key: otherToken
+    value: ''
+  - key: pendingToken
+    value: ''
+  - key: rejectedToken
+    value: ''
+  - key: acceptedToken
+    value: ''
+  - key: adminToken
+    value: ''
+  - key: cAcc
+    value: ''
+  - key: ownerToken
+    value: ''
+  - key: cPend
+    value: ''
+  - key: cRej
+    value: ''
+  - key: p1Contact
+    value: ''
+  - key: p2
+    value: ''
+  - key: p2Contact
+    value: ''
+  - key: acceptedEmail
+    value: ''
+  - key: pLost
+    value: ''
+  - key: pFound
+    value: ''

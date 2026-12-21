@@ -1,0 +1,18 @@
+$kind: http-request
+name: R12 | accepted | p2 | 200
+url: "{{baseUrl}}/posts/{{p2}}/contact"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{acceptedToken}}"
+scripts:
+  - type: beforeRequest
+    code: for(const k of ["acceptedToken","p2","p2Contact"]) if(!pm.variables.get(k)) throw Error('Missing '+k);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('R12 HTTP 200',()=>pm.expect(pm.response.code).to.be.oneOf([200]));
+      pm.test('Đúng liên hệ mẫu',()=>{const d=pm.response.json().data;pm.expect(Boolean(d && d.contact_value===pm.variables.get('p2Contact'))).to.be.true;});
+    language: text/javascript
+order: 2000

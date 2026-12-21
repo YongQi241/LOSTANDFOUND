@@ -1,0 +1,3 @@
+$kind: collection
+name: PA5 | NF-04 & NF-05 | GET only
+description: Chạy từng folder theo trạng thái dữ liệu. Dùng environment riêng cho từng bản thử. Kiểm tra thủ công dữ liệu trả về sau khi che thông tin.

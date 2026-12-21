@@ -1,0 +1,18 @@
+$kind: http-request
+name: R11 | owner | p1 | 200
+url: "{{baseUrl}}/posts/{{p1}}/contact"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{ownerToken}}"
+scripts:
+  - type: beforeRequest
+    code: for(const k of ["ownerToken","p1","p1Contact"]) if(!pm.variables.get(k)) throw Error('Missing '+k);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('R11 HTTP 200',()=>pm.expect(pm.response.code).to.be.oneOf([200]));
+      pm.test('Đúng liên hệ mẫu',()=>{const d=pm.response.json().data;pm.expect(Boolean(d && d.contact_value===pm.variables.get('p1Contact'))).to.be.true;});
+    language: text/javascript
+order: 1000
