@@ -10,6 +10,7 @@ export function loadConfig(env = process.env) {
   }).parse(env);
   return {
     ...required, port: Number(env.PORT || 3000),
+    apiPoolMax: z.coerce.number().int().positive().default(8).parse(env.API_DB_POOL_MAX),
     origin: env.CORS_ORIGIN || 'http://localhost:5173',
     notifications: z.enum(['true', 'false']).default('true').parse(env.ENABLE_NOTIFICATIONS) === 'true',
     redirectUrl: env.AUTH_REDIRECT_URL,

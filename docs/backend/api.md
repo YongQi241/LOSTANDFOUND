@@ -112,6 +112,22 @@ The example becomes `[2026-11-09T17:00:00Z,2026-11-10T17:00:00Z)`.
 10/11 00:30 ICT and 23:59 ICT are included; 11/11 00:00 ICT is excluded, even
 when the post was created later. Reversed/invalid dates return 422.
 
+### Search performance
+
+On each backend process, overlapping `GET /posts` requests with the same
+validated filters and page share one database query. The next request after
+that query finishes reads PostgreSQL again. Committing a write also prevents
+new callers from joining an older read on that process.
+
+The server reuses up to 512 signed cover links, each only for an image key in
+the current public result and with more than 30 seconds of validity remaining.
+Responses still use `Cache-Control: no-store`. Post details and private Claim
+evidence bypass this preview cache.
+
+`API_DB_POOL_MAX` defaults to 8 connections per process. Auth and catalog
+each allow up to 4 more. Account for all replicas and other clients when
+choosing a limit for a particular database. Changes take effect at restart.
+
 ## Claims, reports and school requests
 
 - FOUND claims require a non-empty answer, e.g. `{ "security_answer": "Blue lining" }`.
