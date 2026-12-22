@@ -12,3 +12,4 @@ localResources:
 resourceNameMappings:
   specs:
     - ../postman/specs/TC-NF/TC-NF.yaml: TC-NF
+

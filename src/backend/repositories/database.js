@@ -1,19 +1,29 @@
 import pg from 'pg';
 import { pgOptions } from '../config.js';
 import { Repository } from './repository.js';
+import { InFlight } from '../shared/in-flight.js';
 
 export class Database {
+  #publicReads = new InFlight();
+
   constructor(config) {
     this.pools = Object.fromEntries([
       ['api', config.DATABASE_URL], ['auth', config.AUTH_DATABASE_URL], ['catalog', config.CATALOG_DATABASE_URL],
-    ].map(([name, url]) => [name, new pg.Pool(pgOptions(url))]));
+    ].map(([name, url]) => {
+      const options = pgOptions(url);
+      if (name === 'api' && config.apiPoolMax) options.max = config.apiPoolMax;
+      return [name, new pg.Pool(options)];
+    }));
     for (const pool of Object.values(this.pools)) pool.on('error', () => {
       process.stderr.write('Database connection interrupted\n');
     });
   }
   // A single public SELECT already has a consistent snapshot. Use the API pool
   // directly so it releases the connection as soon as that statement finishes.
-  publicQuery(callback) { return callback(new Repository(this.pools.api)); }
+  publicQuery(callback, sharedKey) {
+    const read = () => callback(new Repository(this.pools.api));
+    return sharedKey === undefined ? read() : this.#publicReads.run(sharedKey, read);
+  }
   async transaction(scope, callback, { readOnly = false } = {}) {
     const client = await this.pools[scope].connect();
     try {
@@ -21,6 +31,7 @@ export class Database {
       await client.query(begin + "; SET LOCAL lock_timeout = '5s'");
       const result = await callback(new Repository(client));
       await client.query('COMMIT');
+      if (!readOnly) this.#publicReads.clear();
       return result;
     } catch (error) {
       await client.query('ROLLBACK').catch(() => {});

@@ -1,8 +1,15 @@
 import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import { AppError, ensure } from '../shared/errors.js';
+import { InFlight } from '../shared/in-flight.js';
+
+const MAX_COVERS = 512;
+const MIN_REMAINING_MS = 30000;
 
 export class MediaService {
+  #covers = new Map();
+  #signing = new InFlight();
+
   constructor(db, storage) { Object.assign(this, { db, storage }); }
   async prepare(file) {
     ensure(file.buffer?.length > 0 && file.buffer.length <= 5242880, 422, 'IMAGE_SIZE');
@@ -45,8 +52,29 @@ export class MediaService {
     }
   }
   signedUrl(bucket, key) { return this.storage.signedUrl(bucket, key); }
-  async postImageUrls(images) {
-    const keys = images.map(image => image.object_key).filter(Boolean);
-    return keys.length ? this.storage.signedUrls('post-images', keys) : new Map();
+  async postImageUrls(images, { previews = false } = {}) {
+    const keys = [...new Set(images.map(image => image.object_key).filter(Boolean))];
+    if (!keys.length) return new Map();
+    if (!previews) return this.storage.signedUrls('post-images', keys);
+
+    // Only reuse immutable object keys returned by the current public SELECT.
+    const urls = new Map();
+    const missing = [];
+    const cutoff = Date.now() + MIN_REMAINING_MS;
+    for (const key of keys) {
+      const cached = this.#covers.get(key);
+      if (cached && Date.parse(cached.expires_at) > cutoff) urls.set(key, cached);
+      else missing.push(key);
+    }
+    if (!missing.length) return urls;
+    const signed = await this.#signing.run(JSON.stringify(missing), () => this.storage.signedUrls('post-images', missing));
+    for (const key of missing) {
+      const value = signed.get(key);
+      if (!value?.url || !(Date.parse(value.expires_at) > Date.now())) continue;
+      urls.set(key, value);
+      this.#covers.set(key, value);
+      if (this.#covers.size > MAX_COVERS) this.#covers.delete(this.#covers.keys().next().value);
+    }
+    return urls;
   }
 }
