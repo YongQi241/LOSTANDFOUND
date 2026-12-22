@@ -7,3 +7,9 @@ localResources:
     - ../docs/test/nfr/PA5 - NF-04 & NF-05 - GET only
   environments:
     - ../docs/test/nfr/PA5 Local.environment.yaml
+  specs:
+    - ../postman/specs/TC-NF/TC-NF.yaml
+resourceNameMappings:
+  specs:
+    - ../postman/specs/TC-NF/TC-NF.yaml: TC-NF
+

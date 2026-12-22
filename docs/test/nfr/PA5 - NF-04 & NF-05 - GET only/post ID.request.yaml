@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/me/posts"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{ownerToken}}"
+order: 10000

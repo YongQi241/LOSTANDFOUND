@@ -52,8 +52,8 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 - [x] 04 · Dùng miền .edu.vn chưa được duyệt → bị từ chối.
 - [x] 05 · Dùng miền ngoài .edu.vn → bị từ chối.
 - [x] 06 · Thử miền có yêu cầu PENDING → bị chặn.
-- [ ] 07 · Sau khi Admin duyệt miền đó, dùng email mới → đăng ký được.
-- [ ] 08 · Dùng miền đã bị từ chối → bị chặn.
+- [x] 07 · Sau khi Admin duyệt miền đó, dùng email mới → đăng ký được.
+- [x] 08 · Dùng miền đã bị từ chối → bị chặn.
 
 #### Xác minh
 
@@ -68,7 +68,7 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 - [x] 17 · Mở liên kết cũ sau khi gửi lại → không còn hiệu lực.
 - [x] 18 · Mở liên kết mới → xác minh được.
 - [x] 19 · Cùng Developer mô phỏng SMTP lỗi khi đăng ký ở local → tài khoản vẫn chờ xác minh.
-- [ ] 20 · Lặp khi gửi lại thư → giữ tài khoản, không cấp quyền Student. Khôi phục SMTP.
+- [x] 20 · Lặp khi gửi lại thư → giữ tài khoản, không cấp quyền Student. Khôi phục SMTP.
 
 #### Phiên và phân quyền
 
@@ -77,7 +77,7 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 - [x] 23 · Dùng phiên cũ gọi API cần đăng nhập → bị từ chối.
 - [x] 24 · Dùng email không tồn tại → nhận lỗi chung.
 - [x] 25 · Dùng mật khẩu sai trên tài khoản khác → lỗi không tiết lộ trường nào sai.
-- [ ] 26 · Đăng nhập tài khoản bị Admin khóa → bị chặn kèm lý do.
+- [x] 26 · Đăng nhập tài khoản bị Admin khóa → bị chặn kèm lý do.
 - [x] 27 · Dùng Student vào trang quản trị → bị chặn.
 - [x] 28 · Đăng nhập Admin → mở được Dashboard.
 
@@ -209,8 +209,8 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 - [x] 12 · Gửi Claim cho bài REPORTED → bị từ chối.
 - [x] 13 · Gửi Claim cho bài CLOSED → bị từ chối.
 - [x] 14 · Guest thử gửi → không tạo Claim.
-- [ ] 15 · Student chưa xác minh thử gửi → bị chặn.
-- [ ] 16 · Student bị khóa thử gửi → bị chặn.
+- [x] 15 · Student chưa xác minh thử gửi → bị chặn.
+- [x] 16 · Student bị khóa thử gửi → bị chặn.
 - [x] 17 · Kiểm tra khi Claim còn PENDING → chưa mở liên hệ đối phương.
 - [x] 18 · Mở bằng chứng với chủ bài → xem được.
 - [x] 19 · Mở bằng chứng với chính người gửi → xem được.
@@ -323,9 +323,9 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 - [x] 13 · REMOVE P-X kèm lý do → bài đóng và ẩn.
 - [x] 14 · Đọc Claim P-X → CANCELLED.
 - [x] 15 · Đối chiếu nhật ký quản trị → đúng bài và lý do.
-- [ ] 16 · Thử khóa Student thiếu lý do → bị từ chối.
-- [ ] 17 · Thử khóa Admin khác → bị từ chối.
-- [ ] 18 · Khóa Student thử có lý do hợp lệ → thao tác được ghi nhận.
+- [x] 16 · Thử khóa Student thiếu lý do → bị từ chối.
+- [x] 17 · Thử khóa Admin khác → bị từ chối.
+- [x] 18 · Khóa Student thử có lý do hợp lệ → thao tác được ghi nhận.
 - [x] 19 · Thử phiên cũ → không truy cập được chức năng bảo vệ.
 - [x] 20 · Tìm bài đang mở của người bị khóa → bài bị ẩn.
 - [x] 21 · Đọc Claim PENDING do người đó gửi → CANCELLED.
@@ -381,9 +381,9 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 - [x] 33 · Thử đăng ký bằng miền B → bị từ chối.
 - [x] 34 · Kiểm tra thư của B → có lý do từ chối.
 - [x] 35 · Trên dữ liệu riêng, duyệt yêu cầu có miền vừa được duyệt ở yêu cầu khác → không thêm trùng.
-- [ ] 36 · Cùng Developer mô phỏng lỗi gửi thư ở local → quyết định vẫn được lưu.
-- [ ] 37 · Khôi phục dịch vụ và gửi lại → xác nhận thư đến, không lặp quyết định.
-- [ ] 38 · Kiểm tra hàng đợi trống → có thông báo phù hợp.
+- [x] 36 · Cùng Developer mô phỏng lỗi gửi thư ở local → quyết định vẫn được lưu.
+- [x] 37 · Khôi phục dịch vụ và gửi lại → xác nhận thư đến, không lặp quyết định.
+- [x] 38 · Kiểm tra hàng đợi trống → có thông báo phù hợp.
 - [x] 39 · Student thử quản lý danh mục qua UI và API → bị chặn.
 - [x] 40 · Student thử xét duyệt trường qua UI và API → bị chặn.
 - [ ] 41 · Dọn trường và danh mục thử theo quy trình của nhóm. Email UC-13 độc lập FR-09.
@@ -394,18 +394,18 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 
 **Thông báo trong ứng dụng** · Medium · Đề xuất
 
-- [ ] 01 · Xác nhận FR-09 được bật trên build và ghi rõ phạm vi UI hoặc API có thể thử.
-- [ ] 02 · Chụp số thông báo chưa đọc của chủ bài, B, C và một người ngoài cuộc.
-- [ ] 03 · B gửi Claim → chỉ chủ bài nhận sự kiện mới tương ứng.
-- [ ] 04 · Chủ bài Accept B → B nhận đúng sự kiện chấp nhận.
-- [ ] 05 · Trên bài khác, Reject C → C nhận sự kiện từ chối.
-- [ ] 06 · Đạt ngưỡng báo cáo → chủ bài nhận đúng một POST_REPORTED.
-- [ ] 07 · Thêm báo cáo thứ tư → không lặp thông báo ngưỡng.
-- [ ] 08 · Đối chiếu thông báo kiểm duyệt với danh sách sự kiện FR-09 đã chốt.
-- [ ] 09 · Mở danh sách bằng người ngoài cuộc → không thấy thông báo của người khác.
-- [ ] 10 · Đánh dấu một mục đã đọc → số chưa đọc giảm đúng một.
-- [ ] 11 · Tải lại → trạng thái đã đọc được giữ.
-- [ ] 12 · Đánh dấu lại cùng mục → không giảm lần hai.
+- [x] 01 · Xác nhận FR-09 được bật trên build và ghi rõ phạm vi UI hoặc API có thể thử.
+- [x] 02 · Chụp số thông báo chưa đọc của chủ bài, B, C và một người ngoài cuộc.
+- [x] 03 · B gửi Claim → chỉ chủ bài nhận sự kiện mới tương ứng.
+- [x] 04 · Chủ bài Accept B → B nhận đúng sự kiện chấp nhận.
+- [x] 05 · Trên bài khác, Reject C → C nhận sự kiện từ chối.
+- [x] 06 · Đạt ngưỡng báo cáo → chủ bài nhận đúng một POST_REPORTED.
+- [x] 07 · Thêm báo cáo thứ tư → không lặp thông báo ngưỡng.
+- [x] 08 · Đối chiếu thông báo kiểm duyệt với danh sách sự kiện FR-09 đã chốt.
+- [x] 09 · Mở danh sách bằng người ngoài cuộc → không thấy thông báo của người khác.
+- [x] 10 · Đánh dấu một mục đã đọc → số chưa đọc giảm đúng một.
+- [x] 11 · Tải lại → trạng thái đã đọc được giữ.
+- [x] 12 · Đánh dấu lại cùng mục → không giảm lần hai.
 
 [↑ Tester](#tester) · [Mục lục](#phân-công-kiểm-thử)
 
@@ -413,20 +413,20 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 
 **Tải tìm kiếm hỗn hợp** · High · PA4 §4.2
 
-- [ ] 01 · Chốt staging riêng, giờ đo và SHA với nhóm. Kiểm tra index, vị trí máy chạy k6 và mạng.
-- [ ] 02 · Kiểm tra khoảng 1.000 bài, 2 trường, 4 cơ sở, 6 danh mục, LOST/FOUND gần đều trong 90 ngày, khoảng 90% ACTIVE/RESOLVED.
-- [ ] 03 · Chuẩn bị 20 từ khóa tiếng Việt có dấu.
-- [ ] 04 · Kiểm tra tỷ trọng 30% bài mới, 30% từ khóa, 25% một đến hai bộ lọc, 15% từ khóa và bốn bộ lọc.
-- [ ] 05 · Đo lần đầu GET /health khi API ngủ. Ghi thời gian khởi động riêng.
-- [ ] 06 · Tìm thử 10 lần để làm nóng, không đưa vào P95.
-- [ ] 07 · Kiểm tra GET /posts → tối đa 20 bài/trang.
-- [ ] 08 · Chạy k6 trên staging đã thống nhất, tag search, 100 VU cố định trong 5 phút, nghỉ 1 giây mỗi lượt.
-- [ ] 09 · Theo dõi CPU, RAM và lần khởi động lại trên Render trong lúc đo.
-- [ ] 10 · Đọc tổng request, kiểm tra P95 ≤ 2.000 ms, kể cả đúng 2.000 ms.
-- [ ] 11 · Kiểm tra tỷ lệ lỗi < 1%, phản hồi thành công 200 và tối đa 20 bài.
-- [ ] 12 · Đối chiếu kết quả → không có REPORTED, CLOSED hoặc liên hệ riêng.
-- [ ] 13 · Xác nhận dịch vụ không khởi động lại vì hết RAM và dữ liệu không đổi.
-- [ ] 14 · Lưu summary k6, ảnh Metrics, cold start và SHA. Nếu không đạt, báo lỗi High kèm truy vấn chậm và đo lại sau sửa.
+- [x] 01 · Chốt staging riêng, giờ đo và SHA với nhóm. Kiểm tra index, vị trí máy chạy k6 và mạng.
+- [x] 02 · Kiểm tra khoảng 1.000 bài, 2 trường, 4 cơ sở, 6 danh mục, LOST/FOUND gần đều trong 90 ngày, khoảng 90% ACTIVE/RESOLVED.
+- [x] 03 · Chuẩn bị 20 từ khóa tiếng Việt có dấu.
+- [x] 04 · Kiểm tra tỷ trọng 30% bài mới, 30% từ khóa, 25% một đến hai bộ lọc, 15% từ khóa và bốn bộ lọc.
+- [x] 05 · Đo lần đầu GET /health khi API ngủ. Ghi thời gian khởi động riêng.
+- [x] 06 · Tìm thử 10 lần để làm nóng, không đưa vào P95.
+- [x] 07 · Kiểm tra GET /posts → tối đa 20 bài/trang.
+- [x] 08 · Chạy k6 trên staging đã thống nhất, tag search, 100 VU cố định trong 5 phút, nghỉ 1 giây mỗi lượt.
+- [x] 09 · Theo dõi CPU, RAM và lần khởi động lại trên Render trong lúc đo.
+- [x] 10 · Đọc tổng request, kiểm tra P95 ≤ 2.000 ms, kể cả đúng 2.000 ms.
+- [x] 11 · Kiểm tra tỷ lệ lỗi < 1%, phản hồi thành công 200 và tối đa 20 bài.
+- [x] 12 · Đối chiếu kết quả → không có REPORTED, CLOSED hoặc liên hệ riêng.
+- [x] 13 · Xác nhận dịch vụ không khởi động lại vì hết RAM và dữ liệu không đổi.
+- [x] 14 · Lưu summary k6, ảnh Metrics, cold start và SHA. Nếu không đạt, báo lỗi High kèm truy vấn chậm và đo lại sau sửa.
 
 [↑ Tester](#tester) · [Mục lục](#phân-công-kiểm-thử)
 
@@ -434,13 +434,13 @@ Oken283 chạy các luồng nghiệp vụ, đo tải trên staging, kiểm tra H
 
 **Tải truy vấn nặng nhất** · Medium · Đề xuất
 
-- [ ] 01 · Dùng cùng staging, dữ liệu, khoảng thời gian được phép và quy trình làm nóng như NF-01.
-- [ ] 02 · So sánh các tổ hợp từ khóa, cơ sở, danh mục, ngày và loại để chọn truy vấn nặng nhất có kết quả.
-- [ ] 03 · Ghi bộ tham số và đối chiếu dữ liệu trước khi đo.
-- [ ] 04 · Chạy riêng truy vấn đó với 100 VU trong 5 phút, nghỉ 1 giây mỗi lượt.
-- [ ] 05 · Đọc P95 riêng của truy vấn → ≤ 2.000 ms.
-- [ ] 06 · Kiểm tra tỷ lệ lỗi < 1%, kết quả đúng bộ lọc và giới hạn trang.
-- [ ] 07 · Lưu báo cáo riêng để tránh trộn với tải hỗn hợp.
+- [x] 01 · Dùng cùng staging, dữ liệu, khoảng thời gian được phép và quy trình làm nóng như NF-01.
+- [x] 02 · So sánh các tổ hợp từ khóa, cơ sở, danh mục, ngày và loại để chọn truy vấn nặng nhất có kết quả.
+- [x] 03 · Ghi bộ tham số và đối chiếu dữ liệu trước khi đo.
+- [x] 04 · Chạy riêng truy vấn đó với 100 VU trong 5 phút, nghỉ 1 giây mỗi lượt.
+- [x] 05 · Đọc P95 riêng của truy vấn → ≤ 2.000 ms.
+- [x] 06 · Kiểm tra tỷ lệ lỗi < 1%, kết quả đúng bộ lọc và giới hạn trang.
+- [x] 07 · Lưu báo cáo riêng để tránh trộn với tải hỗn hợp.
 
 [↑ Tester](#tester) · [Mục lục](#phân-công-kiểm-thử)
 
@@ -475,8 +475,8 @@ M1 = lostandfound frontend - - M2 = lostandfound backend
 - [x] 07 · Cuối tuần 10 xuất báo cáo tạm → ghi Pending nếu chưa đủ kỳ.
 - [x] 08 · Cuối tuần 11 lúc 23:59 xuất báo cáo từng monitor, đối chiếu khoảng 4.032 lần kiểm tra mỗi monitor và các issue.
 - [x] 09 · Đánh giá M1 riêng → uptime ≥ 99%.
-- [ ] 10 · Đánh giá M2 riêng → uptime ≥ 99%.
-- [ ] 11 · Chốt kết quả sau đủ 14 ngày và duy trì monitor đến hết demo.
+- [x] 10 · Đánh giá M2 riêng → uptime ≥ 99%.
+- [x] 11 · Chốt kết quả sau đủ 14 ngày và duy trì monitor đến hết demo.
 
 [↑ Tester](#tester) · [Mục lục](#phân-công-kiểm-thử)
 
@@ -510,10 +510,10 @@ ngia280206 chạy bộ kiểm thử kỹ thuật. Oken283 đối chiếu từng 
 
 **Email và tên đăng ký** · High · Đề xuất
 
-- [ ] 01 · Chuẩn bị trường có miền đã duyệt, email mới và tài khoản có sẵn.
-- [ ] 02 · Gửi tên hợp lệ và email mới đúng miền → tạo đúng một tài khoản chờ xác minh.
+- [x] 01 · Chuẩn bị trường có miền đã duyệt, email mới và tài khoản có sẵn.
+- [x] 02 · Gửi tên hợp lệ và email mới đúng miền → tạo đúng một tài khoản chờ xác minh.
 - [ ] 03 · Gửi tên trống → bị từ chối.
-- [ ] 04 · Gửi tên chỉ có khoảng trắng → bị từ chối.
+- [x] 04 · Gửi tên chỉ có khoảng trắng → bị từ chối.
 - [ ] 05 · Dùng miền ngoài danh sách đã duyệt → bị từ chối.
 - [ ] 06 · Dùng email đã đăng ký → không tạo trùng.
 - [ ] 07 · Đối chiếu số tài khoản sau từng trường hợp sai → không tăng.
@@ -810,21 +810,21 @@ Developer chuẩn bị tài khoản, dữ liệu và báo cáo CI. Oken283 kiể
 
 - [x] 01 · Chuẩn bị P1 FOUND ACTIVE có C-PEND, C-REJ và P2 RESOLVED có C-ACC. Dùng cùng chủ, ba Claimant khác nhau, Student ngoài cuộc và Admin.
 - [x] 02 · Xác nhận ID tồn tại. Dùng GET /posts/:id/contact cho Post và GET /claims/:id/contact cho Claim.
-- [ ] 03 · R1 · Guest đọc P1 → 401.
-- [ ] 04 · R2 · Student không có Claim đọc P1 → 403.
-- [ ] 05 · R3 · Người gửi C-PEND đọc P1 → 403.
-- [ ] 06 · R4 · Người gửi C-REJ đọc P1 → 403.
-- [ ] 07 · R5 · Người chỉ được ACCEPTED trên P2 đọc P1 → 403.
-- [ ] 08 · R6 · Admin không liên quan đọc P1 → 403.
-- [ ] 09 · R7 · Guest đọc C-ACC → 401.
-- [ ] 10 · R8a · Student ngoài cuộc đọc C-ACC → 403.
-- [ ] 11 · R8b · Chính Claimant đọc C-ACC qua endpoint dành cho chủ bài → 403.
-- [ ] 12 · R8c · Admin không liên quan đọc C-ACC → 403.
-- [ ] 13 · R9 · Chủ bài đọc C-PEND → 403.
-- [ ] 14 · R10 · Chủ bài đọc C-REJ → 403.
-- [ ] 15 · Soát từng phản hồi → không có số điện thoại, nơi giữ đồ, email riêng hay stack trace.
-- [ ] 16 · Chạy lại ma trận bằng Postman/Newman trên staging và đối chiếu với Jest/Supertest.
-- [ ] 17 · Lưu báo cáo đã che dữ liệu và giữ bộ mẫu cho NF-05.
+- [x] 03 · R1 · Guest đọc P1 → 401.
+- [x] 04 · R2 · Student không có Claim đọc P1 → 403.
+- [x] 05 · R3 · Người gửi C-PEND đọc P1 → 403.
+- [x] 06 · R4 · Người gửi C-REJ đọc P1 → 403.
+- [x] 07 · R5 · Người chỉ được ACCEPTED trên P2 đọc P1 → 403.
+- [x] 08 · R6 · Admin không liên quan đọc P1 → 403.
+- [x] 09 · R7 · Guest đọc C-ACC → 401.
+- [x] 10 · R8a · Student ngoài cuộc đọc C-ACC → 403.
+- [x] 11 · R8b · Chính Claimant đọc C-ACC qua endpoint dành cho chủ bài → 403.
+- [x] 12 · R8c · Admin không liên quan đọc C-ACC → 403.
+- [x] 13 · R9 · Chủ bài đọc C-PEND → 403.
+- [x] 14 · R10 · Chủ bài đọc C-REJ → 403.
+- [x] 15 · Soát từng phản hồi → không có số điện thoại, nơi giữ đồ, email riêng hay stack trace.
+- [x] 16 · Chạy lại ma trận bằng Postman/Newman trên staging và đối chiếu với Jest/Supertest.
+- [x] 17 · Lưu báo cáo đã che dữ liệu và giữ bộ mẫu cho NF-05.
 
 [↑ Tester + Developer](#tester--developer) · [Mục lục](#phân-công-kiểm-thử)
 
@@ -832,18 +832,18 @@ Developer chuẩn bị tài khoản, dữ liệu và báo cáo CI. Oken283 kiể
 
 **Cấp và thu hồi quyền liên hệ · R11–R16** · High · Đề xuất
 
-- [ ] 01 · Dùng P1, P2 và các Claim của NF-04. Tạo bản dữ liệu độc lập cho mỗi phép đổi trạng thái.
-- [ ] 02 · R11 · Chủ bài ACTIVE đọc liên hệ P1 → 200, chỉ liên hệ của chính bài.
-- [ ] 03 · R12 · Người có C-ACC đọc liên hệ P2 khi cả hai tài khoản ACTIVE → 200, đúng chủ bài.
-- [ ] 04 · R13 · Chủ P2 đọc C-ACC → 200, đúng email trường đã xác minh của Claimant.
-- [ ] 05 · R14a · Khóa Claimant sau ACCEPTED → chủ còn hoạt động đọc liên hệ Claimant bị 403.
-- [ ] 06 · R14b · Trên bản khác khóa chủ → Claimant còn hoạt động đọc liên hệ chủ bị 403.
-- [ ] 07 · R14c · Thử phiên cũ của bên bị khóa → bị chặn.
-- [ ] 08 · R15a · Tự hoàn tất LOST từ ACTIVE theo F02 → PENDING thành REJECTED, Claimant cũ đọc liên hệ bị 403.
-- [ ] 09 · R15b · Lặp với FOUND → không sinh ACCEPTED, người ngoài đọc liên hệ bị 403.
-- [ ] 10 · R16a · Chuyển P2 từ RESOLVED sang REPORTED → người có C-ACC đọc liên hệ chủ bị 403.
-- [ ] 11 · R16b · Chủ P2 đọc liên hệ C-ACC khi REPORTED → 403.
-- [ ] 12 · Kiểm tra phản hồi bị từ chối không lộ dữ liệu. Khôi phục tài khoản và bài.
+- [x] 01 · Dùng P1, P2 và các Claim của NF-04. Tạo bản dữ liệu độc lập cho mỗi phép đổi trạng thái.
+- [x] 02 · R11 · Chủ bài ACTIVE đọc liên hệ P1 → 200, chỉ liên hệ của chính bài.
+- [x] 03 · R12 · Người có C-ACC đọc liên hệ P2 khi cả hai tài khoản ACTIVE → 200, đúng chủ bài.
+- [x] 04 · R13 · Chủ P2 đọc C-ACC → 200, đúng email trường đã xác minh của Claimant.
+- [x] 05 · R14a · Khóa Claimant sau ACCEPTED → chủ còn hoạt động đọc liên hệ Claimant bị 403.
+- [x] 06 · R14b · Trên bản khác khóa chủ → Claimant còn hoạt động đọc liên hệ chủ bị 403.
+- [x] 07 · R14c · Thử phiên cũ của bên bị khóa → bị chặn.
+- [x] 08 · R15a · Tự hoàn tất LOST từ ACTIVE theo F02 → PENDING thành REJECTED, Claimant cũ đọc liên hệ bị 403.
+- [x] 09 · R15b · Lặp với FOUND → không sinh ACCEPTED, người ngoài đọc liên hệ bị 403.
+- [x] 10 · R16a · Chuyển P2 từ RESOLVED sang REPORTED → người có C-ACC đọc liên hệ chủ bị 403.
+- [x] 11 · R16b · Chủ P2 đọc liên hệ C-ACC khi REPORTED → 403.
+- [x] 12 · Kiểm tra phản hồi bị từ chối không lộ dữ liệu. Khôi phục tài khoản và bài.
 
 [↑ Tester + Developer](#tester--developer) · [Mục lục](#phân-công-kiểm-thử)
 
@@ -923,7 +923,7 @@ anhta-0207 dẫn buổi usability và cung cấp bằng chứng giao diện. Oke
 - [x] 03 · 360 × 800 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
 - [x] 04 · 768 × 1024 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
 - [x] 05 · 1366 × 768 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
-- [ ] 06 · 1920 × 1080 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
+- [x] 06 · 1920 × 1080 · Mở từng màn hình, chờ tải và chụp ảnh → scrollWidth ≤ innerWidth, chữ và nút không cắt hoặc chồng lấn.
 
 #### Playwright · Firefox
 
@@ -964,8 +964,8 @@ anhta-0207 dẫn buổi usability và cung cấp bằng chứng giao diện. Oke
 - [x] 29 · SCR-08, SCR-10 và SCR-09b · Mở và đóng lần lượt từng popup.
 - [x] 30 · SCR-12 · Chọn một dòng hàng đợi.
 - [x] 31 · Đo vùng chạm nút chính ở 360 px → ít nhất 44 × 44 px.
-- [ ] 32 · Nếu có chuông FR-09, đo vùng chạm → ít nhất 44 × 44 px.
-- [ ] 33 · Kiểm tra SCR-12 → bảng có thể cuộn trong khung, cả trang không cuộn ngang.
+- [x] 32 · Nếu có chuông FR-09, đo vùng chạm → ít nhất 44 × 44 px.
+- [x] 33 · Kiểm tra SCR-12 → bảng có thể cuộn trong khung, cả trang không cuộn ngang.
 - [ ] 34 · Lưu ảnh hồi quy. Ghi lỗi kèm màn hình, trình duyệt và kích thước.
 
 [↑ Tester + Designer](#tester--designer) · [Mục lục](#phân-công-kiểm-thử)

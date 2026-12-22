@@ -1,4 +1,8 @@
 $kind: http-request
-url: ""
-method: GET
-order: 7000
+url: "{{baseUrl}}/posts/{{pLost}}/resolve"
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{Access_token_A}}"
+order: 12000

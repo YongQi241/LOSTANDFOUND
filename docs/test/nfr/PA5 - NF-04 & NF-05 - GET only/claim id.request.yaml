@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/posts/{{p2}}/claims"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{ownerToken}}"
+order: 11000

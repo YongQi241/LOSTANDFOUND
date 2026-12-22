@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://127.0.0.1:3000/auth/me
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+order: 8314
