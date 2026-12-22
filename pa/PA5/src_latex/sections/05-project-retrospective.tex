@@ -1,8 +1,106 @@
 \section{Project Retrospective}
 
-\begin{itemize}
-  \item Plan vs. actual: schedule, effort, scope (compare with the PA1 plan)
-  \item What went well / what did not go well / what we would do differently
-  \item Reflection: which problems came from the waterfall process? What would change if the project had used Scrum?
-  \item How AI tools helped or hurt, and what the team learned about using them
-\end{itemize}
+\subsection{Plan versus Actual}
+
+\textbf{Schedule.} The PA1 phase-gate plan targeted the ends of Weeks 3, 5, 7,
+8 and 10 for PA1 through PA5, with the final presentation in Week 11. The
+team adjusted as the course schedule changed. GitHub lists milestone dates
+of 22 October for PA1, 1 November for PA2, 20 November for PA3, 6 December
+for PA4, and 20 December for PA5. The PA5 course submission is due on
+23 December 2026. Submission and the final presentation are pending.
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/pa/PA1/T011_PA1.pdf}{PA1 plan},
+\href{https://github.com/YongQi241/LOSTANDFOUND/milestone/1}{PA1 milestone},
+\href{https://github.com/YongQi241/LOSTANDFOUND/milestone/2}{PA2 milestone},
+\href{https://github.com/YongQi241/LOSTANDFOUND/milestone/3}{PA3 milestone},
+\href{https://github.com/YongQi241/LOSTANDFOUND/milestone/4}{PA4 milestone},
+\href{https://github.com/YongQi241/LOSTANDFOUND/milestone/5}{PA5 milestone}.
+
+The weekly reports recorded PA1 documentation complete in Week 3, PA2 final
+review carrying into Week 7, and PA3 final review still open at the end of
+Week 8. PA4 merged on 7 December, one day after its GitHub milestone.
+The PA5 backend and frontend merged on 9 December, public deployment checks
+ran on 12 December, and test evidence continued through 21 December.
+\href{https://github.com/YongQi241/LOSTANDFOUND/tree/main/docs/management/weekly}{weekly reports},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/86}{PR 86},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/90}{PR 90},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/102}{PR 102}.
+
+\textbf{Effort.} PA1 estimated 259 person-hours for the project, including
+104 for PA5. The PA5 estimate allocated 22 hours to setup and authentication,
+64 to core features, and 18 to testing, deployment and demo preparation.
+AI assistance reduced some of the manual work. Actual person-hours went
+untracked, including time spent directing, reviewing and correcting AI output.
+The actual effort and the variance from PA1 are therefore unknown.
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/pa/PA1/T011_PA1.pdf}{PA1 WBS and estimates}.
+
+\textbf{Scope.} PA5 delivered posting and post management, search and
+filtering, the Claim workflow, and core Admin functions from PA1. School
+email sign-up and review of school requests were implemented with remaining
+production email checks. A verification email reached a real inbox, but the
+link returned the user to localhost after confirming the account. Delivery
+of an approval or rejection email to a real inbox still needed evidence.
+The later notification requirement was delivered in part through backend
+support and ban-related Claim cancellation notices. The general notification
+inbox was deferred, and OCR and AI Smart Matching remained outside the PA5
+delivery scope. Sections 2--4 record these outcomes and the acceptance gaps.
+
+\subsection{What Worked and What We Would Change}
+
+Team members cooperated well across their roles, and implementation and
+integration generally went smoothly. The image requirement is one example
+of that cooperation. The BA clarified that LOST posts allow zero to five
+images and FOUND posts require one to five. The implementation and automated
+checks then covered both boundaries.
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/test/PA4-BA-functional-rules-handoff.md}{PA4 BA handoff},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/97}{PR 97}.
+
+The biggest source of idle time was waiting for the next assignment deadline.
+Next time, we would anticipate later deliverables, start work that can proceed
+early, and spread it across smaller checkpoints. That would give us a steadier
+pace and leave more time to prepare for exams.
+
+Public checks exposed problems that the local suites could not cover, including
+the verification link. The later local k6 run also measured a 2.37-second
+95th-percentile response on the heavy search query, above the 2-second target.
+Next time, we would test real email and representative search load on an early
+integrated build, identify a release candidate by commit, and record each
+acceptance result and retest against that build.
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/90}{public deployment evidence},
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/075911d2987f8212ebabbaeb3a5a51265e087c9c/docs/test/evidence/TC-NF-02/result.md}{TC-NF-02 result}.
+
+\subsection{Waterfall and Scrum}
+
+Waterfall gave us requirements, design and test baselines to review before
+implementation. Planning around sequential handoffs made it easier to wait
+for the next assignment even when some work could already start. The
+image-rule discrepancy across PA2 and PA3 also shows the cost of carrying an
+open decision across phase boundaries. An early hosted prototype could have
+tested the email risk from PA1 before the PA5 deployment.
+
+With Scrum, we would put school sign-up and a complete posting or Claim
+flow early in the backlog and demonstrate working slices at Sprint Reviews.
+The team could use the results to reprioritize email, performance and scope
+work. The Definition of Done for those slices would require the relevant PA4
+checks, a deployed demonstration, and recorded evidence.
+
+\subsection{AI Tools}
+
+We used Codex, Gemini and Claude. Codex helped inspect the PA2 and PA3
+baselines, draft code and tests, and prepare documentation. The frontend
+record shows why verification mattered. An AI-assisted registration test
+fixture used the wrong database identity to simulate a provider operation.
+The team corrected the fixture and preserved production permissions.
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/backend/ai-usage.md}{backend AI usage record},
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/frontend/ai-usage.md}{frontend AI usage record}.
+
+The bigger problem was using AI to check and relay information that still
+needed a team discussion. Some handoffs gave the recipient a file or a
+deadline without explaining what had been checked, what was needed next,
+or how to prepare. The team lead read the underlying material, returned
+unclear AI-written handoffs, and coached members to discuss the work directly
+in the group chat. Next time, the person handing off the work would verify
+the information and give the recipient a short summary, the next action,
+and its owner and timing.

@@ -63,8 +63,8 @@ Ghi cấp độ vào cột Level. Với kết quả do Developer hoặc Designer
 
 | ID | Mục tiêu PA4 | Ưu tiên | Level | Run / nguồn | Thực tế | Trạng thái | Defect ID | Bằng chứng |
 |---|---|---|---|---|---|---|---|---|
-| TC-NF-01 | search/filter P95 ≤ 2 s with 100 virtual users for 5 minutes | High | | | | Not Run | | |
-| TC-NF-02 | P95 ≤ 2 s for the heaviest query with 100 virtual users | Medium | | | | Not Run | | |
+| TC-NF-01 | search/filter P95 ≤ 2 s with 100 virtual users for 5 minutes | High | System | k6 report, PR #102 | 100 VUs, 5 min. Dashboard P95 ≈ 1 s, HTTP errors 0%. | Pass | | [k6 summary](https://github.com/YongQi241/LOSTANDFOUND/blob/075911d2987f8212ebabbaeb3a5a51265e087c9c/docs/test/evidence/TC-NF-01/sumary-k6.png) |
+| TC-NF-02 | P95 ≤ 2 s for the heaviest query with 100 virtual users | Medium | System | Local k6 run, PR #102 | 100 VUs, 5 min. P95 2.37 s against 2.00 s target, HTTP errors 0%. | Fail | | [k6 result](https://github.com/YongQi241/LOSTANDFOUND/blob/075911d2987f8212ebabbaeb3a5a51265e087c9c/docs/test/evidence/TC-NF-02/result.md) |
 | TC-NF-03 | ordinary API responses omit protected contacts across account types | High | | | | Not Run | | |
 | TC-NF-04 | contact endpoints deny unauthorized requests with valid existing resources | High | | | | Not Run | | |
 | TC-NF-05 | contact endpoints allow entitled users and revoke access when eligibility changes | High | | | | Not Run | | |
@@ -153,7 +153,7 @@ Ghi tên test và link cố định tới script theo commit. Phân biệt Playw
 | Unit | | | | | | | |
 | Integration | | | | | | | |
 | System | | | | | | | |
-| Acceptance | | | | | | | |
+| Acceptance | 13 | 13 | 13 | 0 | 0 | 0 | Team Lead xác nhận BA đã duyệt UC-01–UC-13 trong buổi walkthrough. |
 
 Khi đã phân loại xong, kiểm tra `Executed = Passed + Failed` và `Planned = Executed + Blocked + Not Run`. Loại các ca N/A đã được duyệt khỏi Planned và ghi lý do. Chỉ tính kết quả cuối của mỗi ca trên build chốt. Tránh cộng trùng 4 scenario Playwright, 38 mã PA4 và các test con của CI.
 
@@ -166,12 +166,12 @@ Khi đã phân loại xong, kiểm tra `Executed = Passed + Failed` và `Planned
 | FR-01 đến FR-08 và UC-01 đến UC-13 đều truy vết được | | | |
 | Không còn Critical/High mở. PM và BA duyệt các lỗi Medium/Low hoãn xử lý | | | |
 | Ca bắt buộc BR-01 đến BR-04 và NFR-02 đều Pass | | | |
-| NFR-01 đến NFR-04 đạt theo PA2 | | | |
+| NFR-01 đến NFR-04 đạt theo PA2 | TC-NF-01 Pass. TC-NF-02 Fail với P95 2,37 giây so với ngưỡng 2,00 giây. | Chưa đạt | Tối ưu và chạy lại TC-NF-02. |
 | NFR-05 uptime ≥ 99% tuần 10–11, ghi Pending nếu chưa hết kỳ đo | | | |
 | Đã retest lỗi sửa, smoke và regression cốt lõi đạt | | | |
 | Báo cáo, bằng chứng và xác nhận của nhóm | | | |
 
-**Kết luận Exit Criteria và lý do** —  
+**Kết luận Exit Criteria và lý do** — Chưa đạt. BA đã xác nhận 13 use case Must-have trong buổi walkthrough. TC-NF-02 chưa đạt ngưỡng hiệu năng của PA4.
 **Blocker còn lại, ảnh hưởng và ngày dự kiến xử lý** —
 
 ## Bàn giao

@@ -73,72 +73,96 @@ needs a lower status. Accordingly, UC-14 is
 but its user-facing inbox is omitted; this does not lower the status of other
 screens.
 
-The Tester's latest PR reports completion of selected TC-NF-03/06/08/09/11 and
-TC-06 checklist work (PR 98). However, the shared execution log still contains
-Not Run/Blocked rows and no completed exit-criteria summary. This matrix uses
-implementation and traceable automated/public evidence per use case; it does not
-treat PR 98 as a complete acceptance run: the checklist marks selected items complete without recording their detailed results
-in the execution log. The public deployment record identifies an
-older build and does not verify the newer PR 97 account-management workflow.
+The BA confirmed the 13 Must-have use cases in the walkthrough. This matrix
+records the implementation and verification evidence for each workflow.
+PR 98 reports selected checklist work, and PR 102 records the k6 results.
+TC-NF-02 missed its performance target. The public deployment record covers
+an earlier build, so the PR 97 account-management workflow still needs
+verification on the public release candidate.
 Real email delivery and production verification-link routing remain incomplete.
 FR-11 (AI Smart Matching) has no PA2 use case and remains out of scope/not
 implemented.
 
 \subsection{Coding Standards and Code Review}
 
-Nhóm áp dụng các quy ước này cho kiến trúc đã chọn trong PA3: giao diện web
-gọi REST API xây dựng bằng Express; các mô-đun API tách lớp controller,
-service và repository. Phạm vi áp dụng là các chức năng Must-have và phần mã
-hỗ trợ trực tiếp.
+The team used the architecture agreed in PA3 for the Must-have features and
+their supporting code. The web client calls the Express REST API. The API
+separates HTTP handling, business rules and data access into controllers,
+services and repositories.
 
-\textbf{Coding Standards.}
+\textbf{Coding standards.}
 \begin{itemize}
-  \item Dùng chung một cấu hình định dạng và kiểm tra mã cho từng phần của hệ
-        thống; chạy các công cụ này trước khi hợp nhất pull request. Đặt tên
-        rõ nghĩa: \texttt{camelCase} cho biến và hàm, \texttt{PascalCase} cho
-        kiểu và component; tên route API, cột dữ liệu và ca kiểm thử phải mô
-        tả đúng mục đích. Tránh viết tắt khó hiểu.
-  \item Controller chỉ xử lý request và response; service chứa quy tắc nghiệp
-        vụ; repository thực hiện truy cập dữ liệu. Giao diện web không gọi
-        trực tiếp cơ sở dữ liệu hoặc nhà cung cấp xác thực, đúng với ranh giới
-        API trong ADR-001 và ADR-003.
-  \item Kiểm tra dữ liệu đầu vào ở phía máy chủ, dùng truy vấn SQL có tham số,
-        trả lỗi theo cấu trúc thống nhất và không lộ stack trace hoặc thông tin
-        liên hệ riêng tư. Mỗi request được bảo vệ phải kiểm tra xác thực,
-        trạng thái tài khoản và quyền truy cập. Cần chú ý đặc biệt đến luồng
-        Claim và việc hiển thị thông tin liên hệ.
-  \item Lưu bí mật trong biến môi trường; chỉ đưa tệp cấu hình mẫu không chứa
-        thông tin đăng nhập vào repository. Viết unit test cho quy tắc nghiệp
-        vụ và integration test cho ranh giới API/cơ sở dữ liệu. Đặt tên ca
-        kiểm thử theo hành vi và liên kết với mã ca kiểm thử PA4 khi phù hợp.
+  \item Run each component's formatting and lint checks before merging.
+        Use \texttt{camelCase} for variables and functions and
+        \texttt{PascalCase} for types and React components. Name routes,
+        database columns and tests for the behavior they represent.
+  \item Keep request and response handling in controllers, business rules in
+        services, and data access in repositories. Route the web client's
+        data and authentication requests through the API boundary specified
+        in ADR-001 and ADR-003.
+  \item Validate input on the server, parameterize SQL queries, and return a
+        consistent error format that keeps stack traces and private contact
+        details internal. Check identity, account status and permissions on
+        protected requests, especially when the Claim workflow reveals
+        contact details.
+  \item Keep secrets in environment variables and commit sample configuration
+        with placeholders. Use unit tests for business rules and integration
+        tests for the API and database boundary. Name tests for the behavior
+        they verify and reference PA4 test IDs where relevant.
 \end{itemize}
 
-\textbf{Code Review.} Mỗi thay đổi nên nằm trong một pull request
-có phạm vi hẹp, liên kết yêu cầu hoặc use case liên quan, tóm tắt thay đổi,
-trình bày cách kiểm thử và kèm ảnh chụp nếu giao diện thay đổi. Ít nhất một
-thành viên khác tác giả rà soát trước khi hợp nhất. Người rà soát đối chiếu
-với yêu cầu, xem mức bao phủ kiểm thử, ranh giới các lớp, xử lý lỗi và luồng
-dữ liệu nhạy cảm. CI phải build và chạy unit test; không hợp nhất khi kiểm tra
-thất bại hoặc còn ý kiến rà soát chưa giải quyết. Nếu quyền quản trị
-repository cho phép, nhóm nên bật yêu cầu review và status check cho nhánh
-chính trên GitHub.
+\textbf{Code review process.} Keep each pull request focused, link the relevant
+requirement or use case, summarize the changes, describe how they were
+tested, and include screenshots for UI changes. Reviewers check requirement
+coverage, tests, layer boundaries, error handling and the flow of sensitive
+data. Two checks specific to this application are whether a response exposes
+private contact details to an unauthorized user and whether a banned account
+loses access with an existing session. Backend and frontend CI run builds,
+lint and their respective test suites. The active default-branch ruleset
+requires one approval and resolution of review conversations before merging.
+\href{https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html}{OWASP Secure Code Review},
+\href{https://github.com/YongQi241/LOSTANDFOUND/rules/24884066}{default-branch ruleset}.
 
-Danh mục rà soát dựa trên hướng dẫn OWASP về kiểm tra đầu vào, xác thực, phân
-quyền, dữ liệu nhạy cảm và xử lý lỗi. Với hệ thống này, hai câu hỏi quan trọng
-là: ``Người không có quyền có thể lấy thông tin liên hệ từ response này
-không?'' và ``Tài khoản bị khóa có mất quyền truy cập ngay, kể cả khi token
-cũ còn hiệu lực không?''
+\textbf{Review activity.} Between the PA5 report setup and 21 December 2026,
+the team merged 15 PA5 pull requests. The Team Lead approved 13 of those
+pull requests before merge. Other team members authored all 13. The
+user-guide review history also records two dismissed approvals and four
+comment-only Copilot reviews.
+\href{https://github.com/YongQi241/LOSTANDFOUND/commits/075911d2987f8212ebabbaeb3a5a51265e087c9c}{merge history},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/89}{user-guide review}.
 
-\textbf{Evidence for final report.} Ghi số pull request triển khai đã
-hợp nhất, số pull request được thành viên khác rà soát và liên kết tới một
-hoặc hai cuộc trao đổi review thực tế dẫn đến sửa mã. Với mỗi ví dụ, nêu vấn
-đề ban đầu, nhận xét của người rà soát, commit sửa đổi và cách xác minh.
-Hiện chưa báo cáo các số liệu hay ví dụ này vì thư mục \texttt{src/} chưa có
-mã triển khai ứng dụng; ghi nhận review đã hoàn tất lúc này sẽ không có căn cứ.
+All eight PA5 pull requests that changed application or database code received
+a teammate's approval before merge.
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/90}{PR 90},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/92}{PR 92},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/93}{PR 93},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/94}{PR 94},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/97}{PR 97},
+\href{https://github.com/YongQi241/LOSTANDFOUND/pull/101}{PR 101}.
 
-\noindent\textit{Tài liệu tham khảo:}
-\href{https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html}{OWASP Secure Code Review Cheat Sheet};
-\href{https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches}{GitHub: bảo vệ nhánh và yêu cầu review}.
+\textbf{Feedback that led to code changes.} The Tester recorded the
+following findings in GitHub issue discussions.
+\begin{itemize}
+  \item \textbf{Editing a post.} The Tester found that the edit form showed
+        a blank contact field even when the owner had saved contact details.
+        PR 92 restored the saved fields in the owner edit form. The browser
+        regression test checked that contact details and private identifying
+        information appeared when the owner reopened the edited post.
+        \href{https://github.com/YongQi241/LOSTANDFOUND/issues/80#issuecomment-7676828529}{Tester feedback},
+        \href{https://github.com/YongQi241/LOSTANDFOUND/commit/36b1851b63dbbb1c150ee6407b8a97f3804e2b74}{fix and regression test}.
+  \item \textbf{Student account moderation.} The Tester found that Admins
+        could ban a student only from the moderation queue. The Team Lead
+        confirmed the need for direct student management. PR 97 added
+        student search and direct bans. A local Chromium test exercised
+        search and ban and verified that the other party received a notice
+        when a pending Claim was cancelled.
+        \href{https://github.com/YongQi241/LOSTANDFOUND/issues/80#issuecomment-7703440508}{Tester feedback},
+        \href{https://github.com/YongQi241/LOSTANDFOUND/issues/91#issuecomment-7706473289}{scope decision},
+        \href{https://github.com/YongQi241/LOSTANDFOUND/commit/b64402784c3b3572594c07abd27b391022dd6271}{fix and regression test},
+        \href{https://github.com/YongQi241/LOSTANDFOUND/pull/97}{test results}.
+\end{itemize}
 
 \subsection{Static Analysis}
 
