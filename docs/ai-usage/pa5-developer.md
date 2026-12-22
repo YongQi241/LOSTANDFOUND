@@ -4,7 +4,7 @@
 
 OpenAI Codex · Cập nhật ngày 22/12/2026
 
-Các lần sử dụng AI dưới đây phục vụ [mục 7 của báo cáo PA5](../../pa/PA5/src_latex/sections/07-ai-usage-log.tex) theo [phân công #82](https://github.com/YongQi241/LOSTANDFOUND/issues/82). Codex hỗ trợ phân tích yêu cầu, viết mã, chạy kiểm thử và soạn tài liệu.
+Các lần sử dụng AI dưới đây phục vụ [mục 6 của báo cáo PA5](../../pa/PA5/src_latex/sections/06-ai-usage-log.tex) theo [phân công #82](https://github.com/YongQi241/LOSTANDFOUND/issues/82). Codex hỗ trợ phân tích yêu cầu, viết mã, chạy kiểm thử và soạn tài liệu.
 
 | # | Thành viên | Công cụ | Công việc và mục đích | Cách kiểm chứng và điều chỉnh |
 | --- | --- | --- | --- | --- |

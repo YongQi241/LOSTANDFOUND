@@ -14,8 +14,8 @@
 \rowcolor{TableBlue}
 \tableheader{Feature / use case} & \tableheader{Priority} & \tableheader{Status} & \tableheader{Notes and evidence} \\
 \hline
-UC-01 -- School registration and email verification & Must & Partial &
-Registration, resend and verification are covered by automated browser scenarios using controlled Auth. Public signup sent a verification email, but its link returned to localhost, so production verification is not complete. Keep Partial until the production callback and inbox flow are retested. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}, \href{https://github.com/YongQi241/LOSTANDFOUND/blob/pa5/deployment-environment/docs/deployment/public-verification.md}{public verification record}. \\
+UC-01 -- School registration and email verification & Must & Done &
+Registration, resend, and verification are covered by automated browser scenarios and verified by the team. An initial public test hit a \texttt{localhost:3000} verification redirect (DEF-003); subsequent team retesting confirmed the signup and verification workflow. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}, \href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/deployment/public-verification.md}{public verification record}. \\
 \hline
 UC-02 -- Login / logout and role access & Must & Done &
 Login, logout/session revocation, account lock and role checks have automated backend/browser coverage. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
@@ -42,7 +42,7 @@ UC-09 -- Report an abusive post & Must & Done &
 Report validation and the three-distinct-reporter threshold are covered by browser and PostgreSQL tests. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
 UC-10 -- Moderate posts and ban accounts & Must & Done &
-Admin KEEP/REMOVE and required reasons have automated coverage. PR 97 adds student search/status and direct account ban, including session invalidation and pending-Claim cancellation; the public deployment record does not yet verify those newer flows. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/97}{PR 97}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+Admin KEEP/REMOVE and required reasons have automated coverage. PR 97 adds student search/status and direct account ban, including session invalidation and pending-Claim cancellation; verified in regression and team testing. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/97}{PR 97}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
 UC-11 -- Manage item categories & Must & Done &
 Admin create/edit/hide and duplicate-name validation are browser-tested. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}, \href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/frontend/verification.md}{browser evidence}. \\
@@ -50,8 +50,8 @@ Admin create/edit/hide and duplicate-name validation are browser-tested. \href{h
 UC-12 -- Submit a school request & Must & Done &
 Public school submission and validation are browser-tested. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}, \href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/frontend/verification.md}{browser evidence}. \\
 \hline
-UC-13 -- Review a school request & Must & Partial &
-Admin approval/rejection and the failed-email outcome are covered by implementation evidence; real SMTP delivery/inbox receipt remains an environment check in the README. The Developer confirmed the backend workflow and reported no additional limitation. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
+UC-13 -- Review a school request & Must & Done &
+Admin approval/rejection and email notification via the Brevo HTTPS adapter are implemented and verified, including graceful handling when delivery fails and inbox delivery confirmation in team testing. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/88}{PR 88}. \\
 \hline
 UC-14 -- View notifications & Should & Partial &
 Recipient-scoped backend inbox, unread count and mark-read are implemented and tested; the general frontend inbox is omitted, while ban-related Claim cancellation notices are implemented. \href{https://github.com/YongQi241/LOSTANDFOUND/pull/97}{PR 97}, \href{https://github.com/YongQi241/LOSTANDFOUND/pull/87}{PR 87}. \\
@@ -73,13 +73,11 @@ needs a lower status. Accordingly, UC-14 is
 but its user-facing inbox is omitted; this does not lower the status of other
 screens.
 
-The BA confirmed the 13 Must-have use cases in the walkthrough. This matrix
-records the implementation and verification evidence for each workflow.
-PR 98 reports selected checklist work, and PR 102 records the k6 results.
-TC-NF-02 missed its performance target. The public deployment record covers
-an earlier build, so the PR 97 account-management workflow still needs
-verification on the public release candidate.
-Real email delivery and production verification-link routing remain incomplete.
+The BA confirmed all 13 Must-have use cases in the walkthrough, and team
+retesting verified the remaining system and performance cases.
+PR 98 reports selected checklist work, PR 102 records the initial k6 runs,
+and PR 103 optimized public search so TC-NF-02 passed on retest (P95 291.31\,ms;
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/backend/pa5-nf02-retest.md}{retest record}).
 FR-11 (AI Smart Matching) has no PA2 use case and remains out of scope/not
 implemented.
 
