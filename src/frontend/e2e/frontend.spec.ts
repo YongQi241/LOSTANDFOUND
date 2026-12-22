@@ -122,6 +122,50 @@ test('guest protected navigation returns to requested screen after real API logi
   await page.reload(); await expect(page.getByRole('heading', { name: 'Đăng bài', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Đăng xuất', exact: true }).click(); await expect(page.getByRole('link', { name: 'Đăng nhập', exact: true })).toBeVisible();
 });
+test('logout shows progress immediately and submits once on desktop and mobile', async ({ page }) => {
+  await login(page, 'owner', '/my-posts');
+  const pending = Promise.withResolvers<void>();
+  let calls = 0;
+  await page.route('**/api/auth/logout', async route => {
+    calls++;
+    await pending.promise;
+    await route.continue();
+  });
+  try {
+    await page.getByRole('button', { name: 'Đăng xuất', exact: true }).click();
+    const busy = page.getByRole('button', { name: 'Đang đăng xuất' });
+    await expect(busy).toBeDisabled();
+    await expect(busy).toHaveAttribute('aria-busy', 'true');
+    await expect(busy.locator('.spin')).toBeVisible();
+    await expect(page.locator('.account-name')).toHaveText('Đang đăng xuất…');
+    await page.setViewportSize({ width: 640, height: 800 });
+    const label = page.locator('.account-name');
+    await expect(label).toBeVisible();
+    expect(await label.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await noOverflow(page);
+    await page.setViewportSize({ width: 360, height: 800 });
+    await expect(page.locator('.mobile-account-name')).toBeVisible();
+    await expect(page.locator('.mobile-account-name')).toHaveText('Đang đăng xuất…');
+    await noOverflow(page);
+    await busy.evaluate(button => (button as HTMLButtonElement).click());
+  } finally { pending.resolve(); }
+  await expect(page.getByRole('link', { name: 'Đăng nhập', exact: true })).toBeVisible();
+  await expect(page).toHaveURL('/');
+  expect(calls).toBe(1);
+  expect(await page.evaluate(() => sessionStorage.getItem('us-recovery.session'))).toBeNull();
+});
+test('logout with a dropped connection clears the local session and explains the failure', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await login(page, 'owner', '/my-posts');
+  await page.route('**/api/auth/logout', route => route.abort('connectionreset'));
+  await page.getByRole('button', { name: 'Đăng xuất', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('Đã đăng xuất trên trình duyệt này');
+  await expect(page.getByRole('link', { name: 'Đăng nhập', exact: true })).toBeVisible();
+  await expect(page).toHaveURL('/');
+  expect(await page.evaluate(() => sessionStorage.getItem('us-recovery.session'))).toBeNull();
+  expect(errors).toEqual([]);
+});
 test('client-side login validation focuses invalid field; credential error is meaningful', async ({ page }) => {
   await page.goto('/login'); await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
   await expect(page.getByLabel('Thư điện tử của trường', { exact: true })).toBeFocused();
@@ -139,7 +183,55 @@ test('registration, resend and verification screens use API and describe next st
   await expect(page.getByRole('heading', { name: 'Kiểm tra hộp thư của bạn' })).toBeVisible();
   await page.getByRole('button', { name: 'Gửi lại thư xác minh' }).click(); await expect(page.getByRole('status')).toContainText('thư xác minh đã được gửi');
   await page.goto('/auth/confirm?token_hash=expired'); await expect(page.getByRole('heading', { name: 'Liên kết chưa hợp lệ' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Gửi lại thư xác minh' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Thử xác minh lại' })).toHaveCount(0);
   await page.goto('/auth/confirm?token_hash=valid-fixture-hash'); await expect(page.getByRole('heading', { name: 'Xác minh thành công' })).toBeVisible();
+});
+test('verification retries the same link after connection loss or a server error without sending another email', async ({ page }) => {
+  const attempts: string[] = [];
+  let resends = 0;
+  const pending = Promise.withResolvers<void>();
+  page.on('request', req => { if (new URL(req.url()).pathname === '/api/auth/resend') resends++; });
+  await page.route('**/api/auth/confirm', async route => {
+    attempts.push(route.request().postDataJSON().token_hash);
+    if (attempts.length === 1) return route.abort('connectionreset');
+    if (attempts.length === 2) return route.fulfill({ status: 503, json: { error: { code: 'UNAVAILABLE' } } });
+    await pending.promise;
+    await route.continue();
+  });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/auth/confirm?token_hash=valid-fixture-hash');
+  const retry = page.getByRole('button', { name: 'Thử xác minh lại' });
+  try {
+    await expect(page.getByRole('heading', { name: 'Không kết nối được máy chủ' })).toBeVisible();
+    await expect(page.getByText('Liên kết chưa hợp lệ')).toHaveCount(0);
+    await expect(page.locator('#resend-email')).toHaveCount(0);
+    await noOverflow(page);
+    await accessible(page);
+    await retry.click();
+    await expect(page.getByRole('heading', { name: 'Chưa thể xác minh email' })).toBeVisible();
+    await retry.click();
+    await expect(page.getByRole('status')).toContainText('Đang xác minh');
+    await expect(retry).toHaveCount(0);
+  } finally { pending.resolve(); }
+  await expect(page.getByRole('heading', { name: 'Xác minh thành công' })).toBeVisible();
+  expect(attempts).toEqual(Array(3).fill('valid-fixture-hash'));
+  expect(resends).toBe(0);
+});
+test('resend from login carries the unverified address and removes stale success on failure', async ({ page }) => {
+  await page.goto('/login');
+  await page.locator('#email').fill('unverified@student.hcmus.edu.vn');
+  await page.locator('#password').fill('FixturePass123!');
+  await page.getByRole('button', { name: 'Đăng nhập' }).click();
+  await page.getByRole('link', { name: 'Gửi lại thư xác minh' }).click();
+  await expect(page.locator('#resend-email')).toHaveValue('unverified@student.hcmus.edu.vn');
+  const resend = page.getByRole('button', { name: 'Gửi lại thư xác minh' });
+  await resend.click();
+  await expect(page.getByRole('status')).toContainText('thư xác minh đã được gửi');
+  await page.route('**/api/auth/resend', route => route.abort('connectionreset'));
+  await resend.click();
+  await expect(page.getByRole('alert')).toContainText('Không kết nối được máy chủ');
+  await expect(page.getByText(/thư xác minh đã được gửi/)).toHaveCount(0);
 });
 test('LOST zero-image publication, validation and management are integrated', async ({ page }) => {
   await login(page, 'owner', '/posts/new'); await page.getByRole('button', { name: 'Đăng bài', exact: true }).click();

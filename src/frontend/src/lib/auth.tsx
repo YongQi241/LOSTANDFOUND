@@ -29,8 +29,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     catch (error) { if (getSession()) saveSession(null); throw error; }
   }
   async function logout() {
-    try { await api('/auth/logout', { method: 'POST' }); }
-    finally { saveSession(null); client.clear(); }
+    let warning = '';
+    try {
+      await api('/auth/logout', { method: 'POST' });
+    } catch {
+      warning = 'Đã đăng xuất trên trình duyệt này. Chưa thể xác nhận máy chủ đã kết thúc phiên.';
+    } finally {
+      saveSession(null, warning);
+      client.clear();
+    }
   }
   return <AuthContext.Provider value={{ actor: session ? profile.data || null : null, loading: Boolean(session) && profile.isPending, error: session ? profile.error : null, retry: () => profile.refetch(), login, logout }}>{children}</AuthContext.Provider>;
 }
