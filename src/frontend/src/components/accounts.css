@@ -1,5 +1,8 @@
 .account-name { max-width: clamp(100px, 12vw, 200px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
 .mobile-account-name { display: none; }
+.account-name.signing-out { max-width: none; flex-shrink: 0; }
+.logout:disabled { opacity: 1; cursor: progress; color: var(--brand); background: #e9f5f5; }
+.verification-card h1, .verification-card .muted { text-wrap: balance; }
 .student-search { margin-bottom: 24px; }
 .student-search label { display: block; margin-bottom: 8px; font-weight: 600; }
 .student-search > div, .student-state, .cancellation-notice { display: flex; gap: 12px; align-items: center; }

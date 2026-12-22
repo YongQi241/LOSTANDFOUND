@@ -1,6 +1,6 @@
 import { Suspense, useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { LogOut, Menu, Plus, Tag, X } from 'lucide-react';
+import { LoaderCircle, LogOut, Menu, Plus, Tag, X } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { StatePanel } from './ui';
 import { CancellationNotice } from './CancellationNotice';
@@ -11,8 +11,18 @@ export function Layout() {
   const { actor, logout } = useAuth(); const navigate = useNavigate(); const location = useLocation();
   const warning = useSyncExternalStore(subscribeSession, getAccountWarning);
   const [menu, setMenu] = useState(false); const main = useRef<HTMLElement>(null);
+  const [signingOut, setSigningOut] = useState(false);
+  const accountLabel = signingOut ? 'Đang đăng xuất…' : actor?.full_name;
   useEffect(() => { main.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); }, [location.pathname]);
   const close = () => setMenu(false);
+  async function handleLogout() {
+    close();
+    setSigningOut(true);
+    try {
+      await logout();
+      navigate('/', { replace: true });
+    } finally { setSigningOut(false); }
+  }
   return <><a className="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
     <header className="site-header"><div className="header-inner">
       <Link to="/" className="brand" onClick={close} aria-label="US-Recovery, trang chủ"><span className="brand-mark"><Tag size={24} strokeWidth={2.5} aria-hidden="true" /></span><span>US-Recovery</span></Link>
@@ -24,10 +34,13 @@ export function Layout() {
       </nav>
       <div className="header-actions">{actor ? <><Link className="button primary compact" to="/posts/new" onClick={close}><Plus size={18} aria-hidden="true" />Đăng bài</Link>
         <span className="avatar" aria-hidden="true">{actor.full_name.trim().charAt(0).toUpperCase()}</span>
-        <span className="account-name" title={actor.full_name}>{actor.full_name}</span>
-        <button className="icon-button logout" aria-label="Đăng xuất" onClick={() => { close(); void logout().finally(() => navigate('/')); }}><LogOut size={20} /></button></> : <Link className="button secondary compact" to="/login" onClick={close}>Đăng nhập</Link>}</div>
+        <span className={signingOut ? 'account-name signing-out' : 'account-name'} title={accountLabel} aria-live="polite">{accountLabel}</span>
+        <button className="icon-button logout" type="button" disabled={signingOut} aria-busy={signingOut}
+          aria-label={signingOut ? 'Đang đăng xuất' : 'Đăng xuất'} onClick={handleLogout}>
+          {signingOut ? <LoaderCircle className="spin" size={20} aria-hidden="true" /> : <LogOut size={20} aria-hidden="true" />}
+        </button></> : <Link className="button secondary compact" to="/login" onClick={close}>Đăng nhập</Link>}</div>
     </div>
-      {actor && <div className="mobile-account-name">{actor.full_name}</div>}
+      {actor && <div className="mobile-account-name" aria-live="polite">{accountLabel}</div>}
     </header>
     {warning && <div className="container notice error" role="alert">{warning}</div>}
     {actor?.notifications_enabled && <CancellationNotice key={actor.user_id} userId={actor.user_id} />}
