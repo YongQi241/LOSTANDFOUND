@@ -86,6 +86,9 @@ export class Repository {
       input.campus_id, input.category_id, input.verification_question, input.reward_amount]);
     await this.writeContact(actor, id, input);
   }
+  async updatePostTitle(id, title) {
+    return this.one(`UPDATE app.posts SET title=$2 WHERE post_id=$1 RETURNING ${postFields.join(',')}`, [id, title]);
+  }
   async updatePost(id, actor, input) {
     await this.rows(`UPDATE app.posts SET title=$2,description=$3,location_detail=$4,incident_at=$5,
       campus_id=$6,category_id=$7,verification_question=$8,reward_amount=$9 WHERE post_id=$1`,
@@ -129,6 +132,12 @@ export class Repository {
   async reports(post) { return this.rows('SELECT report_id,reason,detail_message,status,reported_at FROM app.reports WHERE post_id=$1 ORDER BY reported_at', [post]); }
   async review(actor, post, input) { await this.rows('SELECT app.review_post($1,$2,$3,$4)', [actor, post, input.action, input.reason]); }
   async ban(actor, target, reason) { await this.rows('SELECT app.ban_user($1,$2,$3)', [actor, target, reason]); }
+  async students(actor, { q, limit, page }) {
+    return this.rows('SELECT * FROM app.admin_students($1,$2,$3,$4)', [actor, q, limit, (page - 1) * limit]);
+  }
+  async adminPostOwner(actor, postId) {
+    return this.one('SELECT * FROM app.admin_post_owner($1,$2)', [actor, postId]);
+  }
   async categories(all = false) {
     return this.rows(`SELECT c.category_id,c.name,c.is_active,count(p.post_id)::int AS post_count FROM app.categories c
       LEFT JOIN app.public_posts p USING(category_id) ${all ? '' : 'WHERE c.is_active'} GROUP BY c.category_id ORDER BY c.name`);
@@ -170,6 +179,13 @@ export class Repository {
   async taskResult(id, lease, success) { await this.rows(`UPDATE app.integration_tasks SET status=$3,attempt_count=attempt_count+1,
     last_error_code=$4,next_attempt_at=clock_timestamp()+interval '1 minute',lease_until=NULL,lease_token=NULL
     WHERE task_id=$1 AND lease_token=$2`, [id, lease, success ? 'DONE' : 'FAILED', success ? null : 'PROVIDER_UNAVAILABLE']); }
+  async cancellationNotices(actor) {
+    return this.rows(`SELECT n.notification_id,n.post_id,n.claim_id,c.decision_reason
+      FROM app.notifications n JOIN app.claims c ON c.claim_id=n.claim_id
+      WHERE n.recipient_id=$1 AND n.read_at IS NULL AND n.message_code='CLAIM_CANCELLED'
+        AND c.decision_reason IN ('OWNER_BANNED','CLAIMANT_BANNED')
+      ORDER BY n.created_at DESC,n.notification_id DESC LIMIT 20`, [actor]);
+  }
   async notifications(actor, page) { return this.rows(`SELECT notification_id,post_id,claim_id,event_type,message_code,read_at,created_at
     FROM app.notifications WHERE recipient_id=$1 ORDER BY created_at DESC,notification_id DESC LIMIT $2 OFFSET $3`, [actor, page.limit, (page.page - 1) * page.limit]); }
   async readNotification(actor, id) { return this.one('UPDATE app.notifications SET read_at=coalesce(read_at,clock_timestamp()) WHERE recipient_id=$1 AND notification_id=$2 RETURNING notification_id,read_at', [actor, id]); }

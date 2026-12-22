@@ -6,11 +6,13 @@ The frontend calls this API; it does not access PostgreSQL or Supabase Auth
 directly. [API contract and fixtures](docs/backend/api.md) ·
 [Implementation baseline](docs/backend/baseline.md) ·
 [Design decisions and limits](docs/backend/decisions.md).
+[Installation and user guide](docs/user-guide.md) (local setup and recorded PA5 public-preview evidence; no formal release is claimed).
 
 ## Frontend
 
-The existing PA3 screens are implemented in `src/frontend/`. Notifications UI
-is omitted for this task as requested. [Setup and architecture](docs/frontend/README.md) ·
+The PA3 screens are implemented in `src/frontend/`. An in-app notice informs
+the other party when an account ban cancels a pending claim (#91).
+[Setup and architecture](docs/frontend/README.md) ·
 [Issue #77 checklist](docs/frontend/checklist.md) ·
 [Design comparison](docs/frontend/design-conformance.md) ·
 [Browser evidence](docs/frontend/verification.md).
@@ -50,6 +52,10 @@ execution policy blocks `npm.ps1`.
 7. Complete the Supabase Auth dashboard settings below, then `npm run build`
    and `npm start` (or `npm run dev`). Default address: `http://localhost:3000`.
 8. `npm run verify:live` checks restricted runtime connections and catalogue reads.
+
+For existing deployments, run `npm run db:migrate` with the migration connection
+to apply `007-admin-student-management.sql` before deploying the API and then
+the frontend. Keep `ENABLE_NOTIFICATIONS=true` for cancellation notices.
 
 Migrations use the admin connection only. The running API uses three independent,
 restricted pools and refuses elevated/private-contact-readable identities at startup.

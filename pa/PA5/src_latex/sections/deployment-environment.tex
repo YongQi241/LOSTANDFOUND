@@ -28,9 +28,12 @@ check matched the five migration checksums, confirmed two private buckets and
 verified the three restricted runtime identities. The live image URL used that
 Supabase project. See the \href{https://github.com/YongQi241/LOSTANDFOUND/blob/pa5/deployment-environment/docs/deployment/public-verification.md}{public verification record}.
 
-\textbf{Teaching-staff access and remaining checks.} The public site supports
-guest browsing. Separate Student and Admin credentials for staff require private
-handoff. The deployment tests used the Developer's verified Student account.
-Public Claim and Admin checks await the relevant accounts. Email reached the
-test inbox, but the first link redirected to localhost. A fresh email check after
-the SMTP and redirect changes was deferred. School-decision email remains pending.
+\textbf{Account access and remaining checks.} The public site supports guest
+browsing. Student and Admin test accounts were used for recorded public Claim
+and Admin checks; credentials for teaching staff still require private handoff.
+The recorded run verified Claim acceptance/contact authorization, Admin role
+access, category visibility and a school-request rejection. It did not verify
+moderation KEEP/REMOVE on a reported post or the student-search page added later
+in PR 97. The signup email arrived, but its link redirected to localhost. A new
+verification-link test after correcting the provider URL/template remains
+pending; school-decision email delivery to a real inbox also remains pending.

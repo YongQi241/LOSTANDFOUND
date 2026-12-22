@@ -55,6 +55,16 @@ describe('Post and Claim orchestration', () => {
     const f = context({ actor: async () => ({ ...actor, status: 'BANNED' }) });
     await expect(f.posts.create(actor, lostInput())).rejects.toMatchObject({ status: 403 }); expect(f.media.cleanup).toHaveBeenCalled();
   });
+  test('title correction locks the actor and post without touching images or contacts', async () => {
+    const f = context({ updatePostTitle: jest.fn().mockResolvedValue({ ...post, title: 'New' }) });
+    await expect(f.posts.updateTitle(actor, ids.post, { title: ' New ' })).resolves.toMatchObject({ title: 'New' });
+    expect(f.r.actor).toHaveBeenCalledWith(ids.user, true);
+    expect(f.r.post).toHaveBeenCalledWith(ids.post, true);
+    expect(f.r.updatePostTitle).toHaveBeenCalledWith(ids.post, 'New');
+    expect(f.media.upload).not.toHaveBeenCalled();
+    expect(f.r.writeContact).not.toHaveBeenCalled();
+    expect(f.r.replaceImages).not.toHaveBeenCalled();
+  });
   test('update records old image cleanup atomically', async () => {
     const f = context({ images: async () => [{ object_key: 'old-image' }] });
     await f.posts.update(actor, ids.post, lostInput()); expect(f.r.cleanupTask).toHaveBeenCalledWith('post-images', 'old-image');
@@ -77,6 +87,13 @@ describe('Post and Claim orchestration', () => {
   test('claim list denies unrelated student', async () => { const f = context(); await expect(f.claims.list({ ...actor, user_id: ids.other }, ids.post)).rejects.toMatchObject({ status: 403 }); });
   test('my claims scoped', async () => { const f = context(); await f.claims.mine(actor, {}); expect(f.r.myClaims).toHaveBeenCalledWith(ids.user, { page: 1, limit: 20 }); });
   test('claim decision delegates authenticated UUID', async () => { const f = context(); await f.claims.decide(actor, ids.claim, { action: 'ACCEPT' }); expect(f.r.decideClaim).toHaveBeenCalledWith(ids.user, ids.claim, { action: 'ACCEPT' }); });
+  test('only the accept endpoint can omit the action', async () => {
+    const f = context();
+    await expect(f.claims.decide(actor, ids.claim, {})).rejects.toThrow();
+    await f.claims.accept(actor, ids.claim, {});
+    expect(f.r.decideClaim).toHaveBeenCalledTimes(1);
+    expect(f.r.decideClaim).toHaveBeenCalledWith(ids.user, ids.claim, { action: 'ACCEPT' });
+  });
   test.each([ids.user, ids.other])('evidence authorized for party %s', async user => { const f = context(); await f.claims.evidence({ ...actor, user_id: user }, ids.claim); expect(f.media.signedUrl).toHaveBeenCalledWith('claim-evidence', 'private-proof'); });
   test('evidence denies unrelated actor', async () => { const f = context(); await expect(f.claims.evidence({ ...actor, user_id: ids.session }, ids.claim)).rejects.toMatchObject({ status: 403 }); });
   test('missing evidence returns 404', async () => { const f = context({ claim: async () => ({ ...record, proof_object_key: null }) }); await expect(f.claims.evidence(actor, ids.claim)).rejects.toMatchObject({ status: 404 }); });
@@ -90,9 +107,13 @@ describe('Admin, catalogue and retries', () => {
   test('report actor and reason passed to repository', async () => { const f = context(); await new ModerationService(f.db).report(actor, ids.post, { reason: 'SPAM' }); expect(f.r.report).toHaveBeenCalledWith(ids.user, ids.post, { reason: 'SPAM' }); });
   test('queue rejects student', async () => { const f = context(); await expect(new ModerationService(f.db).queue(actor, {})).rejects.toMatchObject({ status: 403 }); });
   test('admin queue and case projection', async () => {
-    const f = context({ actor: async () => admin, post: async () => ({ ...post, status: 'REPORTED', contact_value: 'secret' }) });
+    const f = context({ actor: async () => admin, post: async () => ({ ...post, status: 'REPORTED', contact_value: 'secret' }),
+      adminPostOwner: async () => ({ user_id: ids.other, university_email: 'owner@example.test' }) });
     const m = new ModerationService(f.db); await m.queue(admin, {});
     expect(await m.read(admin, ids.post)).not.toHaveProperty('contact_value');
+    expect(await m.owner(admin, ids.post)).toMatchObject({ user_id: ids.other });
+    await m.students(admin, { q: '  Owner  ' });
+    expect(f.r.students).toHaveBeenCalledWith(ids.user, { q: 'Owner', page: 1, limit: 20 });
   });
   test('nonreported case is a conflict', async () => { const f = context({ actor: async () => admin }); await expect(new ModerationService(f.db).read(admin, ids.post)).rejects.toMatchObject({ status: 409 }); });
   test('review returns committed decision', async () => { const f = context({ actor: async () => admin }); await expect(new ModerationService(f.db).review(admin, ids.post, { action: 'KEEP' })).resolves.toEqual({ reviewed: true }); });

@@ -8,6 +8,14 @@ function fixture(user = actor) {
     unreadNotifications: jest.fn().mockResolvedValue({ unread_count: 3 }) });
   return { ...f, service: new NotificationService(f.db) };
 }
+test('ban-related cancellations use the signed-in recipient only', async () => {
+  const f = fixture();
+  const notices = [{ claim_id: ids.claim, decision_reason: 'OWNER_BANNED' }];
+  f.r.cancellationNotices.mockResolvedValue(notices);
+  await expect(f.service.cancellations(actor)).resolves.toEqual(notices);
+  expect(f.r.cancellationNotices).toHaveBeenCalledWith(ids.user);
+  expect(f.db.transaction).toHaveBeenCalledWith('api', expect.any(Function), { readOnly: true });
+});
 test('unread count is scoped to authenticated recipient in a read-only snapshot', async () => {
   const f = fixture();
   await expect(f.service.unreadCount(actor)).resolves.toEqual({ unread_count: 3 });
@@ -16,9 +24,10 @@ test('unread count is scoped to authenticated recipient in a read-only snapshot'
 });
 test.each([null, { ...actor, is_verified: false }, { ...actor, status: 'BANNED' }])('ineligible recipient cannot list/count/read notifications', async current => {
   const f = fixture(current);
-  for (const action of [() => f.service.list(actor, {}), () => f.service.unreadCount(actor), () => f.service.read(actor, ids.post)]) {
+  for (const action of [() => f.service.cancellations(actor), () => f.service.list(actor, {}), () => f.service.unreadCount(actor), () => f.service.read(actor, ids.post)]) {
     await expect(action()).rejects.toMatchObject({ status: 403 });
   }
+  expect(f.r.cancellationNotices).not.toHaveBeenCalled();
   expect(f.r.notifications).not.toHaveBeenCalled();
   expect(f.r.unreadNotifications).not.toHaveBeenCalled();
   expect(f.r.readNotification).not.toHaveBeenCalled();

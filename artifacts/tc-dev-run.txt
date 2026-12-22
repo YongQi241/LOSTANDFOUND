@@ -1,0 +1,78 @@
+PA5 · DEV-20261218-03 · Backend and TC-DEV · exit 0
+Commit 6b6649f8c3defd47db23cb3ee02ab7f651fd0417
+
+> lostandfound-backend@0.1.0 build
+> node scripts/build.js
+
+Backend build passed: dist/server.js
+
+> lostandfound-backend@0.1.0 lint:report
+> eslint src/backend scripts tests --max-warnings=0 --format json --output-file artifacts/eslint.json
+
+
+> lostandfound-backend@0.1.0 test:unit
+> npm test -- --selectProjects unit --coverage
+
+
+> lostandfound-backend@0.1.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --selectProjects unit --coverage
+
+Running one project: unit
+------------------|---------|----------|---------|---------|-------------------
+File              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+------------------|---------|----------|---------|---------|-------------------
+All files         |   98.96 |    99.26 |   97.84 |   98.96 |
+ auth.js          |     100 |      100 |      90 |     100 |
+ catalog.js       |     100 |      100 |     100 |     100 |
+ claims.js        |     100 |      100 |     100 |     100 |
+ contact.js       |     100 |      100 |     100 |     100 |
+ integrations.js  |     100 |      100 |     100 |     100 |
+ media.js         |     100 |    97.14 |     100 |     100 | 20
+ moderation.js    |     100 |      100 |     100 |     100 |
+ notifications.js |     100 |      100 |     100 |     100 |
+ posts.js         |   94.33 |    97.14 |   91.66 |   94.33 | 34-39
+ validation.js    |     100 |      100 |     100 |     100 |
+------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 6 passed, 6 total
+Tests:       171 passed, 171 total
+Snapshots:   0 total
+Time:        16.693 s
+Ran all test suites.
+
+TC-DEV · local PostgreSQL 19.0
+Test Suites: 1 passed, 1 total
+Tests:       18 passed, 18 total
+Snapshots:   0 total
+Time:        14.14 s
+Ran all test suites.
+
+> lostandfound-backend@0.1.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --selectProjects unit integration
+
+Running 2 projects:
+- integration
+- unit
+
+Test Suites: 9 passed, 9 total
+Tests:       218 passed, 218 total
+Snapshots:   0 total
+Time:        20.141 s
+Ran all test suites in 2 projects.
+waiting for server to shut down..... done
+server stopped
+
+DEV-20261218-02 · Chromium · same application source as DEV-20261218-03
+Playwright · exit 0
+Running 8 tests using 1 worker
+
+  ok 1 [chromium] › src\frontend\e2e\frontend.spec.ts:133:1 › registration, resend and verification screens use API and describe next steps (4.2s)
+  ok 2 [chromium] › src\frontend\e2e\frontend.spec.ts:144:1 › LOST zero-image publication, validation and management are integrated (2.9s)
+  ok 3 [chromium] › src\frontend\e2e\frontend.spec.ts:161:1 › FOUND requires an image and question, accepts real PNG multipart (2.3s)
+  ok 4 [chromium] › src\frontend\e2e\frontend.spec.ts:198:1 › moderation KEEP restores the public post (2.1s)
+  ok 5 [chromium] › src\frontend\e2e\frontend.spec.ts:315:1 › owner accepts Claim and sees protected contact after confirmation (2.4s)
+  ok 6 [chromium] › src\frontend\e2e\frontend.spec.ts:349:1 › owner rejects Claim with optional reason and post remains open (2.0s)
+  ok 7 [chromium] › src\frontend\e2e\frontend.spec.ts:355:1 › student cannot enter admin and contact never appears before acceptance (1.9s)
+  ok 8 [chromium] › src\frontend\e2e\frontend.spec.ts:365:1 › admin reviews a real reported case, validates removal reason and removes post (2.0s)
+
+  8 passed (33.7s)

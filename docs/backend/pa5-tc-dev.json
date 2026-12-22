@@ -1,0 +1,253 @@
+{
+  "run": "DEV-20261218-03",
+  "commit": "6b6649f8c3defd47db23cb3ee02ab7f651fd0417",
+  "started": "2026-12-18T15:00:45.613Z",
+  "node": "v24.18.1",
+  "cases": {
+    "TC-DEV-01": {
+      "01": {"pass": true, "observations": ["Một miền hợp lệ, 9 hồ sơ ban đầu."]},
+      "02": {"pass": true, "observations": ["201, chờ xác minh, tăng Auth/hồ sơ/liên hệ 1/1/1"]},
+      "03": {"pass": true, "observations": ["422 VALIDATION_ERROR"]},
+      "07": {"pass": true, "observations": ["Bước 3 tăng 0/0/0", "Bước 4 tăng 0/0/0", "Bước 5 tăng 0/0/0", "Bước 6 tăng 0/0/0"]},
+      "04": {"pass": true, "observations": ["422 VALIDATION_ERROR"]},
+      "05": {"pass": true, "observations": ["422 SCHOOL_DOMAIN_NOT_APPROVED"]},
+      "06": {"pass": true, "observations": ["409 ALREADY_EXISTS"]}
+    },
+    "TC-DEV-02": {
+      "01": {"pass": true, "observations": ["4 địa chỉ mới khác nhau."]},
+      "02": {"pass": true, "observations": ["7 ký tự → 422 VALIDATION_ERROR"]},
+      "06": {"pass": true, "observations": ["Lượt 1 không tạo", "Lượt 2 có hồ sơ", "Lượt 3 có hồ sơ", "Lượt 4 không tạo", "Tăng 2/2/2"]},
+      "03": {"pass": true, "observations": ["8 ký tự → 201"]},
+      "04": {"pass": true, "observations": ["9 ký tự → 201"]},
+      "05": {"pass": true, "observations": ["Xác nhận khác → 422 VALIDATION_ERROR"]}
+    },
+    "TC-DEV-03": {
+      "10": {"pass": true, "observations": ["2/post_type = 1/1/1/1", "3/post_type = 1/1/1/1", "3/title = 1/1/1/1", "3/campus_id = 1/1/1/1", "3/category_id = 1/1/1/1", "3/incident_at = 1/1/1/1", "3/contact = 1/1/1/1", "4/title = 1/1/1/1", "5/title = 1/1/1/1", "6/campus_id = 1/1/1/1", "7/category_id = 1/1/1/1", "8/category_id = 1/1/1/1", "9/verification_question = 1/1/1/1"]},
+      "01": {"pass": true, "observations": ["201, bài/ảnh/liên hệ/tệp 1/1/1/1"]},
+      "02": {"pass": true, "observations": ["post_type → 422 VALIDATION_ERROR"]},
+      "03": {"pass": true, "observations": ["post_type → 422 VALIDATION_ERROR", "title → 422 VALIDATION_ERROR", "campus_id → 422 VALIDATION_ERROR", "category_id → 422 VALIDATION_ERROR", "incident_at → 422 VALIDATION_ERROR", "contact → 422 VALIDATION_ERROR"]},
+      "04": {"pass": true, "observations": ["title → 422 VALIDATION_ERROR"]},
+      "05": {"pass": true, "observations": ["title → 422 VALIDATION_ERROR"]},
+      "06": {"pass": true, "observations": ["campus_id → 422 RULE_VIOLATION"]},
+      "07": {"pass": true, "observations": ["category_id → 422 RULE_VIOLATION"]},
+      "08": {"pass": true, "observations": ["category_id → 422 RULE_VIOLATION"]},
+      "09": {"pass": true, "observations": ["verification_question → 422 FOUND_FIELDS"]}
+    },
+    "TC-DEV-04": {
+      "10": {"pass": true, "observations": ["Đã kiểm tra 7 phản hồi, tách dữ liệu cho ca kế tiếp."]},
+      "01": {"pass": true, "observations": ["Chủ đủ quyền, cơ sở và danh mục hoạt động, sự việc hôm qua."]},
+      "02": {"pass": true, "observations": ["201 · A b30b18fb-903b-4bb1-bfe3-d121ba728f4c"]},
+      "03": {"pass": true, "observations": ["422 IMAGE_COUNT"]},
+      "04": {"pass": true, "observations": ["A ACTIVE, đúng chủ và liên hệ, không ảnh."]},
+      "05": {"pass": true, "observations": ["Bài/ảnh/liên hệ/tệp 1/0/1/0"]},
+      "06": {"pass": true, "observations": ["Kết quả A/B 1/0"]},
+      "07": {"pass": true, "observations": ["Bài của tôi có 1 bài."]},
+      "08": {"pass": true, "observations": ["201 · B cf94f417-2958-4f92-a180-ab52dcc368ce"]},
+      "09": {"pass": true, "observations": ["B ACTIVE, 1 JPG, đúng chủ và liên hệ."]}
+    },
+    "TC-DEV-05": {
+      "10": {"pass": true, "observations": ["6 ảnh giữ nguyên", "5242881 byte giữ nguyên", "JPG giả giữ nguyên"]},
+      "01": {"pass": true, "observations": ["Ba JPEG giải mã giống nhau, chỉ khác số byte."]},
+      "02": {"pass": true, "observations": ["JPG → 201, lưu 1 ảnh"]},
+      "03": {"pass": true, "observations": ["PNG → 201, lưu 1 ảnh"]},
+      "04": {"pass": true, "observations": ["5 ảnh → 201, lưu 5 ảnh"]},
+      "05": {"pass": true, "observations": ["6 ảnh → 422 TOO_MANY_IMAGES, lưu 0 ảnh"]},
+      "06": {"pass": true, "observations": ["5242879 byte → 201, lưu 1 ảnh"]},
+      "07": {"pass": true, "observations": ["5242880 byte → 201, lưu 1 ảnh"]},
+      "08": {"pass": true, "observations": ["5242881 byte → 413 IMAGE_TOO_LARGE, lưu 0 ảnh"]},
+      "09": {"pass": true, "observations": ["JPG giả → 422 IMAGE_FORMAT, lưu 0 ảnh"]}
+    },
+    "TC-DEV-06": {
+      "01": {"pass": true, "observations": ["T = 2026-12-18T15:00:45.881Z"]},
+      "02": {"pass": true, "observations": ["PHONE → 201"]},
+      "03": {"pass": true, "observations": ["PHONE → 422 VALIDATION_ERROR"]},
+      "04": {"pass": true, "observations": ["EMAIL → 201"]},
+      "05": {"pass": true, "observations": ["EMAIL → 422 VALIDATION_ERROR"]},
+      "06": {"pass": true, "observations": ["T -1s → 201"]},
+      "07": {"pass": true, "observations": ["T 0s → 201"]},
+      "08": {"pass": true, "observations": ["T +1s → 422 FUTURE_INCIDENT"]}
+    },
+    "TC-DEV-07": {
+      "01": {"pass": true, "observations": ["6 mốc quanh 10–11/10/2026, UTC+7."]},
+      "02": {"pass": true, "observations": ["Mốc #1 có"]},
+      "03": {"pass": true, "observations": ["Mốc #2 có"]},
+      "04": {"pass": true, "observations": ["Mốc #0 bị loại"]},
+      "05": {"pass": true, "observations": ["Mốc #3 bị loại"]},
+      "06": {"pass": true, "observations": ["Mốc được trả 1,2,3,4"]},
+      "07": {"pass": true, "observations": ["Có 2 bài tạo sau ngày sự việc."]},
+      "08": {"pass": true, "observations": ["422 VALIDATION_ERROR"]},
+      "09": {"pass": true, "observations": ["422 REVERSED_DATE_RANGE"]}
+    },
+    "TC-DEV-08": {
+      "01": {"pass": true, "observations": ["Bài/ảnh/liên hệ/tệp ban đầu 0/0/0/0"]},
+      "02": {"pass": true, "observations": ["401 TOKEN_REQUIRED"]},
+      "05": {"pass": true, "observations": ["guest 0/0/0/0", "unverified 0/0/0/0", "banned 0/0/0/0"]},
+      "03": {"pass": true, "observations": ["403 EMAIL_NOT_VERIFIED"]},
+      "04": {"pass": true, "observations": ["403 ACCOUNT_BANNED"]},
+      "06": {"pass": true, "observations": ["201"]}
+    },
+    "TC-DEV-09": {
+      "01": {"pass": true, "observations": ["FOUND ACTIVE, 1 PENDING, ảnh và liên hệ. Băm trạng thái d9870644fe5f"]},
+      "02": {"pass": true, "observations": ["PATCH của B → 403 OWNER_REQUIRED (yêu cầu 403)"]},
+      "03": {"pass": true, "observations": ["Sau PATCH giữ nguyên", "Đối chứng PUT của B → 403 OWNER_REQUIRED, dữ liệu giữ nguyên"]},
+      "04": {"pass": true, "observations": ["DELETE của B → 403 FORBIDDEN"]},
+      "05": {"pass": true, "observations": ["Sau DELETE giữ nguyên"]},
+      "06": {"pass": true, "observations": ["PATCH của A → 200, giữ nguyên dữ liệu khác ✓", "Đối chứng PUT của A → 200, ACTIVE/PENDING"]},
+      "07": {"pass": true, "observations": ["Khôi phục tiêu đề gốc. Chỉ ghi kết quả so sánh."]}
+    },
+    "TC-DEV-10": {
+      "01": {"pass": true, "observations": ["Bài mới ACTIVE."]},
+      "02": {"pass": true, "observations": ["422 RULE_VIOLATION"]},
+      "03": {"pass": true, "observations": ["201, 1 PENDING."]},
+      "04": {"pass": true, "observations": ["409 ALREADY_EXISTS, 1 Claim."]},
+      "05": {"pass": true, "observations": ["200, REJECTED/ACTIVE."]},
+      "06": {"pass": true, "observations": ["201, ID khác, trạng thái PENDING/REJECTED"]}
+    },
+    "TC-DEV-11": {
+      "01": {"pass": true, "observations": ["Bài ACTIVE chưa có Claim."]},
+      "02": {"pass": true, "observations": ["Hai transaction cùng tài khoản, giữ tại điểm đồng bộ trước ghi."]},
+      "03": {"pass": true, "observations": ["PID 51184/25300, số transaction cùng mở 2"]},
+      "04": {"pass": true, "observations": ["201 và 409 ALREADY_EXISTS"]},
+      "05": {"pass": true, "observations": ["1 Claim PENDING"]},
+      "06": {"pass": true, "observations": ["Đã gỡ điểm đồng bộ, tạo CSDL mẫu mới cho ca sau."]}
+    },
+    "TC-DEV-12": {
+      "01": {"pass": true, "observations": ["ACTIVE/PENDING/PENDING"]},
+      "02": {"pass": true, "observations": ["200"]},
+      "03": {"pass": true, "observations": ["RESOLVED/ACCEPTED/REJECTED"]},
+      "04": {"pass": true, "observations": ["A là Claim được nhận duy nhất."]},
+      "05": {"pass": true, "observations": ["B bị từ chối, hết PENDING."]},
+      "06": {"pass": true, "observations": ["owner claims → 200", "claimant posts → 200", "owner claims → 403", "second posts → 403", "reporter1 posts → 403", "admin posts → 403", "guest posts → 401"]},
+      "07": {"pass": true, "observations": ["FR-09 có 2 quyết định, đối chiếu theo người nhận và Claim."]}
+    },
+    "TC-DEV-13": {
+      "10": {"pass": true, "observations": ["Đã gỡ cả hai điểm chèn lỗi."]},
+      "01": {"pass": true, "observations": ["ACTIVE/PENDING/PENDING, băm b9977a62aad3"]},
+      "02": {"pass": true, "observations": ["PID ghi/đọc 49860/10148, SQLSTATE 22012"]},
+      "03": {"pass": true, "observations": ["Trước COMMIT ở kết nối ghi RESOLVED, nhận/từ chối 1/1. Kết nối đọc ACTIVE/PENDING/PENDING"]},
+      "04": {"pass": true, "observations": ["500 INTERNAL_ERROR, kiểm tra nội dung lỗi đã ẩn chi tiết."]},
+      "05": {"pass": true, "observations": ["ACTIVE/PENDING/PENDING"]},
+      "06": {"pass": true, "observations": ["Băm sau rollback b9977a62aad3, quyết định 0"]},
+      "07": {"pass": true, "observations": ["403 FORBIDDEN"]},
+      "08": {"pass": true, "observations": ["Thử lại 200 RESOLVED/ACCEPTED/REJECTED"]},
+      "09": {"pass": true, "observations": ["Lỗi ở thông báo 500 INTERNAL_ERROR, ACTIVE/PENDING/PENDING, quyết định 0", "Thử lại 200, quyết định 2"]}
+    },
+    "TC-DEV-14": {
+      "01": {"pass": true, "observations": ["ACTIVE/PENDING/PENDING, 0 thông báo quyết định."]},
+      "02": {"pass": true, "observations": ["Hai lượt vào transaction trước khi lấy khóa."]},
+      "03": {"pass": true, "observations": ["PID 51248/78296, số transaction cùng mở 2"]},
+      "04": {"pass": true, "observations": ["A/B → 200/409 STATE_CONFLICT"]},
+      "05": {"pass": true, "observations": ["RESOLVED/ACCEPTED/REJECTED"]},
+      "06": {"pass": true, "observations": ["Số quyết định 2, kiểm tra người nhận và trạng thái."]},
+      "07": {"pass": true, "observations": ["Thử lại lượt thua → 409 STATE_CONFLICT, dữ liệu giữ nguyên"]},
+      "08": {"pass": true, "observations": ["Đã gỡ điểm đồng bộ. Tách dữ liệu cho ca sau."]}
+    },
+    "TC-DEV-15": {
+      "10": {"pass": true, "observations": ["/admin/queue → 200, số mục 1, người báo cáo 4", "/admin/moderation → 200, số mục 1, người báo cáo 4", "POST_REPORTED cho chủ sau R4 1"]},
+      "11": {"pass": true, "observations": ["Đã ghi từng mốc. Mỗi lượt chạy khởi tạo mẫu mới."]},
+      "01": {"pass": true, "observations": ["4 người báo cáo, 0 lượt, 0 thông báo."]},
+      "02": {"pass": true, "observations": ["201, PENDING/người 1/1, ACTIVE, trước đó —"]},
+      "03": {"pass": true, "observations": ["201, PENDING/người 2/2, ACTIVE, trước đó —"]},
+      "04": {"pass": true, "observations": ["409 ALREADY_EXISTS, PENDING/người 2/2, ACTIVE, trước đó —", "Còn tìm thấy bài."]},
+      "05": {"pass": true, "observations": ["201, PENDING/người 3/3, REPORTED, trước đó ACTIVE"]},
+      "06": {"pass": true, "observations": ["POST_REPORTED cho chủ 1"]},
+      "07": {"pass": true, "observations": ["Kết quả công khai 0"]},
+      "08": {"pass": true, "observations": ["/admin/queue → 200, số mục 1, người báo cáo 3", "/admin/moderation → 200, số mục 1, người báo cáo 3"]},
+      "09": {"pass": true, "observations": ["201, PENDING/người 4/4, REPORTED, trước đó ACTIVE"]}
+    },
+    "TC-DEV-16": {
+      "01": {"pass": true, "observations": ["RESOLVED/REPORTED/CLOSED"]},
+      "02": {"pass": true, "observations": ["RESOLVED PUT → 409 POST_NOT_ACTIVE"]},
+      "03": {"pass": true, "observations": ["RESOLVED Claim → 409 POST_NOT_ACTIVE"]},
+      "08": {"pass": true, "observations": ["RESOLVED giữ nguyên", "REPORTED giữ nguyên", "CLOSED giữ nguyên"]},
+      "04": {"pass": true, "observations": ["REPORTED PUT → 409 POST_NOT_ACTIVE"]},
+      "05": {"pass": true, "observations": ["REPORTED Claim → 404 NOT_FOUND"]},
+      "06": {"pass": true, "observations": ["CLOSED PUT → 409 POST_NOT_ACTIVE"]},
+      "07": {"pass": true, "observations": ["CLOSED Claim → 404 NOT_FOUND"]}
+    },
+    "TC-DEV-17": {
+      "01": {"pass": true, "observations": ["200"]},
+      "02": {"pass": true, "observations": ["201 PENDING"]},
+      "03": {"pass": true, "observations": ["422 RULE_VIOLATION"]},
+      "04": {"pass": true, "observations": ["Bài, ảnh, liên hệ và Claim giữ nguyên"]},
+      "05": {"pass": true, "observations": ["200, giữ câu hỏi và dữ liệu Claim."]}
+    },
+    "TC-DEV-18": {
+      "01": {"pass": true, "observations": ["Phiên còn hạn, 2 PENDING."]},
+      "02": {"pass": true, "observations": ["200"]},
+      "03": {"pass": true, "observations": ["200"]},
+      "04": {"pass": true, "observations": ["403 ACCOUNT_BANNED, cùng phiên còn hạn."]},
+      "05": {"pass": true, "observations": ["403 ACCOUNT_BANNED"]},
+      "06": {"pass": true, "observations": ["CANCELLED/CANCELLED"]},
+      "07": {"pass": true, "observations": ["Bài và Claim độc lập giữ nguyên"]},
+      "08": {"pass": true, "observations": ["Khôi phục hồ sơ thử, phiên hoạt động 0, token cũ → 401 INVALID_SESSION"]}
+    }
+  },
+  "routeChecks": {
+    "POST /claims/:id/decision (ACCEPT)": "200",
+    "POST /claims/:id/accept": "200"
+  },
+  "postgres": "19.0",
+  "finished": "2026-12-18T15:00:56.065Z",
+  "build": "passed",
+  "lint": {
+    "files": 44,
+    "errors": 0,
+    "warnings": 0
+  },
+  "businessCoverage": {
+    "lines": {
+      "total": 577,
+      "covered": 571,
+      "skipped": 0,
+      "pct": 98.96
+    },
+    "statements": {
+      "total": 577,
+      "covered": 571,
+      "skipped": 0,
+      "pct": 98.96
+    },
+    "functions": {
+      "total": 93,
+      "covered": 91,
+      "skipped": 0,
+      "pct": 97.84
+    },
+    "branches": {
+      "total": 271,
+      "covered": 269,
+      "skipped": 0,
+      "pct": 99.26
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "unit": {
+    "total": 171,
+    "passed": 171,
+    "failed": 0
+  },
+  "integration": {
+    "total": 47,
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tcDev": {
+    "cases": 18,
+    "passed": 18,
+    "steps": 142,
+    "stepsPassed": 142
+  },
+  "commands": [
+    "npm.cmd run build",
+    "npm.cmd run lint:report",
+    "npm.cmd run test:unit",
+    "powershell.exe -NoProfile -File tests/pa5/run-local.ps1 -WithRegression"
+  ]
+}

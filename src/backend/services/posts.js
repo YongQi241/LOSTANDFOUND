@@ -1,7 +1,15 @@
 import { randomUUID } from 'node:crypto';
-import { actorRequired, id, pageInput, searchInput, validatePost } from './validation.js';
+import { actorRequired, id, pageInput, searchInput, postTitleInput, validatePost } from './validation.js';
 import { ensure, missing } from '../shared/errors.js';
 import { postDto } from '../repositories/repository.js';
+
+async function lockEditablePost(r, actorId, postId) {
+  actorRequired(await r.actor(actorId, true));
+  const post = missing(await r.post(postId, true));
+  ensure(post.owner_id === actorId, 403, 'OWNER_REQUIRED');
+  ensure(post.status === 'ACTIVE', 409, 'POST_NOT_ACTIVE');
+  return post;
+}
 
 export class PostService {
   constructor(db, media) { Object.assign(this, { db, media }); }
@@ -58,6 +66,14 @@ export class PostService {
       });
     } catch (error) { await this.media.cleanup('post-images', images); throw error; }
   }
+  async updateTitle(actor, postId, raw) {
+    id.parse(postId);
+    const { title } = postTitleInput.parse(raw);
+    return this.db.transaction('api', async r => {
+      await lockEditablePost(r, actor.user_id, postId);
+      return postDto(await r.updatePostTitle(postId, title));
+    });
+  }
   async update(actor, postId, raw, files = []) {
     id.parse(postId);
     const input = validatePost(raw, files);
@@ -66,10 +82,7 @@ export class PostService {
     let result;
     try {
       result = await this.db.transaction('api', async r => {
-        actorRequired(await r.actor(actor.user_id, true));
-        const post = missing(await r.post(postId, true));
-        ensure(post.owner_id === actor.user_id, 403, 'OWNER_REQUIRED');
-        ensure(post.status === 'ACTIVE', 409, 'POST_NOT_ACTIVE');
+        const post = await lockEditablePost(r, actor.user_id, postId);
         ensure(post.post_type === input.post_type, 422, 'POST_TYPE_IMMUTABLE');
         oldImages = await r.images(postId);
         await r.updatePost(postId, actor.user_id, input);
