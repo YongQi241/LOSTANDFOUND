@@ -170,4 +170,4 @@ src/frontend/playwright-report/
 src/frontend/test-results/
 src/frontend/env.local
 
-/pa/*/**/main.pdf
+pa/*/**/main.pdf
