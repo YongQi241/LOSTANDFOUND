@@ -35,16 +35,17 @@ untracked, including time spent directing, reviewing and correcting AI output.
 The actual effort and the variance from PA1 are therefore unknown.
 \href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/pa/PA1/T011_PA1.pdf}{PA1 WBS and estimates}.
 
-\textbf{Scope.} PA5 delivered posting and post management, search and
-filtering, the Claim workflow, and core Admin functions from PA1. School
-email sign-up and review of school requests were implemented with remaining
-production email checks. A verification email reached a real inbox, but the
-link returned the user to localhost after confirming the account. Delivery
-of an approval or rejection email to a real inbox still needed evidence.
-The later notification requirement was delivered in part through backend
-support and ban-related Claim cancellation notices. The general notification
-inbox was deferred, and OCR and AI Smart Matching remained outside the PA5
-delivery scope. Sections 2--4 record these outcomes and the acceptance gaps.
+\textbf{Scope.} PA5 delivered all 13 Must-have use cases from PA1/PA2:
+school email sign-up and login, posting and post management, search and
+filtering, the Claim workflow with protected contact, abuse reporting and
+moderation, category management, and school requests. Initial public checks
+surfaced a verification-link redirect issue (DEF-003) and a heavy-search
+latency miss (TC-NF-02), both of which were resolved and retested before
+release \texttt{v1.0.0}. The later notification requirement (UC-14) was
+delivered in part through backend support and ban-related Claim-cancellation
+notices. The general notification inbox was deferred by scope agreement, and
+OCR and AI Smart Matching remained outside PA5 delivery scope. Sections 2--4
+record these outcomes.
 
 \subsection{What Worked and What We Would Change}
 
@@ -63,13 +64,15 @@ early, and spread it across smaller checkpoints. That would give us a steadier
 pace and leave more time to prepare for exams.
 
 Public checks exposed problems that the local suites could not cover, including
-the verification link. The later local k6 run also measured a 2.37-second
-95th-percentile response on the heavy search query, above the 2-second target.
+the verification link. The initial local k6 run also measured a 2.37-second
+95th-percentile response on the heavy search query, above the 2-second target,
+before PR 103 reduced it to 291.31\,ms on retest.
 Next time, we would test real email and representative search load on an early
 integrated build, identify a release candidate by commit, and record each
 acceptance result and retest against that build.
 \href{https://github.com/YongQi241/LOSTANDFOUND/pull/90}{public deployment evidence},
-\href{https://github.com/YongQi241/LOSTANDFOUND/blob/075911d2987f8212ebabbaeb3a5a51265e087c9c/docs/test/evidence/TC-NF-02/result.md}{TC-NF-02 result}.
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/075911d2987f8212ebabbaeb3a5a51265e087c9c/docs/test/evidence/TC-NF-02/result.md}{TC-NF-02 initial result},
+\href{https://github.com/YongQi241/LOSTANDFOUND/blob/main/docs/backend/pa5-nf02-retest.md}{TC-NF-02 retest}.
 
 \subsection{Waterfall and Scrum}
 

@@ -1,19 +1,89 @@
 \section{AI Usage Log}
 
-[Required in every PA (course GenAI policy). List each significant use of AI tools. Write “No AI tools were used” if none. Undisclosed AI use is treated as an academic integrity violation.]
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{longtable}{\fontsize{8.5}{10.5}\selectfont\renewcommand{\arraystretch}{1.08}}
+\newcommand{\ailink}[2]{\href{https://github.com/YongQi241/LOSTANDFOUND/#1}{#2}}
 
-\begin{longtable}{|p{0.176\textwidth}|p{0.176\textwidth}|p{0.176\textwidth}|p{0.176\textwidth}|p{0.176\textwidth}|}
+\begin{longtable}{|
+  >{\centering\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.05}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.15}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.12}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.33}}|
+  >{\raggedright\arraybackslash}p{(\linewidth-10\tabcolsep-6\arrayrulewidth)*\real{0.35}}|}
 \hline
 \rowcolor{TableBlue}
 \tableheader{\#} & \tableheader{Member} & \tableheader{Tool} & \tableheader{Task / purpose} & \tableheader{How the output was verified and changed} \\
 \hline
-1 &  & <e.g., ChatGPT, Claude, Copilot> & <e.g., draft use case UC-03 specification> & <e.g., reviewed with the BA, corrected 2 alternative flows> \\
+\endfirsthead
 \hline
-2 & Trần Thiên Phú & ChatGPT & Assisted with \href{https://github.com/YongQi241/LOSTANDFOUND/issues/80}{Issue \#80} for PA5 Sections 3.1, 3.2, 3.3 and 3.5. Soạn danh sách kiểm thử, viết kịch bản k6 và bộ yêu cầu Postman, hướng dẫn thu thập minh chứng và tổng hợp kết quả vào báo cáo LaTeX. & Tôi đối chiếu các mã ca với PA4 và kết quả thực thi. Khi chạy k6 với 100 người dùng ảo trong 5 phút, tôi ghi nhận TC-NF-02 trượt do P95 là 2,37 giây dù tỷ lệ lỗi HTTP bằng 0\%. Tôi giữ kết quả lần đầu và cập nhật PASS sau khi chạy lại. Với Postman, tôi thay dữ liệu mẫu bằng mã bài và Claim thực tế, kiểm tra quyền theo từng tài khoản rồi tổng hợp kết quả theo từng mã ca. \\ \hline
+\rowcolor{TableBlue}
+\tableheader{\#} & \tableheader{Member} & \tableheader{Tool} & \tableheader{Task / purpose} & \tableheader{How the output was verified and changed} \\
 \hline
+\endhead
+1 & Đỗ Vĩnh Kỳ & OpenAI Codex, Antigravity (Claude / Gemini) &
+Checked and confirmed PA5 deliverables against the template, reconciled section consistency, resolved Git conflicts, and translated/unified report content into English. &
+Cross-checked all edits against repository PRs, test evidence, and team confirmations, then compiled and reviewed the final PDF before release. \\
 \hline
- &  &  &  &  \\
+2 & Huỳnh Thái Hòa & OpenAI Codex &
+Summarized project information, suggested decisions, highlighted considerations, and prioritized tasks during PA5. &
+Reviewed Codex's suggestions, independently evaluated the options, and made final content and scope decisions before applying them. \\
 \hline
- &  &  &  &  \\
+3 & Trần Thiên Phú & ChatGPT &
+Assisted with \ailink{issues/80}{Issue \#80} for PA5 Sections 3.1, 3.2, 3.3 and 3.5: drafted the test checklist, wrote the k6 scripts and Postman request collection, gave guidance on collecting evidence, and compiled the results into the LaTeX report. &
+Checked the case IDs against PA4 and the execution results. In the k6 run with 100 virtual users for 5 minutes, recorded TC-NF-02 as failed at P95 2.37\,s (0\% HTTP errors), kept the first-run figure, and updated the case to PASS after the rerun. For Postman, replaced sample data with real post and Claim IDs, checked permissions per account, and compiled results per case ID. \\
+\hline
+4 & Nguyễn Gia & OpenAI Codex &
+\ailink{pull/87}{Backend \#76}: checked BA rules, wrote PostgreSQL migrations, Express API, Supabase integration, and CI configuration. &
+Adjusted email extraction from Supabase Auth and database connection permissions. \ailink{blob/main/docs/backend/verification.md}{Backend verification} passed 161 unit tests and 38 integration, SQL, and concurrency tests on PostgreSQL 16. \\
+\hline
+5 & Nguyễn Gia & OpenAI Codex &
+\ailink{blob/main/docs/backend/fr09-decision.md}{FR-09}: after confirming notifications support, added recipient inbox, unread count, and mark-as-read endpoints. &
+\ailink{blob/main/tests/integration/notifications.test.js}{Integration tests} confirmed only recipients can mark items read and repeated calls preserve the read timestamp; added a rollback test when notification writes fail. \\
+\hline
+6 & Nguyễn Gia & OpenAI Codex &
+\ailink{pull/88}{Frontend \#77}: implemented React/Vite screens from the PA3 design and API contract, integrated API calls, and wrote browser tests. &
+Fixed the Auth test fixture so application permissions remained intact. \ailink{blob/main/docs/frontend/verification.md}{Frontend verification} passed 31 Chromium tests, build, and lint. \\
+\hline
+7 & Nguyễn Gia & OpenAI Codex &
+\ailink{pull/90}{Deployment \#79}: guided Vercel, Render, and Supabase setup, analyzed build/startup errors, and checked cross-service connectivity. &
+Adjusted build commands and environment variables until the Vercel homepage called the Render API, \texttt{/health} and \texttt{/ready} returned 200, Supabase queries succeeded, and CORS allowed the frontend origin. \\
+\hline
+8 & Nguyễn Gia & OpenAI Codex &
+\ailink{blob/main/docs/deployment/public-verification.md}{Public deployment checks}: tested login, image post creation/editing, Claims, and Admin access with real accounts. &
+Verified UI alongside HTTP status codes: both parties received 403 before Claim acceptance and 200 afterward; moderation queue returned 200 for Admin and 403 for Student. \\
+\hline
+9 & Nguyễn Gia & OpenAI Codex &
+\ailink{commit/73645d2f9dfc0b603e05c70a6f42f4ac9c381fd4}{Email \#79}: analyzed verification-link redirect and email delivery errors; added Brevo HTTPS adapter for school-decision emails on Render. &
+Tested adapter behavior on Brevo accept/reject responses and confirmed test email delivery in a real inbox. \\
+\hline
+10 & Nguyễn Gia & OpenAI Codex &
+\ailink{pull/92}{Post edit \#91}: diagnosed missing contact fields when an owner opened the edit form. &
+Added an owner-only edit-data endpoint. \ailink{blob/36b1851b63dbbb1c150ee6407b8a97f3804e2b74/src/frontend/e2e/frontend.spec.ts}{Browser tests} checked contact values before and after editing, blocked saves on load error, and verified retry. \\
+\hline
+11 & Nguyễn Gia & OpenAI Codex &
+\ailink{pull/97}{Account management \#91}: added student search and direct banning, session revocation, and pending-Claim handling. &
+Preserved resolved decision history, verified contact-read rules and Claim-cancellation notices; passed 169 unit, 45 integration, and 40 local Chromium tests. \\
+\hline
+12 & Nguyễn Gia & OpenAI Codex &
+\ailink{pull/93}{Homepage} and \ailink{pull/94}{localization}: reduced API calls, batched cover-image URLs, and localized category names, filters, and UI notices. &
+Reduced API calls from 15 to 3 on 11 posts with 4 images locally while preserving original IDs and stored category names; retested in Chromium and at 360\,px width. \\
+\hline
+13 & Nguyễn Gia & OpenAI Codex &
+\ailink{pull/101}{TC-DEV \#99}: wrote and ran PA4 API technical test cases covering authorization, concurrency, and rollback. &
+First run passed 16/18; fixed post-update, Claim-acceptance, and Admin-queue paths. \ailink{blob/main/docs/backend/pa5-tc-dev.md}{Confirmation run} passed 18/18 cases (142/142 steps) on ephemeral PostgreSQL. \\
+\hline
+14 & Nguyễn Gia & OpenAI Codex &
+\ailink{blob/main/docs/test/PA5-Test-Checklist.md}{Search dataset}: wrote a script to seed 1,000 sample posts across 90 days and 20 keywords. &
+Verified on PGlite with 900 public posts, 100 hidden posts, 500 images, and 250 posts per campus; script refuses to clean up modified batches. \\
+\hline
+15 & Nguyễn Gia & OpenAI Codex &
+\ailink{pull/103}{TC-NF-02}: analyzed search latency, shared concurrent identical public queries, and reused valid cover-image URLs. &
+Reran k6 with 100 virtual users for 5 minutes. P95 for the fixed query ``bút'' dropped from 2.37\,s to 291.31\,ms across 26,137 requests with 0\% HTTP errors (\ailink{blob/main/docs/backend/pa5-nf02-retest.md}{retest record}). \\
+\hline
+16 & Nguyễn Gia & OpenAI Codex &
+\ailink{tree/main/pa/PA5/src_latex/sections}{PA5 documentation}: drafted technical sections on source structure, testing, deployment environment, and AI usage summary. &
+Cross-checked against PRs, test reports, and deployment records, separating counts per run and distinguishing local vs. public verification. \\
 \hline
 \end{longtable}
+\endgroup

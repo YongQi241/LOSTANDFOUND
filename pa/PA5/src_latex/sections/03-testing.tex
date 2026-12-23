@@ -67,36 +67,36 @@ TC-NF-11 & Tab, Shift+Tab, Esc and focus handling when a dialog closes. & PASS &
 \begin{longtable}{|>{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.16}}|>{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.60}}|>{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.10}}|>{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.14}}|}
 \hline\rowcolor{TableBlue}
 \tableheader{Case ID} & \tableheader{What was checked} & \tableheader{Result} & \tableheader{Defect ID} \\ \hline\endhead
-TC-DEV01 & Exact match on approved school domains and rejection of duplicate registration. & PASS & --- \\ \hline
-TC-DEV02 & Password length boundaries at 7, 8 and 9 characters. & PASS & --- \\ \hline
-TC-DEV03 & Post type, required fields and invalid input. & PASS & --- \\ \hline
-TC-DEV04 & LOST posts with no image are allowed; FOUND posts without an image are rejected. & PASS & --- \\ \hline
-TC-DEV05 & Image count, real file type and the 5\,MiB size limit. & PASS & --- \\ \hline
-TC-DEV06 & Contact formats and limits on the incident date and time. & PASS & --- \\ \hline
-TC-DEV07 & Whole-day filtering in Vietnam time and correct conversion to a UTC interval. & PASS & --- \\ \hline
-TC-DEV08 & Posting is blocked for guests, unverified and banned users. & PASS & --- \\ \hline
-TC-DEV09 & Only the owner can edit an ACTIVE post. The post type cannot be changed. & PASS & --- \\ \hline
-TC-DEV10 & Claim answers, evidence, self-Claims and duplicate Claims. & PASS & --- \\ \hline
-TC-DEV11 & Two concurrent requests create only one pending Claim. & PASS & --- \\ \hline
-TC-DEV12 & Claim acceptance resolves the post and rejects the remaining pending Claims. & PASS & --- \\ \hline
-TC-DEV13 & Post and Claim changes roll back when the transaction fails or the notification write fails. & PASS & --- \\ \hline
-TC-DEV14 & Two concurrent accept actions return one 200 and one 409. & PASS & --- \\ \hline
-TC-DEV15 & Report threshold, moderation queue and duplicate notifications. & PASS & --- \\ \hline
-TC-DEV16 & Updates and new Claims are blocked once a post is no longer ACTIVE. & PASS & --- \\ \hline
-TC-DEV17 & The verification question is locked once a Claim exists. & PASS & --- \\ \hline
-TC-DEV18 & Sessions are revoked and pending Claims are handled when an account is banned. & PASS & DEF-002 \\ \hline
+TC-DEV-01 & Exact match on approved school domains and rejection of duplicate registration. & PASS & --- \\ \hline
+TC-DEV-02 & Password length boundaries at 7, 8 and 9 characters. & PASS & --- \\ \hline
+TC-DEV-03 & Post type, required fields and invalid input. & PASS & --- \\ \hline
+TC-DEV-04 & LOST posts with no image are allowed; FOUND posts without an image are rejected. & PASS & --- \\ \hline
+TC-DEV-05 & Image count, real file type and the 5\,MiB size limit. & PASS & --- \\ \hline
+TC-DEV-06 & Contact formats and limits on the incident date and time. & PASS & --- \\ \hline
+TC-DEV-07 & Whole-day filtering in Vietnam time and correct conversion to a UTC interval. & PASS & --- \\ \hline
+TC-DEV-08 & Posting is blocked for guests, unverified and banned users. & PASS & --- \\ \hline
+TC-DEV-09 & Only the owner can edit an ACTIVE post. The post type cannot be changed. & PASS & --- \\ \hline
+TC-DEV-10 & Claim answers, evidence, self-Claims and duplicate Claims. & PASS & --- \\ \hline
+TC-DEV-11 & Two concurrent requests create only one pending Claim. & PASS & --- \\ \hline
+TC-DEV-12 & Claim acceptance resolves the post and rejects the remaining pending Claims. & PASS & --- \\ \hline
+TC-DEV-13 & Post and Claim changes roll back when the transaction fails or the notification write fails. & PASS & --- \\ \hline
+TC-DEV-14 & Two concurrent accept actions return one 200 and one 409. & PASS & --- \\ \hline
+TC-DEV-15 & Report threshold, moderation queue and duplicate notifications. & PASS & --- \\ \hline
+TC-DEV-16 & Updates and new Claims are blocked once a post is no longer ACTIVE. & PASS & --- \\ \hline
+TC-DEV-17 & The verification question is locked once a Claim exists. & PASS & --- \\ \hline
+TC-DEV-18 & Sessions are revoked and pending Claims are handled when an account is banned. & PASS & DEF-002 \\ \hline
 \end{longtable}
 \clearpage
-\subsection{Recorded Defects and Retest Results}
-DEF IDs match the defect log. All three defects were rated High severity and High priority. The final result of each related case reflects the retest.
-\begin{longtable}{|>{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.14}}|>{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.34}}|>{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.19}}|>{\raggedright\arraybackslash}p{(\linewidth-8\tabcolsep-5\arrayrulewidth)*\real{0.33}}|}
+\subsection{Defect List}
+DEF IDs match the defect log. All three defects were rated High severity and High priority and closed after retesting.
+\begin{longtable}{|>{\raggedright\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.10}}|>{\raggedright\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.31}}|>{\centering\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.10}}|>{\centering\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.09}}|>{\centering\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.09}}|>{\raggedright\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.15}}|>{\raggedright\arraybackslash}p{(\linewidth-14\tabcolsep-8\arrayrulewidth)*\real{0.16}}|}
 \hline\rowcolor{TableBlue}
-\tableheader{Defect ID} & \tableheader{Symptom} & \tableheader{Related cases} & \tableheader{Fix and retest} \\ \hline\endhead
-DEF-001 & The post edit form omitted the saved contact. Time labels and Claim evidence were displayed incorrectly. & TC-F02 & \patlink{pull/92}{PR \#92} fixed the form and display. Retest passed. \\ \hline
-DEF-002 & Admins could not fully look up and ban students. The UI lacked status information. & TC-F01, TC-F07, TC-DEV-18 & \patlink{pull/97}{PR \#97} added lookup, banning and handling of related Claims. Retest passed. \\ \hline
-DEF-003 & The email verification link on the deployment redirected to \texttt{localhost:3000}. & TC-F01 & The registration case passed on retest. The \patlink{blob/main/docs/deployment/public-verification.md}{deployment record} documents the original defect. No dedicated fix is linked yet. \\ \hline
+\tableheader{ID} & \tableheader{Summary} & \tableheader{Severity} & \tableheader{Priority} & \tableheader{Status} & \tableheader{Found by (TC)} & \tableheader{Fixed in (PR)} \\ \hline\endhead
+DEF-001 & Post edit form omitted saved contact; time labels and Claim evidence displayed incorrectly. & High & High & Closed & TC-F02 & \patlink{pull/92}{PR \#92} \\ \hline
+DEF-002 & Admins could not look up and ban students directly; UI lacked user status information. & High & High & Closed & TC-F01, TC-F07, TC-DEV-18 & \patlink{pull/97}{PR \#97} \\ \hline
+DEF-003 & Email verification link on initial deployment redirected to \texttt{localhost:3000}. & High & High & Closed & TC-F01 & Config fix; retested (\patlink{blob/main/docs/deployment/public-verification.md}{record}) \\ \hline
 \end{longtable}
-\textbf{TC-NF-02 performance.} The first local run completed 10,781 requests with no HTTP errors. P95 was 2.37\,s, about 18.5\% over the 2\,s threshold. The first run therefore failed, even though all 53,905 response checks passed. The Tester confirmed that the rerun passed. The 2.37\,s figure applies only to the first run.
+\textbf{TC-NF-02 performance.} The first local k6 run completed 10,781 requests with 0\% HTTP errors, but P95 was 2.37\,s (about 18.5\% over the 2\,s threshold). After \patlink{pull/103}{PR \#103} shared concurrent identical public queries and reused valid cover-image URLs, the rerun (\patlink{blob/main/docs/backend/pa5-nf02-retest.md}{retest record}) completed 26,137 requests with 0\% HTTP errors and a P95 of 291.31\,ms, passing TC-NF-02.
 
 \subsection{Unit Testing and Coverage}
 Jest tests the business layer in \texttt{src/backend/services/}, covering authentication, sessions, posts, Claims, contacts, moderation and notifications. The figures below come from the \patlink{blob/main/docs/backend/verification.json}{Jest/V8 report} of the initial measurement.
