@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US-Recovery — Team T011 Final Presentation (v1.0.0)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0F5C6E;
+  --teal-mid:#1F7F8C;
+  --teal-dark:#0A2A33;
+  --teal-deep:#1D3F4C;
+  --mint:#9CCFC4;
+  --mist:#E6F0EF;
+  --cream:#FBF1D9;
+  --peach:#F8E3D6;
+  --amber:#F2B93B;
+  --coral:#E4674A;
+  --coral-dark:#993C1D;
+  --ink:#1D2F3A;
+  --muted:#4B636E;
+  --line:#C5D3D6;
+  --white:#FFFFFF;
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;background:#0A2A33;color:var(--ink)}
+body.present{overflow:hidden;display:flex;align-items:center;justify-content:center}
+body.overview{overflow:auto;padding:56px 24px 36px;background:#10252C}
+
+/* Top bar (overview mode or hover) */
+#topbar{position:fixed;top:0;left:0;right:0;height:44px;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(10,42,51,.92);color:#E6F0EF;font-size:13px;backdrop-filter:blur(8px);border-bottom:1px solid rgba(156,207,196,.22);transition:opacity .2s}
+body.present #topbar{opacity:0;pointer-events:none}
+body.present:hover #topbar:hover,body.present.show-bar #topbar{opacity:1;pointer-events:auto}
+#topbar .grp{display:flex;align-items:center;gap:8px}
+#topbar button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:4px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+#topbar button:hover{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+
+/* Deck & slides */
+#deck{width:min(100vw,177.777vh);position:relative}
+body.overview #deck{width:100%;max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:18px}
+.s{container-type:inline-size;aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--white);color:var(--ink);box-shadow:0 16px 48px rgba(0,0,0,.38)}
+body.present .s{display:none}
+body.present .s.on{display:block}
+body.overview .s{display:block;border-radius:8px;cursor:pointer;border:2px solid transparent}
+body.overview .s.on{border-color:var(--amber)}
+.s>svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.s svg text{font-family:'Be Vietnam Pro',system-ui,sans-serif}
+
+/* Navigation buttons */
+.nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:2px solid rgba(15,92,110,.85);background:rgba(255,255,255,.88);color:var(--teal);cursor:pointer;z-index:150;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:background .15s,opacity .15s}
+.nav:hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+#navL{left:14px}#navR{right:14px}
+body.overview .nav{display:none}
+#counter{position:fixed;right:16px;bottom:12px;z-index:150;background:rgba(10,42,51,.78);color:#E6F0EF;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.03em;border:1px solid rgba(156,207,196,.28);pointer-events:none}
+body.overview #counter{display:none}
+
+/* Shared slide typography & layout primitives (cqw scales cleanly at any 16:9 resolution) */
+.kicker{position:absolute;left:4.8%;top:4.8%;font-size:1.15cqw;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-mid)}
+.dark .kicker{color:var(--amber)}
+.s h2{position:absolute;left:4.8%;top:7.6%;right:4.8%;font-size:2.82cqw;line-height:1.14;font-weight:800;color:var(--teal);letter-spacing:-.015em;white-space:nowrap}
+.dark h2{color:#fff}
+.sub{position:absolute;left:4.8%;top:13.8%;right:4.8%;font-size:1.38cqw;line-height:1.3;color:var(--muted)}
+.dark .sub{color:#CFE5E1}
+.s code{font-family:var(--mono);font-size:.88em;background:rgba(15,92,110,.09);padding:.06cqw .32cqw;border-radius:.26cqw;color:var(--teal)}
+.dark code{background:rgba(255,255,255,.15);color:var(--amber)}
+.pill-strip code,.perf-box code{background:rgba(255,255,255,.16);color:var(--amber)}
+.dstep code{background:rgba(15,92,110,.1);color:var(--teal)}
+.pnum{position:absolute;right:4.8%;top:4.6%;font-size:1.08cqw;font-weight:600;color:var(--muted);opacity:.78}
+.dark .pnum{color:#9CCFC4}
+.speaker-tag{position:absolute;right:9.2%;top:4.3%;font-size:1.02cqw;font-weight:700;padding:.2cqw .68cqw;border-radius:99px;background:rgba(15,92,110,.1);color:var(--teal)}
+.dark .speaker-tag{background:rgba(255,255,255,.14);color:#E6F0EF}
+
+/* Body container */
+.body{position:absolute;left:4.8%;right:4.8%;top:18.8%;bottom:4.6%}
+.body.tight{top:18.4%;bottom:4.2%}
+
+/* Reusable grid & card components */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;height:100%}
+.g2-64{display:grid;grid-template-columns:1.18fr 1fr;gap:1.8cqw;height:100%}
+.g2-46{display:grid;grid-template-columns:1fr 1.25fr;gap:1.8cqw;height:100%}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;height:100%}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25cqw}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:1.05cqw}
+.col{display:flex;flex-direction:column;gap:1.1cqw;min-height:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:.9cqw;padding:1.25cqw 1.35cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 .22cqw .8cqw rgba(15,92,110,.06)}
+.card.t-teal{border-top:.42cqw solid var(--teal)}
+.card.t-mid{border-top:.42cqw solid var(--teal-mid)}
+.card.t-amber{border-top:.42cqw solid var(--amber)}
+.card.t-coral{border-top:.42cqw solid var(--coral)}
+.card.t-ink{border-top:.42cqw solid var(--teal-deep)}
+.card h3{font-size:1.52cqw;font-weight:700;color:var(--ink);margin-bottom:.55cqw;line-height:1.22}
+.card p,.card li{font-size:1.22cqw;line-height:1.38;color:var(--ink)}
+.card ul{padding-left:1.25cqw;display:flex;flex-direction:column;gap:.38cqw}
+.card b{font-weight:700;color:var(--teal)}
+
+.badge{display:inline-block;font-size:1.05cqw;font-weight:700;padding:.18cqw .58cqw;border-radius:.38cqw;background:var(--teal);color:#fff;letter-spacing:.02em}
+.badge.mid{background:var(--teal-mid)}
+.badge.amber{background:var(--amber);color:var(--ink)}
+.badge.coral{background:var(--coral);color:#fff}
+.badge.mist{background:var(--mist);color:var(--teal)}
+.badge.green{background:#1B7A46;color:#fff}
+
+.pill-strip{background:var(--teal-deep);color:#fff;border-radius:.75cqw;padding:.85cqw 1.25cqw;display:flex;align-items:center;justify-content:space-between;gap:1.4cqw;font-size:1.18cqw;line-height:1.34}
+.pill-strip b{color:var(--amber)}
+
+/* Tables */
+table.dt{width:100%;border-collapse:collapse;font-size:1.18cqw;line-height:1.34;background:#fff;border-radius:.75cqw;overflow:hidden;border:1px solid var(--line)}
+table.dt th{background:var(--teal);color:#fff;text-align:left;font-weight:700;padding:.62cqw .85cqw;font-size:1.12cqw;letter-spacing:.01em}
+table.dt td{padding:.58cqw .85cqw;border-bottom:1px solid #DCE6E8;vertical-align:top;color:var(--ink)}
+table.dt tr:last-child td{border-bottom:none}
+table.dt tr:nth-child(even) td{background:#F6FAFA}
+table.dt tr.hi td{background:#FFF6DF}
+table.dt td b{color:var(--teal)}
+
+/* Position statement table */
+.pos-grid{display:grid;grid-template-columns:19% 1fr;gap:.55cqw .9cqw;align-items:start}
+.pos-k{font-size:1.12cqw;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.04em;padding-top:.12cqw}
+.pos-v{font-size:1.22cqw;line-height:1.35;color:var(--ink)}
+
+/* Waterfall stairs (Slide 5) */
+.wf-stairs{display:grid;grid-template-columns:repeat(5,1fr);gap:1.05cqw;height:78%}
+.wf-step{display:flex;flex-direction:column;justify-content:space-between;background:#166E7E;border:1px solid rgba(156,207,196,.36);border-top:.42cqw solid var(--mint);border-radius:.78cqw;padding:1.05cqw 1cqw .92cqw;color:#fff}
+.wf-step.hi{background:var(--amber);border-color:var(--amber);border-top-color:var(--coral);color:var(--ink)}
+.wf-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.3cqw}
+.wf-code{font-size:1.95cqw;font-weight:800}
+.wf-meta{font-size:1.05cqw;font-weight:700;padding:.15cqw .5cqw;border-radius:99px;background:rgba(255,255,255,.17)}
+.wf-step.hi .wf-meta{background:rgba(29,47,58,.15)}
+.wf-ttl{font-size:1.24cqw;font-weight:700;line-height:1.22;color:var(--cream);margin-bottom:.38cqw}
+.wf-step.hi .wf-ttl{color:var(--ink)}
+.wf-own{font-size:1.02cqw;opacity:.88;padding-bottom:.38cqw;margin-bottom:.42cqw;border-bottom:1px solid rgba(255,255,255,.22)}
+.wf-step.hi .wf-own{border-bottom-color:rgba(29,47,58,.2)}
+.wf-ul{padding-left:1.1cqw;font-size:1.06cqw;line-height:1.33;display:flex;flex-direction:column;gap:.28cqw}
+.wf-gate{margin-top:.45cqw;padding:.42cqw .55cqw;border-radius:.42cqw;background:rgba(10,42,51,.4);font-size:1cqw;line-height:1.28}
+.wf-gate b{color:var(--amber)}
+.wf-step.hi .wf-gate{background:rgba(29,47,58,.12)}
+.wf-step.hi .wf-gate b{color:var(--teal)}
+
+/* Phase matrix (Slide 6) */
+.pm-grid{display:grid;grid-template-rows:repeat(5,1fr);gap:.65cqw;height:100%}
+.pm-row{display:grid;grid-template-columns:15.5% 58.5% 26%;background:#fff;border:1px solid var(--line);border-left:.5cqw solid var(--teal);border-radius:.65cqw;overflow:hidden}
+.pm-row.r2{border-left-color:var(--teal-mid)}
+.pm-row.r3{border-left-color:var(--coral)}
+.pm-row.r4{border-left-color:#2F7A5E}
+.pm-row.r5{border-left-color:var(--amber);background:#FFFDF6}
+.pm-id{padding:.55cqw .85cqw;background:#F3F8F8;display:flex;flex-direction:column;justify-content:center;border-right:1px solid #DCE6E8}
+.pm-row.r5 .pm-id{background:#FBF1D9}
+.pm-id strong{font-size:1.42cqw;color:var(--teal)}
+.pm-id span{font-size:1.02cqw;color:var(--muted);font-weight:600}
+.pm-main{padding:.52cqw 1cqw;display:flex;align-items:center;font-size:1.13cqw;line-height:1.32;color:var(--ink)}
+.pm-main b{color:var(--teal)}
+.pm-gate{padding:.52cqw .9cqw;background:#F6FAFA;border-left:1px solid #DCE6E8;display:flex;flex-direction:column;justify-content:center;font-size:1.06cqw;line-height:1.28}
+.pm-gate b{color:var(--coral-dark);font-size:1.02cqw;text-transform:uppercase;letter-spacing:.03em;margin-bottom:.12cqw}
+
+/* KPI Stat tiles */
+.stat{background:#fff;border:1px solid var(--line);border-radius:.8cqw;padding:.95cqw 1.1cqw;text-align:center;border-top:.38cqw solid var(--teal)}
+.stat .num{font-size:2.55cqw;font-weight:800;color:var(--teal);line-height:1.08}
+.stat .lbl{font-size:1.08cqw;font-weight:700;color:var(--ink);margin-top:.22cqw}
+.stat .det{font-size:.98cqw;color:var(--muted);margin-top:.12cqw}
+
+/* ADR cards */
+.adr-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1cqw}
+.adr{background:#fff;border:1px solid var(--line);border-top:.42cqw solid var(--teal);border-radius:.75cqw;padding:.9cqw 1cqw;display:flex;flex-direction:column;justify-content:space-between}
+.adr.a5{border-top-color:var(--coral);background:#FFF9F6}
+.adr-id{font-size:1.12cqw;font-weight:800;color:var(--teal);margin-bottom:.25cqw}
+.adr.a5 .adr-id{color:var(--coral-dark)}
+.adr h4{font-size:1.24cqw;font-weight:700;color:var(--ink);line-height:1.22;margin-bottom:.45cqw}
+.adr p{font-size:1.06cqw;line-height:1.33;color:var(--ink);margin-bottom:.38cqw}
+.adr .alt{font-size:.98cqw;line-height:1.28;color:var(--muted);padding-top:.38cqw;border-top:1px solid #E3ECEE}
+.adr .alt b{color:var(--coral-dark)}
+
+/* Demo cards */
+.demo-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25cqw}
+.dstep{background:#fff;border:1px solid rgba(156,207,196,.4);border-radius:.9cqw;padding:1.15cqw 1.2cqw;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink)}
+.dnum{width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--teal);color:#fff;font-size:1.35cqw;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:.55cqw}
+.dstep.s2 .dnum{background:var(--teal-mid)}
+.dstep.s3 .dnum{background:var(--amber);color:var(--ink)}
+.dstep.s4 .dnum{background:var(--coral)}
+.dstep h4{font-size:1.38cqw;font-weight:700;margin-bottom:.45cqw;color:var(--ink);line-height:1.22}
+.dstep ul{padding-left:1.15cqw;font-size:1.12cqw;line-height:1.36;display:flex;flex-direction:column;gap:.3cqw}
+.dcheck{margin-top:.6cqw;padding:.45cqw .65cqw;border-radius:.45cqw;background:var(--mist);font-size:1.04cqw;font-weight:600;color:var(--teal)}
+</style>
+</head>
+<body class="present">
+
+<div id="topbar">
+  <div class="grp">
+    <strong>US-Recovery · Team T011</strong>
+    <span id="barPos" style="opacity:.8">Slide 1 / 18</span>
+  </div>
+  <div class="grp">
+    <button id="btnOverview">Grid Overview (G)</button>
+    <button id="btnPrev">← Prev</button>
+    <button id="btnNext">Next →</button>
+  </div>
+</div>
+
+<!-- Shared SVG Symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="key" viewBox="0 0 150 70"><circle cx="35" cy="35" r="24" fill="none" stroke="#F2B93B" stroke-width="14"/><path d="M58 28H142V42H132V58H120V42H108V54H96V42H58Z" fill="#F2B93B"/></symbol>
+  <symbol id="wal" viewBox="0 0 150 110"><rect x="12" y="4" width="112" height="40" rx="4" fill="#9CCFC4"/><rect y="16" width="146" height="92" rx="10" fill="#8C4A32"/><path d="M8 28H138" stroke="#C98A6B" stroke-width="3" stroke-dasharray="7 5"/><rect x="98" y="48" width="52" height="30" rx="6" fill="#6B3422"/><circle cx="114" cy="63" r="6" fill="#F2B93B"/></symbol>
+  <symbol id="card" viewBox="0 0 170 110"><rect width="170" height="110" rx="9" fill="#fff"/><path d="M0 26V9A9 9 0 0 1 9 0H161A9 9 0 0 1 170 9V26Z" fill="#E4674A"/><rect x="14" y="40" width="44" height="56" fill="#BFDDE0"/><circle cx="36" cy="60" r="10" fill="#1D2F3A"/><path d="M18 96C18 78 54 78 54 96Z" fill="#1D2F3A"/><g fill="#9DB0B6"><rect x="72" y="44" width="80" height="8"/><rect x="72" y="62" width="60" height="8"/><rect x="72" y="80" width="72" height="8"/></g></symbol>
+  <symbol id="bot" viewBox="0 0 60 180"><rect x="16" width="28" height="22" rx="4" fill="#1D2F3A"/><path d="M14 22H46V38C58 46 60 56 60 68V166A14 14 0 0 1 46 180H14A14 14 0 0 1 0 166V68C0 56 2 46 14 38Z" fill="#E4674A"/><rect y="92" width="60" height="40" fill="#F7D9C8"/></symbol>
+  <symbol id="bag" viewBox="0 0 170 210"><path d="M58 34C58-6 112-6 112 34" fill="none" stroke="#0A3B47" stroke-width="11"/><path d="M14 82C14 42 44 24 85 24S156 42 156 82V190A18 18 0 0 1 138 208H32A18 18 0 0 1 14 190Z" fill="#1F7F8C"/><path d="M30 88C30 58 54 44 85 44S140 58 140 88" fill="none" stroke="#0A3B47" stroke-width="5"/><rect x="32" y="116" width="106" height="72" rx="10" fill="#14606D"/><path d="M32 136H138" stroke="#F2B93B" stroke-width="5"/><rect x="104" y="136" width="8" height="18" fill="#F2B93B"/></symbol>
+  <symbol id="umb" viewBox="0 0 220 210"><path d="M110 20V176C110 206 76 206 76 178" fill="none" stroke="#1D2F3A" stroke-width="9" stroke-linecap="round"/><path d="M4 112C10 42 58 14 110 14S210 42 216 112C196 96 168 96 146 112C132 98 88 98 74 112C52 96 24 96 4 112Z" fill="#E4674A"/><path d="M110 14C84 36 76 72 74 112C88 98 132 98 146 112C144 72 136 36 110 14Z" fill="#F2B93B"/></symbol>
+  <g id="campus">
+    <rect width="960" height="540" fill="#F6C98B"/>
+    <circle cx="742" cy="196" r="70" fill="#FCE9BF"/>
+    <path d="M0 300C160 250 300 290 450 262S760 250 960 292V420H0Z" fill="#E9A06C"/>
+    <g fill="#B5603F"><rect x="450" y="168" width="290" height="230"/><path d="M432 168L595 104L758 168Z"/><rect x="740" y="236" width="240" height="162"/></g>
+    <g fill="#FBDFA0"><rect x="478" y="198" width="30" height="44"/><rect x="530" y="198" width="30" height="44"/><rect x="630" y="198" width="30" height="44"/><rect x="682" y="198" width="30" height="44"/><rect x="478" y="272" width="30" height="44"/><rect x="530" y="272" width="30" height="44"/><rect x="630" y="272" width="30" height="44"/><rect x="682" y="272" width="30" height="44"/><rect x="772" y="266" width="34" height="40"/><rect x="832" y="266" width="34" height="40"/><rect x="892" y="266" width="34" height="40"/><path d="M574 398V322A21 21 0 0 1 616 322V398Z"/></g>
+    <path d="M0 392C240 372 640 384 960 376V540H0Z" fill="#2F7A5E"/>
+    <path d="M0 470C300 440 660 452 960 440V540H0Z" fill="#1E5A4B"/>
+    <path d="M868 452C876 360 872 300 862 214L884 214C886 300 894 370 906 452Z" fill="#5A3526"/>
+    <g fill="#1F6B52"><circle cx="812" cy="150" r="74"/><circle cx="900" cy="98" r="96"/><circle cx="946" cy="196" r="72"/></g>
+    <g fill="#3C9270"><circle cx="848" cy="96" r="50"/><circle cx="922" cy="160" r="46"/></g>
+    <g fill="#7A4A30"><rect x="470" y="372" width="344" height="16"/><rect x="470" y="396" width="344" height="16"/><rect x="458" y="434" width="368" height="18"/></g>
+    <g fill="#1D2F3A"><rect x="492" y="364" width="12" height="130"/><rect x="780" y="364" width="12" height="130"/></g>
+  </g>
+</defs>
+</svg>
+
+<main id="deck">
+
+<!-- ================= SLIDE 1: COVER ================= -->
+<section class="s on">
+  <svg class="bg" viewBox="0 0 960 540" role="img" aria-label="Campus bench with forgotten backpack, water bottle, and key">
+    <use href="#campus"/>
+    <use href="#bag" x="566" y="284" width="126" height="156"/>
+    <use href="#bot" x="710" y="344" width="30" height="92"/>
+    <use href="#key" x="506" y="414" width="52" height="24"/>
+    <path d="M0 0H438C478 180 416 360 456 540H0Z" fill="#0F5C6E"/>
+  </svg>
+  <div style="position:absolute;left:4.8%;top:7.5%;width:40%;color:#fff">
+    <div style="font-size:1.35cqw;font-weight:600;color:#9CCFC4;line-height:1.4">University of Science, VNU-HCM (HCMUS)<br>Introduction to Software Engineering · Final Defense</div>
+    <div style="display:inline-block;margin-top:2.2cqw;padding:.24cqw .75cqw;border-radius:99px;background:#F2B93B;color:#1D2F3A;font-size:1.12cqw;font-weight:800;letter-spacing:.04em">RELEASE v1.0.0 · TEAM T011</div>
+    <div style="font-size:4.6cqw;font-weight:800;line-height:1.08;margin-top:1.1cqw;letter-spacing:-.02em">US-Recovery</div>
+    <div style="font-size:1.85cqw;line-height:1.35;margin-top:.85cqw;color:#E6F0EF">Multi-University Lost &amp; Found Web Platform with Protected Contact Verification</div>
+    <div style="margin-top:2.8cqw;padding-top:1.3cqw;border-top:1px solid rgba(156,207,196,.35);font-size:1.32cqw;line-height:1.68;color:#E6F0EF">
+      <div><b style="color:#F2B93B">24127434</b> Đỗ Vĩnh Kỳ · <i>Team Lead / PM</i></div>
+      <div><b style="color:#F2B93B">24127374</b> Huỳnh Thái Hòa · <i>Business Analyst</i></div>
+      <div><b style="color:#F2B93B">24127117</b> Nguyễn Anh Tá · <i>Designer / Architect</i></div>
+      <div><b style="color:#F2B93B">24127357</b> Nguyễn Gia · <i>Developer</i></div>
+      <div><b style="color:#F2B93B">24127490</b> Trần Thiên Phú · <i>Tester</i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 2: PROBLEM & POSITION STATEMENT ================= -->
+<section class="s" style="background:#FBF1D9">
+  <div class="kicker">01 · Vision &amp; Value Proposition</div>
+  <div class="speaker-tag">Speaker 1 · PM</div>
+  <div class="pnum">02 / 18</div>
+  <h2>Problem &amp; Product Position Statement</h2>
+  <div class="sub">Replacing chaotic, unverified social-media posts with structured campus recovery and privacy-first claim verification</div>
+  <div class="body">
+    <div class="g2-46">
+      <div class="col">
+        <div class="card t-coral" style="flex:1">
+          <div>
+            <h3>Why Current Channels Fail</h3>
+            <ul>
+              <li><b>Fragmented posts:</b> Lost student IDs, wallets, keys, and electronics are scattered across class &amp; campus Facebook/Zalo groups and buried within hours.</li>
+              <li><b>False claims ("nhận vơ"):</b> Publicly posting full item photos and phone numbers enables strangers to impersonate owners or harvest personal data.</li>
+              <li><b>Campus silos:</b> Students losing items across neighboring universities have no structured cross-campus search or date filtering.</li>
+            </ul>
+          </div>
+          <div style="margin-top:.8cqw;display:flex;align-items:center;justify-content:space-around;background:#F8E3D6;border-radius:.65cqw;padding:.65cqw">
+            <svg viewBox="0 0 320 62" style="width:94%;height:auto">
+              <use href="#card" x="6" y="4" width="76" height="50"/>
+              <use href="#wal" x="96" y="5" width="66" height="49"/>
+              <use href="#key" x="176" y="16" width="66" height="31"/>
+              <use href="#bag" x="256" y="2" width="46" height="57"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="card t-teal">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75cqw">
+            <h3 style="margin:0">Product Position Statement</h3>
+            <span class="badge">PA1 · Vision</span>
+          </div>
+          <div class="pos-grid">
+            <div class="pos-k">For</div><div class="pos-v"><b>University students &amp; campus communities</b> (piloting at HCMUS, expandable across Vietnam's <code>.edu.vn</code> universities).</div>
+            <div class="pos-k">Who</div><div class="pos-v">Need to recover lost belongings or return found items quickly without exposing personal contact details publicly.</div>
+            <div class="pos-k">The</div><div class="pos-v"><b>US-Recovery</b> centralized, multi-university lost-and-found web platform.</div>
+            <div class="pos-k">That</div><div class="pos-v">Provides structured search/filtering (campus, category, ICT incident date) and a transparent <b>Claim verification workflow</b>.</div>
+            <div class="pos-k">Unlike</div><div class="pos-v">Unofficial Facebook and Zalo groups where posts sink quickly, lack moderation, and offer zero ownership verification.</div>
+            <div class="pos-k">Our Product</div><div class="pos-v">Enforces <b>approved university email sign-up</b>, isolates private contact data in PostgreSQL, and unlocks contact <b>only after Claim acceptance</b>.</div>
+          </div>
+        </div>
+        <div class="pill-strip" style="margin-top:.6cqw;padding:.6cqw 1cqw;font-size:1.12cqw">
+          <span><b>Core Guarantee:</b> Zero public contact exposure — verified before release.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 3: USERS, STAKEHOLDERS & MARKET ================= -->
+<section class="s" style="background:#E6F0EF">
+  <div class="kicker">01 · Users &amp; Market</div>
+  <div class="speaker-tag">Speaker 1 · PM</div>
+  <div class="pnum">03 / 18</div>
+  <h2>Target Users, Stakeholders &amp; Market</h2>
+  <div class="sub">Designed for high-density Vietnamese university campuses, launching at HCMUS with built-in multi-university expansion</div>
+  <div class="body">
+    <div class="col" style="height:100%;justify-content:space-between">
+      <div class="g4" style="flex:1">
+        <div class="card t-teal">
+          <div>
+            <span class="badge" style="margin-bottom:.55cqw">PRIMARY USER</span>
+            <h3>University Students</h3>
+            <ul>
+              <li>Verified via approved <code>.edu.vn</code> email.</li>
+              <li>Post Lost (0–5 imgs) or Found (1–5 imgs) items.</li>
+              <li>Submit/review Claims with private evidence.</li>
+            </ul>
+          </div>
+          <div style="font-size:1.05cqw;color:var(--muted);padding-top:.5cqw;border-top:1px solid #DCE6E8"><b>Goal:</b> Fast, safe recovery without spam.</div>
+        </div>
+        <div class="card t-mid">
+          <div>
+            <span class="badge mid" style="margin-bottom:.55cqw">PUBLIC ACCESS</span>
+            <h3>Guest Visitors</h3>
+            <ul>
+              <li>Browse &amp; search all Active/Resolved posts with zero sign-up friction.</li>
+              <li>Filter by university, campus, category, and incident date.</li>
+              <li>Submit public school onboarding requests.</li>
+            </ul>
+          </div>
+          <div style="font-size:1.05cqw;color:var(--muted);padding-top:.5cqw;border-top:1px solid #DCE6E8"><b>Limit:</b> Cannot post, claim, or see contact.</div>
+        </div>
+        <div class="card t-coral">
+          <div>
+            <span class="badge coral" style="margin-bottom:.55cqw">GOVERNANCE</span>
+            <h3>Platform Admin</h3>
+            <ul>
+              <li>Moderate posts hidden by 3 distinct reports (Keep/Remove).</li>
+              <li>Search &amp; permanently ban offending student accounts.</li>
+              <li>Manage item categories &amp; approve/reject new universities.</li>
+            </ul>
+          </div>
+          <div style="font-size:1.05cqw;color:var(--muted);padding-top:.5cqw;border-top:1px solid #DCE6E8"><b>Constraint:</b> No contact-read bypass.</div>
+        </div>
+        <div class="card t-amber">
+          <div>
+            <span class="badge amber" style="margin-bottom:.55cqw">PARTNERS &amp; SPONSOR</span>
+            <h3>Universities &amp; Faculty</h3>
+            <ul>
+              <li><b>Universities:</b> Request domain &amp; campus onboarding (UC-12/13) without needing an account.</li>
+              <li><b>Instructor / Sponsor:</b> Evaluates SE discipline, quality gates, and working software.</li>
+            </ul>
+          </div>
+          <div style="font-size:1.05cqw;color:var(--muted);padding-top:.5cqw;border-top:1px solid #DCE6E8"><b>Growth:</b> Domain allowlist scales cleanly.</div>
+        </div>
+      </div>
+      <div class="pill-strip">
+        <span><b>Pilot Market (Seeded):</b> HCMUS (<code>@student.hcmus.edu.vn</code>, <code>@clc.fitus.edu.vn</code>) — responsive web across desktop &amp; mobile (360–1920 px), zero install friction.</span>
+        <span style="flex-shrink:0"><b>Expansion Path:</b> Self-service <code>.edu.vn</code> onboarding → Admin approval</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 4: PROJECT MANAGEMENT — TEAM STRUCTURE ================= -->
+<section class="s" style="background:#FFFFFF">
+  <div class="kicker">02 · Project Management</div>
+  <div class="speaker-tag">Speaker 1 · PM</div>
+  <div class="pnum">04 / 18</div>
+  <h2>Team Structure, Roles &amp; Engineering Governance</h2>
+  <div class="sub">Five specialized roles with explicit backup coverage, equal 20% contribution agreement, and strict PR/CI controls</div>
+  <div class="body">
+    <div class="col" style="height:100%;justify-content:space-between">
+      <div class="g5" style="flex:1">
+        <div class="card t-teal">
+          <div>
+            <span class="badge" style="margin-bottom:.5cqw">20% · PM</span>
+            <h3 style="font-size:1.38cqw">Đỗ Vĩnh Kỳ</h3>
+            <p style="font-size:1.06cqw;color:var(--muted);margin-bottom:.5cqw">24127434 · <b>Team Lead</b></p>
+            <ul>
+              <li>PA1 plan, WBS, risks &amp; PA5 coordination.</li>
+              <li>Vercel repo/hosting setup &amp; report integration.</li>
+              <li>Coding standards, PR merges &amp; demo prep.</li>
+            </ul>
+          </div>
+          <div style="font-size:1.02cqw;color:var(--teal);font-weight:600;padding-top:.45cqw;border-top:1px solid #DCE6E8">Backup: Huỳnh Thái Hòa</div>
+        </div>
+        <div class="card t-mid">
+          <div>
+            <span class="badge mid" style="margin-bottom:.5cqw">20% · BA</span>
+            <h3 style="font-size:1.38cqw">Huỳnh Thái Hòa</h3>
+            <p style="font-size:1.06cqw;color:var(--muted);margin-bottom:.5cqw">24127374 · <b>Analyst</b></p>
+            <ul>
+              <li>PA2 SRS (11 FR, 5 NFR, 13 UC, BR-01–04).</li>
+              <li>PA4 BA rules handoff (images &amp; ICT dates).</li>
+              <li>Feature status, User Guide &amp; 8m45s demo video.</li>
+            </ul>
+          </div>
+          <div style="font-size:1.02cqw;color:var(--teal);font-weight:600;padding-top:.45cqw;border-top:1px solid #DCE6E8">Backup: Nguyễn Gia</div>
+        </div>
+        <div class="card t-amber">
+          <div>
+            <span class="badge amber" style="margin-bottom:.5cqw">20% · ARCH</span>
+            <h3 style="font-size:1.38cqw">Nguyễn Anh Tá</h3>
+            <p style="font-size:1.06cqw;color:var(--muted);margin-bottom:.5cqw">24127117 · <b>Designer</b></p>
+            <ul>
+              <li>PA3 C4 architecture, ADRs &amp; UML/State.</li>
+              <li>15 Figma screens + mobile 360px variants.</li>
+              <li>UI conformance review &amp; UC-14 scope sign-off.</li>
+            </ul>
+          </div>
+          <div style="font-size:1.02cqw;color:var(--teal);font-weight:600;padding-top:.45cqw;border-top:1px solid #DCE6E8">Backup: Trần Thiên Phú</div>
+        </div>
+        <div class="card t-coral">
+          <div>
+            <span class="badge coral" style="margin-bottom:.5cqw">20% · DEV</span>
+            <h3 style="font-size:1.38cqw">Nguyễn Gia</h3>
+            <p style="font-size:1.06cqw;color:var(--muted);margin-bottom:.5cqw">24127357 · <b>Developer</b></p>
+            <ul>
+              <li>Express 5 API, React 19 UI, 7 SQL migrations.</li>
+              <li>Unit/PG integration/Playwright tests &amp; CI.</li>
+              <li>Deployment wiring, DEF fixes &amp; PR #103 perf.</li>
+            </ul>
+          </div>
+          <div style="font-size:1.02cqw;color:var(--teal);font-weight:600;padding-top:.45cqw;border-top:1px solid #DCE6E8">Backup: Đỗ Vĩnh Kỳ</div>
+        </div>
+        <div class="card t-ink">
+          <div>
+            <span class="badge" style="background:var(--teal-deep);margin-bottom:.5cqw">20% · QA</span>
+            <h3 style="font-size:1.38cqw">Trần Thiên Phú</h3>
+            <p style="font-size:1.06cqw;color:var(--muted);margin-bottom:.5cqw">24127490 · <b>Tester</b></p>
+            <ul>
+              <li>PA4 Test Plan, EP/BVA &amp; 38 test cases.</li>
+              <li>567-step checklist &amp; R1–R16 Postman checks.</li>
+              <li>k6 load testing (caught TC-NF-02) &amp; DEF logs.</li>
+            </ul>
+          </div>
+          <div style="font-size:1.02cqw;color:var(--teal);font-weight:600;padding-top:.45cqw;border-top:1px solid #DCE6E8">Backup: Nguyễn Anh Tá</div>
+        </div>
+      </div>
+      <div class="pill-strip">
+        <span><b>Git &amp; Review Discipline:</b> Protected <code>main</code> branch · ≥ 1 PR approval required · Automated Backend &amp; Frontend CI (build, ESLint 0 warnings, tests) · Conventional Commits</span>
+        <span style="flex-shrink:0"><b>Tools:</b> GitHub · Figma · Discord · k6 · Postman</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 5: WATERFALL 5 PHASE GATES & PLAN VS ACTUAL ================= -->
+<section class="s dark" style="background:#0F5C6E">
+  <svg class="bg" viewBox="0 0 960 540" aria-hidden="true">
+    <path d="M0 430L960 215V540H0Z" fill="#0B4A59" opacity=".55"/>
+    <path d="M188 265L204 265M380 265L396 265M572 265L588 265M764 265L780 265" stroke="#F2B93B" stroke-width="3" stroke-dasharray="4 3"/>
+  </svg>
+  <div class="kicker">02 · Project Management — Process</div>
+  <div class="speaker-tag">Speaker 1 · PM</div>
+  <div class="pnum">05 / 18</div>
+  <h2>Waterfall Process: 5 Phase Gates &amp; Plan vs. Actual</h2>
+  <div class="sub">Sequential phase-gate execution from PA1 to PA5 · Initial effort estimate: <b>259 person-hours</b> (~26.4M VND notional budget)</div>
+  <div class="body tight">
+    <div style="display:flex;flex-direction:column;justify-content:space-between;height:100%">
+      <div class="wf-stairs">
+        <div class="wf-step" style="margin-top:0cqw">
+          <div>
+            <div class="wf-top"><span class="wf-code">PA1</span><span class="wf-meta">22/10 · 26h</span></div>
+            <div class="wf-ttl">Initiation &amp; Planning</div>
+            <div class="wf-own">Lead: PM · BA · Arch</div>
+            <ul class="wf-ul">
+              <li>Vision &amp; Must scope (F01–05)</li>
+              <li>3-level WBS &amp; 259h estimate</li>
+              <li>7 risks (R1–R7), Git rules</li>
+            </ul>
+          </div>
+          <div class="wf-gate"><b>Gate 1:</b> Freeze scope &amp; plan</div>
+        </div>
+        <div class="wf-step" style="margin-top:1.1cqw">
+          <div>
+            <div class="wf-top"><span class="wf-code">PA2</span><span class="wf-meta">01/11 · 42h</span></div>
+            <div class="wf-ttl">Requirements (SRS)</div>
+            <div class="wf-own">Lead: BA · PM review</div>
+            <ul class="wf-ul">
+              <li>11 FR &amp; 5 measurable NFRs</li>
+              <li>BR-01–04, 13 Use Cases</li>
+              <li>Prototype &amp; Traceability</li>
+            </ul>
+          </div>
+          <div class="wf-gate"><b>Gate 2:</b> Freeze SRS &amp; ACs</div>
+        </div>
+        <div class="wf-step" style="margin-top:2.2cqw">
+          <div>
+            <div class="wf-top"><span class="wf-code">PA3</span><span class="wf-meta">20/11 · 48h</span></div>
+            <div class="wf-ttl">System &amp; UI Design</div>
+            <div class="wf-own">Lead: Arch · Dev</div>
+            <ul class="wf-ul">
+              <li>C4 diagrams &amp; 5 ADRs</li>
+              <li>17-table ERD (SQL verified)</li>
+              <li>15 Figma screens + 360px</li>
+            </ul>
+          </div>
+          <div class="wf-gate"><b>Gate 3:</b> Freeze arch &amp; schema</div>
+        </div>
+        <div class="wf-step" style="margin-top:3.3cqw">
+          <div>
+            <div class="wf-top"><span class="wf-code">PA4</span><span class="wf-meta">06/12 · 32h</span></div>
+            <div class="wf-ttl">Test Plan &amp; Design</div>
+            <div class="wf-own">Lead: Tester · BA handoff</div>
+            <ul class="wf-ul">
+              <li>4-level plan, EP/BVA/DT</li>
+              <li>38 cases &amp; R1–R16 matrix</li>
+              <li>567-step test checklist</li>
+            </ul>
+          </div>
+          <div class="wf-gate"><b>Gate 4:</b> Freeze test baseline</div>
+        </div>
+        <div class="wf-step hi" style="margin-top:4.4cqw">
+          <div>
+            <div class="wf-top"><span class="wf-code">PA5</span><span class="wf-meta">20/12 · 111h</span></div>
+            <div class="wf-ttl">Build, Test &amp; Deploy</div>
+            <div class="wf-own">Lead: Dev · Tester · All</div>
+            <ul class="wf-ul">
+              <li>Express 5 + React 19 + CI</li>
+              <li>38/38 passed, 3 DEFs closed</li>
+              <li>v1.0.0 live + 8m45s video</li>
+            </ul>
+          </div>
+          <div class="wf-gate"><b>Gate 5:</b> 13/13 Must UCs live</div>
+        </div>
+      </div>
+      <div style="background:rgba(10,42,51,.58);border:1px solid rgba(156,207,196,.3);border-radius:.7cqw;padding:.75cqw 1.2cqw;display:flex;justify-content:space-between;align-items:center;gap:1.5cqw;color:#E6F0EF;font-size:1.14cqw;line-height:1.34">
+        <span><b style="color:#F2B93B">Plan vs. Actual:</b> PA1 on time (W3) · PA2/PA3 reviews extended into W7–W8 · PA4 merged 07/12 (+1d) · PA5 code merged 09/12, public checks 12/12, retests &amp; perf done 21/12 → <b>v1.0.0</b>.</span>
+        <span style="flex-shrink:0;text-align:right"><b style="color:#F2B93B">Effort Caveat:</b> Actual hours untracked (incl. AI review)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 6: INTENSIVE PHASE-BY-PHASE DELIVERABLES ================= -->
+<section class="s" style="background:#E6F0EF">
+  <div class="kicker">02 · Project Management — Waterfall Deep Dive</div>
+  <div class="speaker-tag">Speaker 1 · PM</div>
+  <div class="pnum">06 / 18</div>
+  <h2>Waterfall Deliverables &amp; Change Control</h2>
+  <div class="sub">Traceable engineering artifacts produced at each phase gate — showing how requirements evolved safely across boundaries</div>
+  <div class="body tight">
+    <div class="pm-grid">
+      <div class="pm-row">
+        <div class="pm-id"><strong>PA1 · Plan</strong><span>22/10 · 26h</span></div>
+        <div class="pm-main"><div><b>Artifacts:</b> Vision, Position Statement, 4 stakeholders, 5 Must features (<code>F01–F05</code>), preliminary React/Express/Supabase stack, 3-level WBS, <b>259h</b> effort estimate, <b>7 risks (R1–R7)</b>, backup matrix, GitHub setup.</div></div>
+        <div class="pm-gate"><b>Exit Gate 1</b><code>T011_PA1.pdf</code> — Scope &amp; governance locked.</div>
+      </div>
+      <div class="pm-row r2">
+        <div class="pm-id"><strong>PA2 · SRS</strong><span>01/11 · 42h</span></div>
+        <div class="pm-main"><div><b>Artifacts:</b> <b>11 FRs</b> (<code>FR-01–08</code> Must, <code>FR-09</code> Should, <code>FR-10/11</code> Could/Would), <b>5 measurable NFRs</b>, business rules <code>BR-01–04</code>, <b>13 Use Case specs</b> (main/alt/exception flows), initial UI prototype, and Traceability Matrix.</div></div>
+        <div class="pm-gate"><b>Exit Gate 2</b><code>T011_PA2.pdf</code> — Requirements &amp; AC baseline.</div>
+      </div>
+      <div class="pm-row r3">
+        <div class="pm-id"><strong>PA3 · Design</strong><span>20/11 · 48h</span></div>
+        <div class="pm-main"><div><b>Artifacts:</b> 4 C4 diagrams, <b>5 ADRs</b> (<code>ADR-001–005</code>), OOD Class + 5 Sequence + Post/Claim State Machines, SQL-verified <b>17-table ERD</b> (126 cols, 27 FKs), <b>15 Figma screens</b> (<code>SCR-01–15</code>) + 8 mobile 360px/state frames.</div></div>
+        <div class="pm-gate"><b>Change Control (§8)</b>Post-moderation (3 reports) &amp; mandatory contact locked.</div>
+      </div>
+      <div class="pm-row r4">
+        <div class="pm-id"><strong>PA4 · Test Plan</strong><span>06/12 · 32h</span></div>
+        <div class="pm-main"><div><b>Artifacts:</b> 4-level Test Plan, <b>BA Functional Rules Handoff</b> (resolving <code>LOST 0–5</code> / <code>FOUND 1–5</code> images &amp; ICT <code>incident_at</code> dates), EP/BVA/Decision Table/State design, <b>38 test cases</b>, <b>R1–R16</b> security matrix, 567-step checklist.</div></div>
+        <div class="pm-gate"><b>Exit Gate 4</b><code>T011_PA4.pdf</code> — Executable acceptance baseline.</div>
+      </div>
+      <div class="pm-row r5">
+        <div class="pm-id"><strong>PA5 · Delivery</strong><span>20/12 · 111h</span></div>
+        <div class="pm-main"><div><b>Artifacts:</b> Express 5 + React 19 app, <b>7 SQL migrations</b>, 3 restricted DB roles, private storage (60s signed URLs), CI pipelines, <b>38/38 cases passed</b>, <b>DEF-001–003</b> closed, P95 <code>2.37s → 0.29s</code>, <b>v1.0.0</b> public deploy + 8m45s video.</div></div>
+        <div class="pm-gate"><b>Exit Gate 5</b>13/13 Must UCs verified; UC-14 Partial agreed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 7: RISK MANAGEMENT ================= -->
+<section class="s" style="background:#FFFFFF">
+  <div class="kicker">02 · Project Management — Risks</div>
+  <div class="speaker-tag">Speaker 1 · PM</div>
+  <div class="pnum">07 / 18</div>
+  <h2>Risk Management (R1–R7) &amp; Realized Risks</h2>
+  <div class="sub">Risks identified in PA1 (Probability × Loss = Exposure) — three materialized during PA5 and were actively mitigated</div>
+  <div class="body tight">
+    <div class="col" style="height:100%;justify-content:space-between">
+      <table class="dt">
+        <thead>
+          <tr><th style="width:7%">ID</th><th style="width:27%">Risk Description</th><th style="width:9%">P×L=RE</th><th style="width:11%">Owner</th><th style="width:46%">Planned Mitigation &amp; Actual PA5 Outcome</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hi"><td><b>R3</b></td><td>Insufficient time / performance shortfall in core PA5 delivery</td><td>4×5=<b>20</b></td><td>Team Lead</td><td><b>Realized (latency):</b> Initial k6 P95 hit 2.37s. Resolved via PR #103 query coalescing &amp; signed-URL cache → <b>0.29s</b>.</td></tr>
+          <tr><td><b>R2</b></td><td>Scope creep exceeding 3-week coding window</td><td>4×4=<b>16</b></td><td>BA</td><td><b>Prevented:</b> Enforced MoSCoW — delivered 13/13 Must UCs; deferred general inbox UI (UC-14 Partial), OCR &amp; AI.</td></tr>
+          <tr><td><b>R5</b></td><td>Private contact leakage or unsafe claim verification</td><td>3×5=<b>15</b></td><td>Developer</td><td><b>Prevented:</b> Separate <code>private</code> schema, 3 DB roles, no Admin bypass; passed 100% of R1–R16 Postman checks.</td></tr>
+          <tr class="hi"><td><b>R1</b></td><td>Member unavailable during PA5 deliverables</td><td>3×4=<b>12</b></td><td>Team Lead</td><td><b>Realized (demo video):</b> Backup protocol triggered — BA took over recording &amp; delivered the 8m45s demo video on time.</td></tr>
+          <tr class="hi"><td><b>R4</b></td><td>Email verification or SMTP delivery failure</td><td>3×4=<b>12</b></td><td>Developer</td><td><b>Realized (Render Free SMTP block + DEF-003):</b> Added Brevo HTTPS adapter + outbox retry queue; fixed Auth redirect URL.</td></tr>
+          <tr><td><b>R7</b></td><td>Production deployment failure before final demo</td><td>3×4=<b>12</b></td><td>Developer</td><td><b>Mitigated:</b> Deployed early (12/12), verified <code>/health</code> &amp; <code>/ready</code>, recorded backup video; warm up Render before live demo.</td></tr>
+          <tr><td><b>R6</b></td><td>Design inconsistent with PA2 requirements</td><td>3×3=<b>9</b></td><td>Designer</td><td><b>Controlled:</b> Cross-reviews + PA3 §8 change log + PA4 BA handoff resolved the PA2/PA3 minimum image rule conflict.</td></tr>
+        </tbody>
+      </table>
+      <div class="pill-strip" style="padding:.65cqw 1.15cqw;font-size:1.12cqw">
+        <span><b>Key Takeaway:</b> Highlighted rows (<b>R1, R3, R4</b>) actually occurred in PA5 — pre-planned backups, outbox retries, and load testing turned all three into closed wins.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 8: REQUIREMENTS — USE CASE MODEL & SCOPE ================= -->
+<section class="s" style="background:#E6F0EF">
+  <div class="kicker">03 · Requirements Engineering</div>
+  <div class="speaker-tag">Speaker 2 · BA</div>
+  <div class="pnum">08 / 18</div>
+  <h2>Use Case Model &amp; Functional Scope</h2>
+  <div class="sub">13 Must-have Use Cases (UC-01–UC-13) across 3 actors — all delivered; explicit scope boundaries agreed before coding</div>
+  <div class="body tight">
+    <div class="g2-64">
+      <div class="card t-teal" style="padding:.9cqw 1cqw">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.35cqw">
+          <h3 style="margin:0;font-size:1.38cqw">Use Case Model (Actors → Must-Have UCs)</h3>
+          <span class="badge green">13 / 13 DONE</span>
+        </div>
+        <svg viewBox="0 0 540 355" style="width:100%;height:auto;flex:1" role="img" aria-label="Use Case diagram showing Guest, Student, and Admin actors mapped to UC-01 through UC-13">
+          <rect x="112" y="6" width="420" height="342" rx="12" fill="#F6FAFA" stroke="#0F5C6E" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="322" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5C6E">US-Recovery System Boundary</text>
+
+          <!-- Actors -->
+          <g stroke="#1D2F3A" stroke-width="2.2" fill="none">
+            <!-- Guest -->
+            <circle cx="44" cy="62" r="11" fill="#E6F0EF"/><path d="M44 73V102M29 85H59M44 102L32 120M44 102L56 120"/>
+            <!-- Student -->
+            <circle cx="44" cy="176" r="11" fill="#FBF1D9"/><path d="M44 187V216M29 199H59M44 216L32 234M44 216L56 234"/>
+            <!-- Admin -->
+            <circle cx="44" cy="288" r="11" fill="#F8E3D6"/><path d="M44 299V328M29 311H59M44 328L32 344M44 328L56 344"/>
+          </g>
+          <g font-size="12" font-weight="700" text-anchor="middle" fill="#1D2F3A">
+            <text x="44" y="136">Guest</text>
+            <text x="44" y="250">Student</text>
+            <text x="44" y="354" font-size="11">Admin</text>
+          </g>
+          <!-- Generalization arrows -->
+          <path d="M44 162V142" stroke="#1F7F8C" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <path d="M44 274V256" stroke="#E4674A" stroke-width="1.8" stroke-dasharray="3 2"/>
+
+          <!-- Connector lines -->
+          <g stroke="#8AA7AE" stroke-width="1.4">
+            <line x1="60" y1="78" x2="132" y2="56"/><line x1="60" y1="84" x2="132" y2="96"/><line x1="60" y1="90" x2="132" y2="134"/>
+            <line x1="60" y1="194" x2="132" y2="174"/><line x1="60" y1="200" x2="132" y2="212"/><line x1="60" y1="206" x2="132" y2="250"/>
+            <line x1="60" y1="306" x2="132" y2="290"/><line x1="60" y1="312" x2="132" y2="326"/>
+          </g>
+
+          <!-- UC pills -->
+          <g font-size="10.4" font-weight="600">
+            <!-- Guest UCs -->
+            <rect x="132" y="38" width="186" height="30" rx="15" fill="#E6F0EF" stroke="#1F7F8C" stroke-width="1.5"/>
+            <text x="225" y="57" text-anchor="middle" fill="#1D2F3A">UC-01 Register &amp; Verify Email</text>
+            <rect x="330" y="38" width="188" height="30" rx="15" fill="#E6F0EF" stroke="#1F7F8C" stroke-width="1.5"/>
+            <text x="424" y="57" text-anchor="middle" fill="#1D2F3A">UC-02 Login / Logout &amp; Roles</text>
+
+            <rect x="132" y="78" width="186" height="30" rx="15" fill="#E6F0EF" stroke="#1F7F8C" stroke-width="1.5"/>
+            <text x="225" y="97" text-anchor="middle" fill="#1D2F3A">UC-03 Search &amp; Filter Posts</text>
+            <rect x="330" y="78" width="188" height="30" rx="15" fill="#E6F0EF" stroke="#1F7F8C" stroke-width="1.5"/>
+            <text x="424" y="97" text-anchor="middle" fill="#1D2F3A">UC-04 View Public Post Detail</text>
+
+            <rect x="132" y="118" width="386" height="28" rx="14" fill="#E6F0EF" stroke="#1F7F8C" stroke-width="1.5"/>
+            <text x="325" y="136" text-anchor="middle" fill="#1D2F3A">UC-12 Submit University Onboarding Request (Public)</text>
+
+            <!-- Student UCs -->
+            <rect x="132" y="158" width="186" height="30" rx="15" fill="#FBF1D9" stroke="#D28E05" stroke-width="1.5"/>
+            <text x="225" y="177" text-anchor="middle" fill="#1D2F3A">UC-05 Create Lost/Found Post</text>
+            <rect x="330" y="158" width="188" height="30" rx="15" fill="#FBF1D9" stroke="#D28E05" stroke-width="1.5"/>
+            <text x="424" y="177" text-anchor="middle" fill="#1D2F3A">UC-06 Edit / Resolve / Close</text>
+
+            <rect x="132" y="196" width="186" height="30" rx="15" fill="#FBF1D9" stroke="#D28E05" stroke-width="1.5"/>
+            <text x="225" y="215" text-anchor="middle" fill="#1D2F3A">UC-07 Submit Claim &amp; Proof</text>
+            <rect x="330" y="196" width="188" height="30" rx="15" fill="#FBF1D9" stroke="#D28E05" stroke-width="1.5"/>
+            <text x="424" y="215" text-anchor="middle" fill="#1D2F3A">UC-08 Accept/Reject &amp; Contact</text>
+
+            <rect x="132" y="234" width="186" height="30" rx="15" fill="#FBF1D9" stroke="#D28E05" stroke-width="1.5"/>
+            <text x="225" y="253" text-anchor="middle" fill="#1D2F3A">UC-09 Report Abusive Post</text>
+            <rect x="330" y="234" width="188" height="30" rx="15" fill="#FFF" stroke="#9DB0B6" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="424" y="253" text-anchor="middle" fill="#4B636E">UC-14 Notices (Partial · FR-09)</text>
+
+            <!-- Admin UCs -->
+            <rect x="132" y="274" width="386" height="30" rx="15" fill="#F8E3D6" stroke="#E4674A" stroke-width="1.5"/>
+            <text x="325" y="293" text-anchor="middle" fill="#1D2F3A">UC-10 Moderate Reported Posts (Keep/Remove) &amp; Ban Accounts</text>
+
+            <rect x="132" y="311" width="186" height="29" rx="14.5" fill="#F8E3D6" stroke="#E4674A" stroke-width="1.5"/>
+            <text x="225" y="330" text-anchor="middle" fill="#1D2F3A">UC-11 Manage Categories</text>
+            <rect x="330" y="311" width="188" height="29" rx="14.5" fill="#F8E3D6" stroke="#E4674A" stroke-width="1.5"/>
+            <text x="424" y="330" text-anchor="middle" fill="#1D2F3A">UC-13 Review School Requests</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col">
+        <div class="card t-mid" style="flex:1">
+          <div>
+            <h3>5 Must-Have Feature Groups</h3>
+            <ul>
+              <li><b>F01 · Auth &amp; Roles</b> (FR-01–02): Approved <code>.edu.vn</code> sign-up, 24h email confirmation, role-based access.</li>
+              <li><b>F02 · Post Lifecycle</b> (FR-03): Create, edit (preserving private details), self-resolve, soft-close.</li>
+              <li><b>F03 · Search &amp; Filter</b> (FR-04): Full-text keyword + type, campus, category, ICT incident-date range.</li>
+              <li><b>F04 · Claim &amp; Contact</b> (FR-05–06): Verification question / proof image → atomic accept → contact unlock.</li>
+              <li><b>F05 · Admin Governance</b> (FR-07–08): 3-report queue, student search/ban, categories, school requests.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card t-amber">
+          <div>
+            <h3 style="font-size:1.38cqw">Scope Discipline (MoSCoW)</h3>
+            <ul>
+              <li><b>Should — UC-14 (Partial):</b> Backend inbox + frontend ban-cancellation notices built; general inbox UI agreed deferred.</li>
+              <li><b>Out of Scope:</b> OCR student-card scan (UC-15), AI Smart Matching (FR-11), native apps, real-time chat, university SSO, satellite maps.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 9: CORE BUSINESS RULES & WORKFLOWS ================= -->
+<section class="s" style="background:#FBF1D9">
+  <div class="kicker">03 · Requirements — Business Rules</div>
+  <div class="speaker-tag">Speaker 2 · BA</div>
+  <div class="pnum">09 / 18</div>
+  <h2>Core Business Rules (BR-01–BR-04) &amp; Key Workflows</h2>
+  <div class="sub">Strict domain invariants enforced across UI validation, Express services, and PostgreSQL constraints</div>
+  <div class="body tight">
+    <div class="g2" style="grid-template-rows:1fr 1fr;gap:1.35cqw">
+      <div class="card t-teal">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.45cqw">
+            <h3 style="margin:0">BR-01 · Approved School Auth</h3>
+            <span class="badge">UC-01 · UC-02</span>
+          </div>
+          <ul>
+            <li>Exact match against approved <code>.edu.vn</code> allowlist (pending/rejected domains blocked).</li>
+            <li>Single-use email verification link (24h TTL); unverified users cannot post or claim.</li>
+            <li><b>5 consecutive wrong passwords</b> trigger a 15-minute temporary login lock; logout/ban revokes tracked sessions immediately.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card t-mid">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.45cqw">
+            <h3 style="margin:0">Post Rules: LOST vs. FOUND</h3>
+            <span class="badge mid">UC-05 · UC-06</span>
+          </div>
+          <ul>
+            <li>Valid posts publish immediately as <code>ACTIVE</code> (post-moderation, no pre-approval bottleneck).</li>
+            <li><b>LOST:</b> 0–5 images (JPG/PNG ≤ 5 MiB), optional reward &amp; private identifier.</li>
+            <li><b>FOUND:</b> <b>1–5 images mandatory</b> + verification question (locked once a Pending Claim exists).</li>
+            <li>10-digit phone or valid email required; future <code>incident_at</code> rejected.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card t-amber">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.45cqw">
+            <h3 style="margin:0">BR-02 &amp; BR-04 · Claim &amp; Contact</h3>
+            <span class="badge amber">UC-07 · UC-08</span>
+          </div>
+          <ul>
+            <li>Non-owners submit 1 pending Claim per post (security answer for FOUND; location message or evidence image for LOST).</li>
+            <li><b>Atomic ACCEPT:</b> Claim → <code>ACCEPTED</code>, Post → <code>RESOLVED</code>, all other pending Claims → <code>REJECTED</code>.</li>
+            <li>Only owner &amp; accepted claimant unlock each other's contact — <b>zero Admin bypass</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card t-coral">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.45cqw">
+            <h3 style="margin:0">BR-03 · Moderation &amp; Bans</h3>
+            <span class="badge coral">UC-09 · UC-10</span>
+          </div>
+          <ul>
+            <li><b>3 distinct pending reporters</b> automatically set Post to <code>REPORTED</code>, hiding it from public search and queueing for Admin.</li>
+            <li>Admin <b>KEEP</b> restores previous status (<code>ACTIVE</code>/<code>RESOLVED</code>); <b>REMOVE</b> requires a reason and cancels pending Claims.</li>
+            <li>Admin <b>BAN</b> revokes sessions, hides posts, cancels pending Claims both ways, and notifies counterparties.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 10: NON-FUNCTIONAL REQUIREMENTS ================= -->
+<section class="s" style="background:#FFFFFF">
+  <div class="kicker">03 · Requirements — Quality Attributes</div>
+  <div class="speaker-tag">Speaker 2 · BA</div>
+  <div class="pnum">10 / 18</div>
+  <h2>Key Non-Functional Requirements (NFR-01–NFR-05)</h2>
+  <div class="sub">Every NFR was defined with measurable acceptance thresholds in PA2 and verified quantitatively in PA5</div>
+  <div class="body tight">
+    <div class="col" style="height:100%;justify-content:space-between">
+      <table class="dt">
+        <thead>
+          <tr><th style="width:9%">ID</th><th style="width:13%">Category</th><th style="width:36%">Measurable Requirement</th><th style="width:28%">Verification Method</th><th style="width:14%">PA5 Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>NFR-01</b></td><td>Performance</td>
+            <td>Under <b>100 concurrent users</b>, search &amp; filter P95 response time <b>≤ 2 s</b> with HTTP error rate &lt; 1%.</td>
+            <td>k6 load tests (5 min, 100 VUs): mixed search (<code>TC-NF-01</code>) &amp; fixed heavy query (<code>TC-NF-02</code>).</td>
+            <td><span class="badge green">PASS · 0.29s</span></td>
+          </tr>
+          <tr>
+            <td><b>NFR-02</b></td><td>Security</td>
+            <td>Zero contact fields in API responses before Claim acceptance; <b>100% HTTPS</b> with HTTP→HTTPS redirect.</td>
+            <td>Postman <b>R1–R16</b> across Guest, Student, Pending/Rejected, Admin + TLS/mixed-content audit.</td>
+            <td><span class="badge green">PASS · 16/16</span></td>
+          </tr>
+          <tr>
+            <td><b>NFR-03</b></td><td>Usability</td>
+            <td>First-time students create a valid complete post unaided within <b>≤ 3 minutes</b> (≥ 4/5 success).</td>
+            <td>Timed usability trial with 5 new student testers (<code>TC-NF-07</code>).</td>
+            <td><span class="badge green">PASS · ≥4/5</span></td>
+          </tr>
+          <tr>
+            <td><b>NFR-04</b></td><td>Compatibility</td>
+            <td>Full layout &amp; function across Chrome, Firefox, Safari from <b>360 px to 1920 px</b>, zero horizontal overflow.</td>
+            <td>DevTools responsive sweep (<code>TC-NF-08</code>), real Android &amp; iPhone tests (<code>TC-NF-09</code>), keyboard a11y (<code>TC-NF-11</code>).</td>
+            <td><span class="badge green">PASS · 3/3</span></td>
+          </tr>
+          <tr>
+            <td><b>NFR-05</b></td><td>Availability</td>
+            <td>Frontend &amp; API uptime <b>≥ 99%</b> during testing and demo window (Weeks 10–11).</td>
+            <td>14-day UptimeRobot monitoring polling every 5 minutes separately for Vercel &amp; Render (<code>TC-NF-10</code>).</td>
+            <td><span class="badge green">PASS · ≥99%</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pill-strip" style="padding:.7cqw 1.2cqw;font-size:1.14cqw">
+        <span><b>PA4 BA Refinements Locked Before Coding:</b> (1) <code>LOST</code> 0–5 imgs vs. <code>FOUND</code> 1–5 imgs · (2) Date filter checks <code>incident_at</code> (not <code>created_at</code>) as inclusive <b>Asia/Ho_Chi_Minh</b> calendar days converted to half-open UTC intervals (<code>TC-DEV-07</code>).</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 11: SYSTEM ARCHITECTURE & TECH STACK ================= -->
+<section class="s" style="background:#E6F0EF">
+  <div class="kicker">04 · System Design</div>
+  <div class="speaker-tag">Speaker 3 · Arch</div>
+  <div class="pnum">11 / 18</div>
+  <h2>3-Tier Architecture &amp; Technology Stack</h2>
+  <div class="sub">Strict API-boundary modular monolith — the browser never connects directly to PostgreSQL, Supabase Auth, or Storage</div>
+  <div class="body tight">
+    <div class="g2-46">
+      <div class="card t-teal" style="padding:1cqw 1.1cqw">
+        <h3 style="margin-bottom:.3cqw;font-size:1.38cqw">Deployment &amp; Layer Flow (ADR-001 · ADR-004)</h3>
+        <svg viewBox="0 0 468 344" style="width:100%;height:auto;flex:1" role="img" aria-label="Three tier architecture from React SPA on Vercel to Express API on Render to Supabase and Brevo">
+          <!-- Tier 1 -->
+          <rect x="10" y="8" width="448" height="74" rx="10" fill="#FBF1D9" stroke="#D28E05" stroke-width="2"/>
+          <text x="26" y="34" font-size="14.5" font-weight="800" fill="#1D2F3A">Presentation Tier · Vercel (Static SPA)</text>
+          <text x="26" y="54" font-size="11" fill="#4B636E">React 19 · TypeScript 6 · Vite 8 · TanStack Query · Radix UI</text>
+          <text x="26" y="70" font-size="10.2" font-weight="600" fill="#0F5C6E">Tab-scoped sessionStorage JWT · Zero DB/Supabase secrets</text>
+
+          <!-- Arrow 1->2 -->
+          <path d="M234 82V112" stroke="#0F5C6E" stroke-width="2.5"/>
+          <polygon points="234,116 228,106 240,106" fill="#0F5C6E"/>
+          <text x="244" y="103" font-size="10.2" font-weight="700" fill="#0F5C6E">HTTPS REST · JSON / Multipart (CORS)</text>
+
+          <!-- Tier 2 -->
+          <rect x="10" y="118" width="448" height="96" rx="10" fill="#0F5C6E"/>
+          <text x="26" y="143" font-size="14.5" font-weight="800" fill="#FFFFFF">Application Tier · Render (Node 24 + Express 5)</text>
+          <text x="26" y="162" font-size="10.4" fill="#CFE5E1">Controllers → 10 Domain Services → SQL Repositories → Adapters</text>
+          <g font-size="9.8" font-weight="700" text-anchor="middle">
+            <rect x="26" y="176" width="90" height="24" rx="5" fill="#1F7F8C"/><text x="71" y="191.5" fill="#fff">Auth &amp; Roles</text>
+            <rect x="124" y="176" width="98" height="24" rx="5" fill="#1F7F8C"/><text x="173" y="191.5" fill="#fff">Posts &amp; Search</text>
+            <rect x="230" y="176" width="112" height="24" rx="5" fill="#F2B93B"/><text x="286" y="191.5" fill="#1D2F3A">Claims &amp; Contact</text>
+            <rect x="350" y="176" width="92" height="24" rx="5" fill="#E4674A"/><text x="396" y="191.5" fill="#fff">Moderation</text>
+          </g>
+
+          <!-- Arrow 2->3 -->
+          <path d="M110 214V244" stroke="#0F5C6E" stroke-width="2.4"/><polygon points="110,248 104,238 116,238" fill="#0F5C6E"/>
+          <path d="M336 214V244" stroke="#E4674A" stroke-width="2.4"/><polygon points="336,248 330,238 342,238" fill="#E4674A"/>
+          <text x="120" y="236" font-size="10" font-weight="700" fill="#0F5C6E">3 Least-Privilege TLS Pools</text>
+          <text x="346" y="236" font-size="10" font-weight="700" fill="#993C1D">HTTPS Mail API</text>
+
+          <!-- Tier 3 -->
+          <rect x="10" y="250" width="274" height="84" rx="10" fill="#1D3F4C"/>
+          <text x="26" y="274" font-size="14" font-weight="800" fill="#fff">Supabase Platform</text>
+          <text x="26" y="293" font-size="10.8" fill="#9CCFC4">• PostgreSQL 16 (app + private)</text>
+          <text x="26" y="309" font-size="10.8" fill="#9CCFC4">• Auth (getUser + 24h OTP)</text>
+          <text x="26" y="325" font-size="10.8" fill="#9CCFC4">• Private Buckets (60s Signed URL)</text>
+
+          <rect x="296" y="250" width="162" height="84" rx="10" fill="#F8E3D6" stroke="#E4674A" stroke-width="2"/>
+          <text x="312" y="274" font-size="14" font-weight="800" fill="#993C1D">Brevo HTTPS</text>
+          <text x="312" y="294" font-size="10.6" fill="#1D2F3A">School-decision</text>
+          <text x="312" y="310" font-size="10.6" fill="#1D2F3A">emails + Outbox</text>
+          <text x="312" y="325" font-size="10.4" font-weight="700" fill="#993C1D">retry queue</text>
+        </svg>
+      </div>
+      <div class="col">
+        <table class="dt" style="height:100%">
+          <thead>
+            <tr><th style="width:22%">Layer</th><th style="width:35%">Chosen Technologies</th><th style="width:43%">Engineering Rationale</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Frontend</b></td><td>React 19, Vite 8, TypeScript 6, React Router 7, TanStack Query, RHF + Zod, Radix UI</td><td>Strong type safety, fast Vite builds, cached query invalidation, accessible dialogs, Vietnamese calendar (DayPicker).</td></tr>
+            <tr><td><b>Backend</b></td><td>Node.js 24 LTS (ESM), Express 5, Zod, Helmet, Rate-Limit, Sharp, Multer</td><td>Shared JS/TS ecosystem across team; <code>sharp</code> validates real image bytes &amp; strips EXIF metadata (JPG/PNG ≤ 5 MiB).</td></tr>
+            <tr><td><b>Database</b></td><td>PostgreSQL 16 (Supabase), <code>pg</code>, PGlite (local fast tests)</td><td>Strict relational integrity, GIN full-text search (<code>simple</code>), partial unique indexes for concurrency, verified TLS.</td></tr>
+            <tr><td><b>Email &amp; Storage</b></td><td>Supabase Auth + Private Storage, Brevo HTTPS API</td><td>Zero custom password hashing; 60s signed URLs protect images; Brevo HTTPS bypasses Render Free outbound SMTP block.</td></tr>
+            <tr><td><b>QA &amp; CI/CD</b></td><td>Jest + Supertest, Playwright + axe-core, k6, Postman, GitHub Actions</td><td>Automated unit, real Postgres 16 concurrency, E2E accessibility, and load benchmarks on every PR.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 12: KEY ARCHITECTURE DECISIONS (ADRs) ================= -->
+<section class="s" style="background:#FFFFFF">
+  <div class="kicker">04 · System Design — Architectural Decisions</div>
+  <div class="speaker-tag">Speaker 3 · Arch</div>
+  <div class="pnum">12 / 18</div>
+  <h2>Key Architecture Decisions (ADR-001–ADR-005)</h2>
+  <div class="sub">Every major technical choice was documented in PA3 with explicit trade-offs and rejected alternatives</div>
+  <div class="body tight">
+    <div class="col" style="height:100%;justify-content:space-between">
+      <div class="adr-grid" style="flex:1">
+        <div class="adr">
+          <div>
+            <div class="adr-id">ADR-001</div>
+            <h4>Modular Monolith REST API</h4>
+            <p>Express API is the <b>single data gateway</b> (controller → service → repo), keeping Claim transactions atomic.</p>
+          </div>
+          <div class="alt"><b>Rejected:</b> Direct SPA→Supabase RLS (hard column hiding/testing) &amp; Microservices (no cross-service TX).</div>
+        </div>
+        <div class="adr">
+          <div>
+            <div class="adr-id">ADR-002</div>
+            <h4>PostgreSQL via Supabase</h4>
+            <p>Strong ACID, foreign keys, <code>tsvector</code> GIN search, and built-in Auth/Storage cut boilerplate.</p>
+          </div>
+          <div class="alt"><b>Rejected:</b> NoSQL (weak relational invariants for Claims/Reports/Audit) &amp; self-hosted VPS ops.</div>
+        </div>
+        <div class="adr">
+          <div>
+            <div class="adr-id">ADR-003</div>
+            <h4>Auth Mediated Through API</h4>
+            <p>API checks approved <code>.edu.vn</code> domains, tracks 5-fail locks, verifies JWT via <code>getUser</code>, and revokes sessions immediately.</p>
+          </div>
+          <div class="alt"><b>Rejected:</b> Direct SPA→Supabase Auth (cannot enforce domain allowlist or 15-min lockout rules).</div>
+        </div>
+        <div class="adr">
+          <div>
+            <div class="adr-id">ADR-004</div>
+            <h4>Vercel + Render + Supabase</h4>
+            <p>Zero-cost cloud tiers with automatic HTTPS, Singapore latency, and isolated staging/prod configs.</p>
+          </div>
+          <div class="alt"><b>Trade-off:</b> Render Free cold starts &amp; blocked SMTP → solved via Brevo HTTPS &amp; outbox retries.</div>
+        </div>
+        <div class="adr a5">
+          <div>
+            <div class="adr-id">ADR-005 · CORE</div>
+            <h4>Isolated Private Contact Table</h4>
+            <p>Contact stored 1-to-1 in <code>private.post_details</code>, returned <b>only</b> via gated endpoints after Claim acceptance.</p>
+          </div>
+          <div class="alt"><b>Rejected:</b> UI-only hiding (leaks in DevTools) or sharing columns in <code>app.posts</code> (accidental leak risk).</div>
+        </div>
+      </div>
+
+      <!-- Visual Contact Locker Bar -->
+      <div style="background:#0F5C6E;border-radius:.85cqw;padding:.9cqw 1.25cqw;display:grid;grid-template-columns:22% repeat(5,1fr);gap:.85cqw;align-items:center;color:#fff">
+        <div>
+          <div style="font-size:1.15cqw;font-weight:800;color:#F2B93B">ADR-005 PROOF</div>
+          <div style="font-size:1.05cqw;color:#CFE5E1;line-height:1.28">Who can read post contact? (Tested R1–R16)</div>
+        </div>
+        <div style="background:rgba(255,255,255,.11);border-radius:.55cqw;padding:.55cqw .65cqw;text-align:center"><div style="font-size:1.12cqw;font-weight:700">Guest</div><div style="font-size:1.05cqw;color:#F9BEBE;font-weight:800">🔒 401 Denied</div></div>
+        <div style="background:rgba(255,255,255,.11);border-radius:.55cqw;padding:.55cqw .65cqw;text-align:center"><div style="font-size:1.12cqw;font-weight:700">Other Student</div><div style="font-size:1.05cqw;color:#F9BEBE;font-weight:800">🔒 403 Denied</div></div>
+        <div style="background:rgba(255,255,255,.11);border-radius:.55cqw;padding:.55cqw .65cqw;text-align:center"><div style="font-size:1.12cqw;font-weight:700">Pending Claim</div><div style="font-size:1.05cqw;color:#F9BEBE;font-weight:800">🔒 403 Denied</div></div>
+        <div style="background:rgba(255,255,255,.11);border-radius:.55cqw;padding:.55cqw .65cqw;text-align:center"><div style="font-size:1.12cqw;font-weight:700">Admin</div><div style="font-size:1.05cqw;color:#F9BEBE;font-weight:800">🔒 403 No Bypass</div></div>
+        <div style="background:#F2B93B;color:#1D2F3A;border-radius:.55cqw;padding:.55cqw .65cqw;text-align:center"><div style="font-size:1.12cqw;font-weight:800">Accepted Party</div><div style="font-size:1.05cqw;color:#0F5C6E;font-weight:800">🔓 200 Unlocked</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 13: DATA DESIGN, SECURITY & UI/UX ================= -->
+<section class="s" style="background:#F8E3D6">
+  <div class="kicker">04 · System Design — Data &amp; UI/UX</div>
+  <div class="speaker-tag">Speaker 3 · Arch</div>
+  <div class="pnum">13 / 18</div>
+  <h2>Data Design, Least-Privilege Security &amp; UI/UX</h2>
+  <div class="sub">Database-enforced invariants, 3 restricted runtime DB identities, and 15 responsive Figma-aligned Vietnamese screens</div>
+  <div class="body tight">
+    <div class="g2">
+      <div class="card t-teal">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5cqw">
+            <h3 style="margin:0">PostgreSQL Schema &amp; DB Security</h3>
+            <span class="badge">17 Tables · 27 FKs</span>
+          </div>
+          <ul>
+            <li><b>Dual-Schema Split:</b> <code>app.*</code> (users, sessions, posts, post_images, claims, reports, moderation_actions, notifications, integration_tasks) vs. <b><code>private.*</code></b> (user_contacts, post_details, school_requests).</li>
+            <li><b>3 Isolated Runtime Pools:</b> <code>lf_api</code>, <code>lf_auth</code>, and <code>lf_catalog</code> — API refuses startup if given elevated migration credentials.</li>
+            <li><b>Concurrency Guards:</b> Partial unique indexes <code>claim_pending_uq</code> and <code>claim_accepted_uq</code> prevent race-condition double accepts in DB.</li>
+            <li><b>Safe Contact Reads:</b> Read-only <code>REPEATABLE READ</code> <code>SECURITY DEFINER</code> routines + <code>Cache-Control: no-store</code>.</li>
+          </ul>
+        </div>
+        <table class="dt" style="margin-top:.65cqw;font-size:1.08cqw">
+          <tbody>
+            <tr><td style="width:24%"><b>Post States</b></td><td><code>ACTIVE</code> → <code>RESOLVED</code> · <code>REPORTED</code> (remembers previous) · <code>CLOSED</code></td></tr>
+            <tr><td><b>Claim States</b></td><td><code>PENDING</code> → <code>ACCEPTED</code> · <code>REJECTED</code> · <code>CANCELLED</code> (with reason)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card t-coral">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5cqw">
+            <h3 style="margin:0">UI/UX Design &amp; Frontend Conformance</h3>
+            <span class="badge coral">15 Figma Screens</span>
+          </div>
+          <ul>
+            <li><b>Design System:</b> Single Vietnamese-first typeface (<code>Be Vietnam Pro</code>), primary accent <code>#0F5C6E</code>, semantic badges for Lost/Found/Status, uncluttered white cards.</li>
+            <li><b>Full Screen Coverage:</b> <code>SCR-01</code> to <code>SCR-15</code> (Auth, Home search, Detail, Post form, My Posts, Claims, Report, Admin moderation/categories/students/school requests) + 8 state/mobile frames.</li>
+            <li><b>Responsive &amp; Accessible:</b> Verified 360–1920 px with zero horizontal scroll; Radix Dialog traps focus &amp; restores cleanly on <code>Esc</code>; checked with <code>@axe-core/playwright</code>.</li>
+            <li><b>Media Security:</b> Private buckets serve re-encoded JPG/PNG via 60s signed URLs; no public object listing.</li>
+          </ul>
+        </div>
+        <div style="margin-top:.65cqw;padding:.62cqw .9cqw;border-radius:.55cqw;background:#FBF1D9;font-size:1.1cqw;color:#1D2F3A">
+          <b>UX Polish (PR #93 &amp; #94):</b> Batched homepage cover URLs cut initial page API calls from <b>15 → 3</b> and localized all UI labels &amp; Vietnamese calendar inputs (<code>dd/mm/yyyy</code>).
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 14: TESTING PLAN & STRATEGY ================= -->
+<section class="s" style="background:#FBF1D9">
+  <div class="kicker">05 · Quality Assurance &amp; Testing</div>
+  <div class="speaker-tag">Speaker 4 · Tester</div>
+  <div class="pnum">14 / 18</div>
+  <h2>Test Plan, Black-Box Design &amp; Security Matrix</h2>
+  <div class="sub">Four-level test pyramid designed in PA4 before coding — tracing every case directly to FRs, UCs, BRs, and NFRs</div>
+  <div class="body tight">
+    <div class="g2-46">
+      <div class="card t-teal">
+        <div>
+          <h3>4-Level Test Strategy</h3>
+          <ul>
+            <li><b>1. Unit (Jest + V8):</b> Business services in <code>src/backend/services/</code> — validation, auth locks, state rules, mail/media. <i>Target: ≥85% stmt, ≥75% branch.</i></li>
+            <li><b>2. Integration &amp; Concurrency (Supertest + PG 16):</b> Real SQL migrations, rollback on failed notification write, concurrent Claim &amp; Accept races.</li>
+            <li><b>3. System (Playwright + Postman + k6):</b> 9 functional + 11 non-functional cases, R1–R16 security matrix, 100-VU load, mobile &amp; a11y.</li>
+            <li><b>4. Acceptance (BA Sign-off):</b> End-to-end verification of all 13 Must-have Use Cases.</li>
+          </ul>
+        </div>
+        <div style="margin-top:.65cqw;padding:.58cqw .85cqw;border-radius:.55cqw;background:#E6F0EF;font-size:1.1cqw">
+          <b>Design Techniques:</b> Equivalence Partitioning (EP) · Boundary Value Analysis (7/8/9-char pwd, 0/1/5/6 imgs, 5 MiB) · Decision Tables · State Transitions.
+        </div>
+      </div>
+      <div class="col">
+        <div class="card t-amber" style="flex:1">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.45cqw">
+              <h3 style="margin:0">PA4 Test Suite Breakdown (38 Cases · 567 Steps)</h3>
+              <span class="badge amber">4-Role Split</span>
+            </div>
+            <table class="dt" style="font-size:1.1cqw">
+              <thead><tr><th>Execution Group</th><th style="width:18%">Cases</th><th style="width:18%">Steps</th><th>Focus Area</th></tr></thead>
+              <tbody>
+                <tr><td><b>Tester Direct</b></td><td>13</td><td>289</td><td>TC-F01–09, k6 load, HTTPS, 14-day uptime</td></tr>
+                <tr><td><b>Developer</b></td><td>18</td><td>142</td><td>TC-DEV-01–18 (boundaries, ICT dates, TX, locks)</td></tr>
+                <tr><td><b>Tester + Dev</b></td><td>3</td><td>41</td><td>R1–R16 contact security, SMTP failure, races</td></tr>
+                <tr><td><b>Tester + Designer</b></td><td>4</td><td>95</td><td>Usability ≤180s, 360–1920px, mobile, keyboard a11y</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card t-coral">
+          <div>
+            <h3 style="font-size:1.34cqw">Contact Security Matrix (Postman R1–R16)</h3>
+            <p style="font-size:1.14cqw"><b>R1–R10 (TC-NF-04):</b> Guest (401), Other Student, Pending/Rejected Claimant, &amp; Admin (403) blocked.<br><b>R11–R16 (TC-NF-05):</b> Unlocked (200) on Accept; immediately revoked (401/403) on Ban, Self-Resolve, or <code>REPORTED</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 15: TEST RESULTS, AUTOMATION & CI ================= -->
+<section class="s" style="background:#FFFFFF">
+  <div class="kicker">05 · Quality Assurance — Execution &amp; CI</div>
+  <div class="speaker-tag">Speaker 4 · Tester</div>
+  <div class="pnum">15 / 18</div>
+  <h2>Test Results, Automated Suites &amp; CI Pipeline</h2>
+  <div class="sub">All 38 PA4 cases passed after retesting; GitHub Actions enforces automated verification on every pull request</div>
+  <div class="body tight">
+    <div class="col" style="height:100%;justify-content:space-between">
+      <!-- KPI Row -->
+      <div class="g5">
+        <div class="stat"><div class="num">38/38</div><div class="lbl">PA4 Test Cases</div><div class="det">9F · 11NF · 18DEV (100%)</div></div>
+        <div class="stat" style="border-top-color:var(--teal-mid)"><div class="num">169/169</div><div class="lbl">Jest Unit Tests</div><div class="det">100% stmt · 99.2% branch*</div></div>
+        <div class="stat" style="border-top-color:#2F7A5E"><div class="num">45/45</div><div class="lbl">PG Integration</div><div class="det">Real Postgres 16 + races</div></div>
+        <div class="stat" style="border-top-color:var(--amber)"><div class="num">40/40</div><div class="lbl">Playwright E2E</div><div class="det">Chromium + axe-core a11y</div></div>
+        <div class="stat" style="border-top-color:var(--coral)"><div class="num">13/13</div><div class="lbl">Acceptance UCs</div><div class="det">All Must-have exit criteria</div></div>
+      </div>
+
+      <!-- CI Pipeline Diagram -->
+      <div class="card t-teal" style="padding:1cqw 1.25cqw">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6cqw">
+          <h3 style="margin:0;font-size:1.38cqw">Continuous Integration Workflows (GitHub Actions · Node 24)</h3>
+          <span class="badge green">ZERO WARNINGS GATE</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw">
+          <div style="background:#F3F8F8;border:1px solid #C5D3D6;border-radius:.65cqw;padding:.8cqw 1cqw">
+            <div style="font-size:1.18cqw;font-weight:800;color:var(--teal);margin-bottom:.38cqw">Backend CI (<code>backend-ci.yml</code>)</div>
+            <div style="font-size:1.1cqw;line-height:1.42;color:var(--ink)">
+              1. <code>npm ci</code> → <code>esbuild</code> bundle<br>
+              2. ESLint (<code>--max-warnings=0</code>) JSON report<br>
+              3. Jest Unit Suite + V8 Coverage thresholds<br>
+              4. Integration &amp; Concurrency tests on <b>PostgreSQL 16</b> service container → upload artifacts
+            </div>
+          </div>
+          <div style="background:#FFFDF6;border:1px solid #E5D4A8;border-radius:.65cqw;padding:.8cqw 1cqw">
+            <div style="font-size:1.18cqw;font-weight:800;color:#854F0B;margin-bottom:.38cqw">Frontend CI (<code>frontend-ci.yml</code>)</div>
+            <div style="font-size:1.1cqw;line-height:1.42;color:var(--ink)">
+              1. <code>tsc --noEmit</code> + Vite production build<br>
+              2. Frontend ESLint (<code>--max-warnings=0</code>)<br>
+              3. Playwright Chromium E2E against isolated Express + PGlite fixture server<br>
+              4. Upload HTML reports, traces &amp; evidence screenshots
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pill-strip" style="padding:.62cqw 1.15cqw;font-size:1.08cqw">
+        <span><b>*Coverage note:</b> 100% statement (511/511) &amp; 99.2% branch (248/250) recorded on initial 161-test baseline; PR #97 expanded to 169 unit + 45 integration tests.</span>
+        <span style="flex-shrink:0"><b>Live Checks:</b> Real inbox email &amp; Supabase verified separately</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 16: DEFECTS & PERFORMANCE OPTIMIZATION ================= -->
+<section class="s" style="background:#FFFFFF">
+  <div class="kicker">05 · Quality Assurance — Defects &amp; Performance</div>
+  <div class="speaker-tag">Speaker 4 · Tester</div>
+  <div class="pnum">16 / 18</div>
+  <h2>Defects Closed &amp; Search Performance Win (TC-NF-02)</h2>
+  <div class="sub">All 3 High-severity defects were resolved and retested; query coalescing cut heavy-search P95 latency by 87.7%</div>
+  <div class="body tight">
+    <div class="col" style="height:100%;justify-content:space-between">
+      <table class="dt">
+        <thead>
+          <tr><th style="width:11%">Defect ID</th><th style="width:45%">Root Issue Discovered During Testing</th><th style="width:12%">Severity</th><th style="width:15%">Found By</th><th style="width:17%">Fix &amp; Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>DEF-001</b></td><td>Post edit form omitted saved private contact; time labels &amp; claim evidence rendered inaccurately.</td><td><span class="badge coral">High</span></td><td>TC-F02</td><td>PR #92 · <span class="badge green">Closed</span></td></tr>
+          <tr><td><b>DEF-002</b></td><td>Admin lacked direct student search/status lookup &amp; direct ban workflow without a report.</td><td><span class="badge coral">High</span></td><td>TC-F01/07, DEV-18</td><td>PR #97 · <span class="badge green">Closed</span></td></tr>
+          <tr><td><b>DEF-003</b></td><td>Production signup verification email redirected to <code>localhost:3000</code> due to Auth Site URL config.</td><td><span class="badge coral">High</span></td><td>TC-F01 (Live)</td><td>Config Fix · <span class="badge green">Closed</span></td></tr>
+        </tbody>
+      </table>
+
+      <!-- Visual k6 Performance Comparison -->
+      <div class="perf-box" style="background:#1D3F4C;border-radius:.95cqw;padding:1.05cqw 1.45cqw;color:#fff;flex:1;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <div style="font-size:1.4cqw;font-weight:800;color:#fff">TC-NF-02 · Heavy Search Query Load Test (k6 · 100 VUs · 5 Min · Query "bút")</div>
+          <div style="font-size:1.12cqw;font-weight:700;color:#F2B93B">Target: P95 ≤ 2.00 s · Errors &lt; 1%</div>
+        </div>
+        <svg viewBox="0 0 860 116" style="width:100%;height:auto" role="img" aria-label="Bar chart comparing P95 search latency before and after PR 103: 2.37 seconds down to 0.29 seconds">
+          <!-- Scale: 1.00s = 140px starting at x=138. 2.00s = 418, 2.37s = 470, 0.291s = 179 -->
+          <line x1="418" y1="8" x2="418" y2="108" stroke="#9CCFC4" stroke-width="2.2" stroke-dasharray="6 5"/>
+          <rect x="426" y="4" width="146" height="20" rx="4" fill="#0F5C6E"/>
+          <text x="434" y="18" font-size="11.5" font-weight="700" fill="#E6F0EF">2.00 s NFR-01 Limit</text>
+
+          <!-- Before bar -->
+          <text x="0" y="51" font-size="13.5" font-weight="700" fill="#E6F0EF">Initial Run</text>
+          <rect x="138" y="30" width="332" height="30" rx="5" fill="#E4674A"/>
+          <text x="482" y="50" font-size="13.2" font-weight="800" fill="#F9BEBE">2.37 s (FAIL · 10,781 reqs · 0% err)</text>
+
+          <!-- After bar -->
+          <text x="0" y="96" font-size="13.5" font-weight="700" fill="#F2B93B">After PR #103</text>
+          <rect x="138" y="75" width="41" height="30" rx="5" fill="#F2B93B"/>
+          <rect x="188" y="76" width="490" height="28" rx="4" fill="#1D3F4C"/>
+          <text x="192" y="95" font-size="13.2" font-weight="800" fill="#F2B93B">0.29 s (PASS · 26,137 reqs · 0% err · 2.4× throughput)</text>
+        </svg>
+        <div style="font-size:1.1cqw;color:#CFE5E1">
+          <b style="color:#F2B93B">PR #103 Optimization:</b> Coalesced overlapping identical <code>GET /posts</code> queries in-flight + bounded server cache (512 entries, &gt;30s TTL) for public cover-image signed URLs.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 17: LIVE DEMO ROADMAP (40% WEIGHT) ================= -->
+<section class="s dark" style="background:#0F5C6E">
+  <svg class="bg" viewBox="0 0 960 540" aria-hidden="true">
+    <circle cx="880" cy="95" r="145" fill="#1F7F8C" opacity=".32"/>
+    <circle cx="95" cy="480" r="160" fill="#0A2A33" opacity=".45"/>
+  </svg>
+  <div class="kicker">06 · Live Working Software Demo </div>
+  <div class="speaker-tag">Speaker 5 · Dev (4 min)</div>
+  <div class="pnum">17 / 18</div>
+  <h2>Live Demo Scenario — Production Release v1.0.0</h2>
+  <div class="sub">End-to-end walkthrough on <code>lostandfound-henna-six.vercel.app</code> ↔ <code>lostandfound-45jc.onrender.com</code></div>
+  <div class="body tight">
+    <div class="col" style="height:100%;justify-content:space-between">
+      <div class="demo-steps" style="flex:1">
+        <div class="dstep">
+          <div>
+            <div class="dnum">1</div>
+            <h4>Guest Search &amp; Zero-Leak Proof</h4>
+            <ul>
+              <li>Search by keyword, campus, category &amp; ICT incident date range.</li>
+              <li>Open a public post detail &amp; inspect <b>DevTools Network JSON</b>.</li>
+            </ul>
+          </div>
+          <div class="dcheck">✓ Proves UC-03, UC-04 &amp; BR-02 (no contact field)</div>
+        </div>
+        <div class="dstep s2">
+          <div>
+            <div class="dnum">2</div>
+            <h4>Student A Creates FOUND Post</h4>
+            <ul>
+              <li>Signed in with verified HCMUS account.</li>
+              <li>Upload real PNG, enter security question &amp; private contact → publishes as <code>ACTIVE</code>.</li>
+            </ul>
+          </div>
+          <div class="dcheck">✓ Proves UC-01/02, UC-05 &amp; Sharp upload</div>
+        </div>
+        <div class="dstep s3">
+          <div>
+            <div class="dnum">3</div>
+            <h4>Claim Verification &amp; Contact Unlock</h4>
+            <ul>
+              <li>Student B answers security question → contact stays hidden while <code>PENDING</code>.</li>
+              <li>Student A accepts → Post becomes <code>RESOLVED</code>, both unlock contact.</li>
+            </ul>
+          </div>
+          <div class="dcheck">✓ Proves UC-07, UC-08 &amp; ADR-005</div>
+        </div>
+        <div class="dstep s4">
+          <div>
+            <div class="dnum">4</div>
+            <h4>Admin Moderation &amp; Student Ban</h4>
+            <ul>
+              <li>Inspect Admin dashboard: moderation queue, categories &amp; school requests.</li>
+              <li>Search student at <code>/admin/users</code>, ban with reason → revokes session &amp; notifies counterparty.</li>
+            </ul>
+          </div>
+          <div class="dcheck">✓ Proves UC-09–UC-13 &amp; DEF-002 fix</div>
+        </div>
+      </div>
+      <div style="background:rgba(10,42,51,.58);border:1px solid rgba(156,207,196,.32);border-radius:.75cqw;padding:.8cqw 1.25cqw;display:flex;justify-content:space-between;align-items:center;font-size:1.15cqw;color:#E6F0EF">
+        <span><b style="color:#F2B93B">Demo Environment:</b> 3 pre-staged browser profiles (Guest · Student A/B · Admin) · Teaching-staff accounts shared privately</span>
+        <span><b style="color:#F2B93B">Backup:</b> 8m45s recorded demo video ready</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 18: RETROSPECTIVE, AI USAGE & Q&A ================= -->
+<section class="s" style="background:#FBF1D9">
+  <div class="kicker">07 · Retrospective &amp; AI Governance</div>
+  <div class="speaker-tag">Speaker 1 · PM Close</div>
+  <div class="pnum">18 / 18</div>
+  <h2>Retrospective, AI Usage &amp; Questions</h2>
+  <div class="sub">Honest engineering lessons from Waterfall execution and accountable human verification of AI-assisted work</div>
+  <div class="body tight">
+    <div class="col" style="height:100%;justify-content:space-between">
+      <div class="g2" style="flex:1">
+        <div class="card t-teal">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.45cqw">
+              <h3 style="margin:0">Project Retrospective (Waterfall vs. Scrum)</h3>
+              <span class="badge">Lessons Learned</span>
+            </div>
+            <ul>
+              <li><b>What worked:</b> Clear PA2–PA4 baselines &amp; BA handoffs kept security, data rules, and tests tightly aligned across roles.</li>
+              <li><b>Waterfall pain points:</b> Waiting for deadlines created idle gaps; the PA2/PA3 image conflict lingered until PA4; live email (<code>DEF-003</code>, Render SMTP) &amp; k6 latency (<code>TC-NF-02</code>) surfaced late in PA5.</li>
+              <li><b>Effort transparency:</b> Actual hours (including AI review) were not logged — next project will track effort per GitHub issue weekly.</li>
+              <li><b>With Scrum:</b> Deploy a vertical slice (auth + post + claim) in Sprint 1 to validate real email &amp; load early.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card t-coral">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.45cqw">
+              <h3 style="margin:0">AI Usage &amp; Verification Governance</h3>
+              <span class="badge coral">16 Logged Entries</span>
+            </div>
+            <ul>
+              <li><b>Tools used:</b> OpenAI Codex, Gemini, Claude, ChatGPT — assisted code drafting, test checklists, k6/Postman scripts, and English report unification.</li>
+              <li><b>Verification gate:</b> Zero blind copy-paste — every output checked via ESLint, Jest, real Postgres 16, Playwright, and PR reviews.</li>
+              <li><b>Technical catch:</b> Fixed an AI-generated registration test fixture that used the wrong DB role, preserving least-privilege permissions.</li>
+              <li><b>Process catch (PM):</b> Rejected vague AI-written handoffs and enforced direct team summaries (verified items, next owner, timing).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pill-strip" style="background:#0F5C6E;padding:.95cqw 1.45cqw">
+        <span style="font-size:1.55cqw;font-weight:800;color:#fff">Thank you! Do you have any question?.</span>
+        <span style="font-size:1.15cqw;color:#F2B93B;font-weight:700">Live App: lostandfound-henna-six.vercel.app</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<button class="nav" id="navL" aria-label="Previous slide">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5L8 12L15 19"/></svg>
+</button>
+<button class="nav" id="navR" aria-label="Next slide">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5L16 12L9 19"/></svg>
+</button>
+<div id="counter" aria-live="polite">1 / 18</div>
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll('#deck .s'));
+  const navL = document.getElementById('navL');
+  const navR = document.getElementById('navR');
+  const counter = document.getElementById('counter');
+  const barPos = document.getElementById('barPos');
+  const btnOverview = document.getElementById('btnOverview');
+  let idx = 0;
+
+  function render(){
+    slides.forEach((s, k) => s.classList.toggle('on', k === idx));
+    const label = (idx + 1) + ' / ' + slides.length;
+    counter.textContent = label;
+    barPos.textContent = 'Slide ' + label;
+    navL.style.visibility = idx <= 0 ? 'hidden' : 'visible';
+    navR.style.visibility = idx >= slides.length - 1 ? 'hidden' : 'visible';
+    btnOverview.textContent = document.body.classList.contains('overview') ? 'Present Mode (G)' : 'Grid Overview (G)';
+  }
+
+  function go(k){
+    idx = Math.max(0, Math.min(slides.length - 1, k));
+    if (document.body.classList.contains('overview')) {
+      document.body.classList.remove('overview');
+      document.body.classList.add('present');
+    }
+    render();
+  }
+
+  function toggleOverview(){
+    const ov = document.body.classList.toggle('overview');
+    document.body.classList.toggle('present', !ov);
+    render();
+    if (ov) slides[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  navL.addEventListener('click', (e) => { e.stopPropagation(); go(idx - 1); navL.blur(); });
+  navR.addEventListener('click', (e) => { e.stopPropagation(); go(idx + 1); navR.blur(); });
+  document.getElementById('btnPrev').addEventListener('click', () => go(idx - 1));
+  document.getElementById('btnNext').addEventListener('click', () => go(idx + 1));
+  btnOverview.addEventListener('click', toggleOverview);
+
+  slides.forEach((s, k) => {
+    s.addEventListener('click', () => {
+      if (document.body.classList.contains('overview')) go(k);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'g' || e.key === 'G') { e.preventDefault(); toggleOverview(); return; }
+    if (e.key === 'Escape' && document.body.classList.contains('overview')) { e.preventDefault(); toggleOverview(); return; }
+    if (document.body.classList.contains('overview')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
